@@ -1,6 +1,9 @@
 import { ERA_ORDER } from '@/lib/apologetics/patristicQuotesTheme';
 import {
+    buildSubtopicChildrenMap,
     buildTaxonomyFilterOptions,
+    collectFilterableSubtopicSlugs,
+    expandSubtopicFilterSlugs,
     filterSubtopicOptionsForTopic,
     type TheologicalTaxonomy
 } from '@/lib/apologetics/theologicalTaxonomy';
@@ -31,15 +34,48 @@ function quoteMatchesTopic(quote: PatristicQuote, topicSlug: string): boolean {
     return quote.topicSlugs.includes(topicSlug);
 }
 
+function buildSubtopicSearchText(
+    taxonomy: TheologicalTaxonomy,
+    subtopicSlugs: string[]
+): string[] {
+    const subtopicBySlug = new Map(taxonomy.subtopics.map((subtopic) => [subtopic.slug, subtopic]));
+    const titles = new Set<string>();
+
+    for (const slug of subtopicSlugs) {
+        let currentSlug: string | null = slug;
+        const seen = new Set<string>();
+
+        while (currentSlug && !seen.has(currentSlug)) {
+            seen.add(currentSlug);
+            const subtopic = subtopicBySlug.get(currentSlug);
+            if (!subtopic) break;
+
+            titles.add(subtopic.title);
+            subtopic.aliases.forEach((alias) => titles.add(alias));
+            currentSlug = subtopic.parentSlug;
+        }
+    }
+
+    return [...titles];
+}
+
 export function filterAndSortPatristicQuotes(
     quotes: PatristicQuote[],
     filters: PatristicQuoteFilters,
     sortBy: PatristicQuoteSortField,
-    sortDir: SortDirection
+    sortDir: SortDirection,
+    taxonomy: TheologicalTaxonomy
 ): PatristicQuote[] {
     const search = filters.search.toLowerCase();
+    const childrenMap = buildSubtopicChildrenMap(taxonomy);
+    const expandedSubtopicSlugs =
+        filters.subtopics.length > 0
+            ? expandSubtopicFilterSlugs(filters.subtopics, childrenMap)
+            : null;
 
     const filtered = quotes.filter((quote) => {
+        const searchableSubtopics = buildSubtopicSearchText(taxonomy, quote.subtopicSlugs);
+
         const matchesSearch =
             !search ||
             quote.father.toLowerCase().includes(search) ||
@@ -47,6 +83,7 @@ export function filterAndSortPatristicQuotes(
             quote.source.toLowerCase().includes(search) ||
             quote.topic.toLowerCase().includes(search) ||
             quote.subtopics.some((subtopic) => subtopic.toLowerCase().includes(search)) ||
+            searchableSubtopics.some((subtopic) => subtopic.toLowerCase().includes(search)) ||
             quote.section.toLowerCase().includes(search) ||
             quote.notes.toLowerCase().includes(search);
 
@@ -55,8 +92,8 @@ export function filterAndSortPatristicQuotes(
             (quote.topicSlug ? quoteMatchesTopic(quote, filters.topic) : quote.topic === filters.topic);
 
         const matchesSubtopics =
-            filters.subtopics.length === 0 ||
-            filters.subtopics.some((subtopicSlug) => quote.subtopicSlugs.includes(subtopicSlug));
+            !expandedSubtopicSlugs ||
+            quote.subtopicSlugs.some((subtopicSlug) => expandedSubtopicSlugs.has(subtopicSlug));
 
         return (
             matchesSearch &&
@@ -109,17 +146,16 @@ export function getPatristicFilterOptions(
     taxonomy: TheologicalTaxonomy
 ) {
     const usedTopicSlugs = new Set(quotes.flatMap((quote) => quote.topicSlugs));
-    const usedSubtopicSlugs = new Set(quotes.flatMap((quote) => quote.subtopicSlugs));
-
-    const { topics, subtopics } = buildTaxonomyFilterOptions(
-        taxonomy,
-        usedTopicSlugs,
-        usedSubtopicSlugs
+    const filterableSubtopicSlugs = collectFilterableSubtopicSlugs(
+        quotes.flatMap((quote) => quote.subtopicSlugs),
+        taxonomy
     );
+
+    const { topics, subtopics } = buildTaxonomyFilterOptions(taxonomy, usedTopicSlugs);
 
     return {
         topics,
-        subtopics,
+        subtopics: subtopics.filter((subtopic) => filterableSubtopicSlugs.has(subtopic.value)),
         fathers: unique(quotes.map((q) => q.father)),
         eras: unique(quotes.map((q) => q.era)),
         sources: unique(quotes.map((q) => q.source).filter(Boolean)),

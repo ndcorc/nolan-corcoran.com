@@ -10,7 +10,7 @@
 /** Legacy CSV `Topic` column → new subtopic slug. */
 export const LEGACY_TOPIC_TO_SUBTOPIC: Record<string, string> = {
     Atonement: 'the-atonement-of-christ',
-    'Justification by Faith Alone': 'justification',
+    'Justification by Faith Alone': 'sola-fide',
     'The Sufficiency of Scripture': 'the-sufficiency-of-scripture',
     'The Old Testament Canon': 'the-old-testament-canon',
     Predestination: 'predestination',
@@ -38,6 +38,7 @@ export const LEGACY_SUBTOPIC_TO_SUBTOPIC: Record<string, string> = {
     'Sola Scriptura': 'sola-scriptura',
     'Tradition vs. Scripture': 'tradition-vs-scripture',
     'Patristic Fallibility': 'patristic-fallibility',
+    'Implicit Faith': 'implicit-faith',
     'Inerrancy of Scripture': 'the-inerrancy-of-scripture',
     'Perspicuity of Scripture': 'the-perspicuity-of-scripture',
     'Old Testament Canon': 'the-old-testament-canon',
@@ -66,7 +67,8 @@ export const LEGACY_SUBTOPIC_TO_SUBTOPIC: Record<string, string> = {
     'Limited Atonement': 'limited-definite-atonement',
 
     // Justification / ordo salutis
-    'Sola Fide': 'justification',
+    'Justification by Faith Alone': 'sola-fide',
+    'Sola Fide': 'sola-fide',
     'Sola Gratia': 'sola-gratia',
     'Imputed Righteousness': 'imputed-righteousness',
     Assurance: 'assurance',

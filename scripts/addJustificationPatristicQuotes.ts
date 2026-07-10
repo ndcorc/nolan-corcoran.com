@@ -17,7 +17,7 @@ import { normalizeQuoteText } from './lib/parsePatristicsCanonDocx';
 
 const CSV_PATH = path.join(process.cwd(), 'data/patristic_quotes_complete.csv');
 
-const TOPIC = 'Justification';
+const TOPIC = 'Justification by Faith Alone';
 const SOLA_FIDE = 'Sola Fide';
 const SOLA_GRATIA = 'Sola Gratia';
 const IMPUTED = 'Imputed Righteousness';

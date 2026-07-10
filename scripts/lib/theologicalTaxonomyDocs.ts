@@ -39,17 +39,36 @@ function ref(id: string) {
 function flattenTopic(topic: TopicDef, topicSlug: string): FlatSubtopic[] {
     const out: FlatSubtopic[] = [];
 
-    function walk(nodes: SubtopicNode[], parentSlug: string | null, depth: number) {
+    function walk(
+        nodes: SubtopicNode[],
+        parentSlug: string | null,
+        depth: number,
+        inheritedRelated: string[]
+    ) {
         nodes.forEach((node, index) => {
             const slug = node.slug ?? slugify(node.title);
-            out.push({ node, slug, topicSlug, parentSlug, order: index + 1, depth });
+            const mergedRelated = [
+                ...new Set([...(node.related ?? []), ...inheritedRelated])
+            ];
+            const normalizedNode: SubtopicNode = {
+                ...node,
+                ...(mergedRelated.length ? { related: mergedRelated } : {})
+            };
+            out.push({
+                node: normalizedNode,
+                slug,
+                topicSlug,
+                parentSlug,
+                order: index + 1,
+                depth
+            });
             if (node.children?.length) {
-                walk(node.children, slug, depth + 1);
+                walk(node.children, slug, depth + 1, mergedRelated);
             }
         });
     }
 
-    walk(topic.subtopics, null, 1);
+    walk(topic.subtopics, null, 1, []);
     return out;
 }
 

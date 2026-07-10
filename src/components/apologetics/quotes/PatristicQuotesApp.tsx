@@ -62,8 +62,8 @@ export function PatristicQuotesApp({ quotes, taxonomy }: PatristicQuotesAppProps
     };
 
     const filteredQuotes = useMemo(
-        () => filterAndSortPatristicQuotes(quotes, filters, sortBy, sortDir),
-        [quotes, filters, sortBy, sortDir]
+        () => filterAndSortPatristicQuotes(quotes, filters, sortBy, sortDir, taxonomy),
+        [quotes, filters, sortBy, sortDir, taxonomy]
     );
 
     const handleSortChange = (field: PatristicQuoteSortField) => {

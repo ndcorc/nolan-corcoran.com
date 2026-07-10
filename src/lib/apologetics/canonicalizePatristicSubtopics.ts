@@ -10,7 +10,7 @@ export const PATRISTIC_SUBTOPIC_ALIASES: Record<string, string | string[]> = {
     'Old Testament Canon': 'Old Testament Canon',
     'New Testament Canon': 'New Testament Canon',
     'Patristic Fallibility': 'Patristic Fallibility',
-    'Implicit Faith': 'Patristic Fallibility',
+    'Implicit Faith': 'Implicit Faith',
 
     // Trinity
     Trinity: 'Tri-personality',

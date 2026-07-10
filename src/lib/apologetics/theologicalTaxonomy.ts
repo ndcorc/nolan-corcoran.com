@@ -96,10 +96,57 @@ export function compareTaxonomySubtopics(
     return a.order - b.order;
 }
 
+export function buildSubtopicChildrenMap(
+    taxonomy: TheologicalTaxonomy
+): Map<string, string[]> {
+    const children = new Map<string, string[]>();
+
+    for (const subtopic of taxonomy.subtopics) {
+        if (!subtopic.parentSlug) continue;
+        const siblings = children.get(subtopic.parentSlug) ?? [];
+        siblings.push(subtopic.slug);
+        children.set(subtopic.parentSlug, siblings);
+    }
+
+    return children;
+}
+
+/** Returns the slug and all descendant slugs in the subtopic tree. */
+export function getDescendantSlugs(
+    slug: string,
+    childrenMap: Map<string, string[]>
+): Set<string> {
+    const descendants = new Set<string>([slug]);
+    const queue = [slug];
+
+    while (queue.length > 0) {
+        const current = queue.pop()!;
+        for (const childSlug of childrenMap.get(current) ?? []) {
+            if (descendants.has(childSlug)) continue;
+            descendants.add(childSlug);
+            queue.push(childSlug);
+        }
+    }
+
+    return descendants;
+}
+
+export function expandSubtopicFilterSlugs(
+    selectedSlugs: string[],
+    childrenMap: Map<string, string[]>
+): Set<string> {
+    const expanded = new Set<string>();
+    for (const slug of selectedSlugs) {
+        for (const descendant of getDescendantSlugs(slug, childrenMap)) {
+            expanded.add(descendant);
+        }
+    }
+    return expanded;
+}
+
 export function buildTaxonomyFilterOptions(
     taxonomy: TheologicalTaxonomy,
-    usedTopicSlugs: Set<string>,
-    usedSubtopicSlugs: Set<string>
+    usedTopicSlugs: Set<string>
 ): {
     topics: TaxonomyFilterOption[];
     subtopics: TaxonomySubtopicFilterOption[];
@@ -109,7 +156,7 @@ export function buildTaxonomyFilterOptions(
         .map((topic) => ({ value: topic.slug, label: topic.title }));
 
     const subtopics = taxonomy.subtopics
-        .filter((subtopic) => usedSubtopicSlugs.has(subtopic.slug))
+        .filter((subtopic) => usedTopicSlugs.has(subtopic.topicSlug))
         .sort((a, b) => compareTaxonomySubtopics(a, b, taxonomy))
         .map((subtopic) => ({
             value: subtopic.slug,
@@ -126,4 +173,26 @@ export function filterSubtopicOptionsForTopic(
 ): TaxonomySubtopicFilterOption[] {
     if (!topicSlug) return subtopics;
     return subtopics.filter((subtopic) => subtopic.topicSlug === topicSlug);
+}
+
+/** Slugs assigned on quotes plus every ancestor subtopic (for filter dropdowns). */
+export function collectFilterableSubtopicSlugs(
+    assignedSlugs: string[],
+    taxonomy: TheologicalTaxonomy
+): Set<string> {
+    const subtopicBySlug = new Map(taxonomy.subtopics.map((subtopic) => [subtopic.slug, subtopic]));
+    const slugs = new Set<string>();
+
+    for (const slug of assignedSlugs) {
+        let currentSlug: string | null = slug;
+        const seen = new Set<string>();
+
+        while (currentSlug && !seen.has(currentSlug)) {
+            seen.add(currentSlug);
+            slugs.add(currentSlug);
+            currentSlug = subtopicBySlug.get(currentSlug)?.parentSlug ?? null;
+        }
+    }
+
+    return slugs;
 }

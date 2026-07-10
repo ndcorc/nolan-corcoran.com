@@ -22,6 +22,30 @@ import {
 const DRY_RUN = process.argv.includes('--dry-run');
 const BATCH_SIZE = 100;
 
+const SOLA_FIDE_LEGACY_TOPIC = 'Justification by Faith Alone';
+const SOLA_FIDE_SLUG = 'sola-fide';
+const JUSTIFICATION_SLUG = 'justification';
+
+function isLegacySolaFideQuote(topic: string, subtopicLabels: string[]): boolean {
+    if (topic === SOLA_FIDE_LEGACY_TOPIC) return true;
+    return subtopicLabels.some(
+        (label) => label === 'Sola Fide' || label === 'Justification by Faith Alone'
+    );
+}
+
+/** Prefer the Sola Fide child over the parent Justification slug for legacy sola-fide quotes. */
+function normalizeJustificationSlugs(
+    slugs: string[],
+    topic: string,
+    subtopicLabels: string[]
+): string[] {
+    if (!isLegacySolaFideQuote(topic, subtopicLabels)) return slugs;
+
+    const normalized = slugs.filter((slug) => slug !== JUSTIFICATION_SLUG);
+    if (!normalized.includes(SOLA_FIDE_SLUG)) normalized.unshift(SOLA_FIDE_SLUG);
+    return normalized;
+}
+
 function collectSubtopicSlugs(): Set<string> {
     const slugs = new Set<string>();
     const walk = (nodes: SubtopicNode[]) => {
@@ -70,11 +94,14 @@ function buildAssignments(): { assignments: QuoteAssignment[]; errors: string[] 
             push(LEGACY_SUBTOPIC_TO_SUBTOPIC[label], label, 'Subtopic');
         }
 
-        if (slugs.length === 0) {
+        const subtopicLabels = parseSubtopics(row.Subtopics);
+        const normalizedSlugs = normalizeJustificationSlugs(slugs, topicLabel, subtopicLabels);
+
+        if (normalizedSlugs.length === 0) {
             errors.push(`${row.ID}: no taxonomy assignment (Topic="${row.Topic}", Subtopics="${row.Subtopics}")`);
             continue;
         }
-        assignments.push({ legacyId: row.ID, slugs });
+        assignments.push({ legacyId: row.ID, slugs: normalizedSlugs });
     }
 
     for (const t of unknownTopics) errors.push(`Unmapped legacy Topic: "${t}"`);
@@ -112,9 +139,26 @@ async function main() {
 
     const client = await createSanityMigrationClient();
 
-    const taxonomyCount = await client.fetch<number>('count(*[_type == "subtopic"])');
-    if (taxonomyCount === 0) {
+    const existingSubtopicIds = new Set(
+        await client.fetch<string[]>('*[_type == "subtopic"]._id')
+    );
+    if (existingSubtopicIds.size === 0) {
         console.error('\n✗ No subtopic documents found. Run `yarn seed:theological-taxonomy` first.');
+        process.exit(1);
+    }
+
+    const requiredSlugs = new Set(assignments.flatMap((assignment) => assignment.slugs));
+    const missingSubtopics = [...requiredSlugs]
+        .filter((slug) => !existingSubtopicIds.has(`subtopic-${slug}`))
+        .sort();
+    if (missingSubtopics.length) {
+        console.error(
+            `\n✗ ${missingSubtopics.length} referenced subtopic document(s) missing in Sanity.`
+        );
+        console.error('  Run `yarn seed:theological-taxonomy` first, then re-run this script.\n');
+        for (const slug of missingSubtopics) {
+            console.error(`  ✗ subtopic-${slug}`);
+        }
         process.exit(1);
     }
 

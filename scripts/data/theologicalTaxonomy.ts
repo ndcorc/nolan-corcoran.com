@@ -82,14 +82,22 @@ export const TOPICS: TopicDef[] = [
         title: 'Prolegomena',
         description: 'First principles: knowledge, revelation, and Scripture.',
         subtopics: [
-            { title: 'Epistemology', aliases: ['Authority'] },
+            {
+                title: 'Epistemology',
+                children: [
+                    {
+                        title: 'Authority',
+                        children: [{ title: 'Implicit Faith' }]
+                    }
+                ]
+            },
             {
                 title: 'Theology',
                 children: [
                     {
                         title: 'Natural Theology',
                         children: [
-                            { title: 'Innate Knowledge of God' },
+                            { title: 'Innate Knowledge of God', related: ['epistemology'] },
                             { title: 'Pagan Antecedents', kind: 'question' }
                         ]
                     },
@@ -103,13 +111,13 @@ export const TOPICS: TopicDef[] = [
                     { title: 'The Inerrancy of Scripture' },
                     {
                         title: 'The Sufficiency of Scripture',
+                        aliases: ['Sola Scriptura'],
+                        related: ['authority'],
                         children: [
-                            { title: 'Sola Scriptura' },
                             { title: 'Tradition vs. Scripture' },
                             {
                                 title: 'Patristic Fallibility',
                                 kind: 'question',
-                                aliases: ['Implicit Faith'],
                                 tags: ['fathers-know-best']
                             }
                         ]
@@ -141,12 +149,20 @@ export const TOPICS: TopicDef[] = [
                 aliases: ['The Persons of God', 'Tri-personality'],
                 children: [
                     { title: 'The Holy Spirit', aliases: ['The Deity of the Holy Spirit'] },
-                    { title: 'Eternal Generation', aliases: ['Generation of the Son'] },
-                    { title: 'The Filioque', aliases: ['Procession of the Spirit'] },
                     { title: 'Homoousios', aliases: ['Homoousion', 'Consubstantial'] },
                     { title: 'Person and Hypostasis' },
                     { title: 'The Nicene Creed', kind: 'creed' }
                 ]
+            },
+            {
+                title: 'Eternal Generation',
+                aliases: ['Generation of the Son'],
+                related: ['the-trinity']
+            },
+            {
+                title: 'The Filioque',
+                aliases: ['Procession of the Spirit'],
+                related: ['the-trinity']
             }
         ]
     },
@@ -341,8 +357,21 @@ export const TOPICS: TopicDef[] = [
                     { title: 'Faith' },
                     {
                         title: 'Justification',
-                        aliases: ['Sola Fide', 'Justification by Faith Alone'],
                         children: [
+                            {
+                                title: 'Sola Fide',
+                                aliases: ['Justification by Faith Alone'],
+                                related: ['faith']
+                            },
+                            {
+                                title: 'Solus Christus',
+                                aliases: ['Sola Christos'],
+                                related: ['the-work-of-christ']
+                            },
+                            {
+                                title: 'Sola Scriptura',
+                                related: ['the-sufficiency-of-scripture', 'authority']
+                            },
                             { title: 'Imputed Righteousness', aliases: ['Imputation'] },
                             { title: 'Sola Gratia', aliases: ['Grace Alone'] }
                         ]
@@ -385,8 +414,10 @@ export const TOPICS: TopicDef[] = [
                     { title: 'The Church as the Kingdom of God' },
                     {
                         title: 'Polity',
-                        aliases: ['Monarchical Episcopacy'],
-                        children: [{ title: 'Councils', aliases: ['Ecumenical Councils'] }]
+                        children: [
+                            { title: 'Monarchical Episcopacy' },
+                            { title: 'Councils', aliases: ['Ecumenical Councils'] }
+                        ]
                     },
                     {
                         title: 'The Papacy',
