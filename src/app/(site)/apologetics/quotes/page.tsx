@@ -1,11 +1,17 @@
 import { Box, Text, Title } from '@mantine/core';
 import { PatristicQuotesApp } from '@/components/apologetics/quotes';
-import { getCachedPatristicQuotes } from '@/lib/sanity/patristicQuotes.cache';
+import {
+    getCachedPatristicQuotes,
+    getCachedTheologicalTaxonomy
+} from '@/lib/sanity/patristicQuotes.cache';
 
 export const revalidate = 3600;
 
 export default async function QuotesPage() {
-    const quotes = await getCachedPatristicQuotes();
+    const [quotes, taxonomy] = await Promise.all([
+        getCachedPatristicQuotes(),
+        getCachedTheologicalTaxonomy()
+    ]);
 
     return (
         <Box p={{ base: 'md', md: 'xl' }} maw={1200} mx="auto">
@@ -16,7 +22,7 @@ export default async function QuotesPage() {
                 Quotations from early church fathers and other primary sources, indexed from historical
                 Reformed theological works.
             </Text>
-            <PatristicQuotesApp quotes={quotes} />
+            <PatristicQuotesApp quotes={quotes} taxonomy={taxonomy} />
         </Box>
     );
 }

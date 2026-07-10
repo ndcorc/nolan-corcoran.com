@@ -475,6 +475,15 @@ const patristicQuoteProjection = `
   quoteText,
   "topic": topic->title,
   "subtopics": coalesce(subtopics[]->title, subtopics),
+  "taxonomySubtopics": taxonomySubtopics[]->{
+    title,
+    "slug": slug.current,
+    order,
+    "topicSlug": topic->slug.current,
+    "topicTitle": topic->title,
+    "topicOrder": topic->order,
+    "parentSlug": parent->slug.current
+  },
   "position": coalesce(position->title, position),
   "book": coalesce(book->title, book),
   section,
@@ -503,10 +512,30 @@ export const getPatristicQuoteSlugsQuery = groq`
 export const getRelatedPatristicQuotesQuery = groq`
 *[_type == "patristicQuote" && slug.current != $slug && (
     father->title == $father ||
-    topic->title == $topic ||
-    count((subtopics[]->title)[@ in $subtopics]) > 0
+    count((taxonomySubtopics[]->slug.current)[@ in $subtopicSlugs]) > 0 ||
+    count((taxonomySubtopics[]->topic->slug.current)[@ == $topicSlug]) > 0 ||
+    topic->title == $legacyTopic ||
+    count((subtopics[]->title)[@ in $legacySubtopics]) > 0
   )]
   | order(father->title asc, diedSort asc)[0...$limit] {
   ${patristicQuoteProjection}
 }
 `;
+
+export const getTheologicalTaxonomyQuery = groq`{
+  "topics": *[_type == "topic"] | order(order asc) {
+    title,
+    "slug": slug.current,
+    order,
+    aliases
+  },
+  "subtopics": *[_type == "subtopic"] | order(order asc) {
+    title,
+    "slug": slug.current,
+    order,
+    kind,
+    "topicSlug": topic->slug.current,
+    "parentSlug": parent->slug.current,
+    aliases
+  }
+}`;

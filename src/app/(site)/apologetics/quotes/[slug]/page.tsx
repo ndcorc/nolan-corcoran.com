@@ -68,13 +68,7 @@ export default async function PatristicQuotePage({ params }: PatristicQuotePageP
         redirect('/not-found');
     }
 
-    const relatedQuotes = await getCachedRelatedPatristicQuotes(
-        slug,
-        quote.father,
-        quote.topic,
-        quote.subtopics,
-        5
-    );
+    const relatedQuotes = await getCachedRelatedPatristicQuotes(quote, 5);
 
     return (
         <>

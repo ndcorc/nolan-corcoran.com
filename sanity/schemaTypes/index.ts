@@ -14,6 +14,7 @@ import {
     patristicWork,
     patristicPosition
 } from './patristicVocabulary';
+import { topic, subtopic, tag } from './taxonomy';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
     types: [
@@ -29,6 +30,9 @@ export const schema: { types: SchemaTypeDefinition[] } = {
         patristicSource,
         patristicWork,
         patristicPosition,
+        topic,
+        subtopic,
+        tag,
         twoColumnBlock
     ]
 };

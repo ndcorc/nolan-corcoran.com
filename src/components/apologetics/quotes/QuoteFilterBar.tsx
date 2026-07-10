@@ -4,17 +4,18 @@ import { Box, Group, Text, TextInput, Select, MultiSelect, Button } from '@manti
 import { useMediaQuery } from '@mantine/hooks';
 import { IconSearch, IconFilterX } from '@tabler/icons-react';
 import type { PatristicFilterOptions } from '@/lib/apologetics/patristicQuotes';
+import type { TaxonomySubtopicFilterOption } from '@/lib/apologetics/theologicalTaxonomy';
 import type { PatristicQuoteFilters } from '@/types/apologetics/patristicQuote';
 
 interface QuoteFilterBarProps {
     filters: PatristicQuoteFilters;
     filterOptions: PatristicFilterOptions;
+    subtopicOptions: TaxonomySubtopicFilterOption[];
     onChange: (filters: PatristicQuoteFilters) => void;
+    onTopicChange: (topic: string | null) => void;
     onClear: () => void;
     hasActiveFilters: boolean;
 }
-
-const toOptions = (values: string[]) => values.map((value) => ({ value, label: value }));
 
 /** iOS Safari zooms focused inputs below 16px. */
 const MOBILE_INPUT_FONT_SIZE = 16;
@@ -66,10 +67,14 @@ const subtopicsSelectStyles = {
     }
 };
 
+const toOptions = (values: string[]) => values.map((value) => ({ value, label: value }));
+
 export function QuoteFilterBar({
     filters,
     filterOptions,
+    subtopicOptions,
     onChange,
+    onTopicChange,
     onClear,
     hasActiveFilters
 }: QuoteFilterBarProps) {
@@ -104,21 +109,21 @@ export function QuoteFilterBar({
                 <Select
                     {...sharedFilterProps}
                     placeholder="Topic"
-                    data={toOptions(filterOptions.topics)}
+                    data={filterOptions.topics}
                     value={filters.topic}
-                    onChange={(value) => update({ topic: value })}
-                    style={{ flex: '1 1 140px', minWidth: 140 }}
+                    onChange={onTopicChange}
+                    style={{ flex: '1 1 160px', minWidth: 160 }}
                 />
                 <MultiSelect
                     {...sharedFilterProps}
                     placeholder="Subtopics"
-                    data={toOptions(filterOptions.subtopics)}
+                    data={subtopicOptions}
                     value={filters.subtopics}
                     onChange={(value) => update({ subtopics: value })}
                     hidePickedOptions
                     classNames={subtopicsSelectClassNames}
                     styles={subtopicsSelectStyles}
-                    style={{ flex: '1 1 220px', minWidth: 220 }}
+                    style={{ flex: '1 1 240px', minWidth: 240 }}
                 />
                 <Select
                     {...sharedFilterProps}

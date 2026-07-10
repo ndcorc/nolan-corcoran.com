@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { mapSanityPatristicQuote, mapSanityPatristicQuotes } from '@/lib/apologetics/mapPatristicQuote';
+import { mapTheologicalTaxonomy } from '@/lib/apologetics/theologicalTaxonomy';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
 import { createServerSanity } from './sanity.service.server';
 
@@ -9,6 +10,12 @@ export const getCachedPatristicQuotes = cache(async (): Promise<PatristicQuote[]
     return mapSanityPatristicQuotes(docs);
 });
 
+export const getCachedTheologicalTaxonomy = cache(async () => {
+    const serverSanity = await createServerSanity();
+    const data = await serverSanity.getTheologicalTaxonomy();
+    return mapTheologicalTaxonomy(data);
+});
+
 export const getCachedPatristicQuoteBySlug = cache(async (slug: string) => {
     const serverSanity = await createServerSanity();
     const doc = await serverSanity.getPatristicQuoteBySlug(slug);
@@ -16,15 +23,17 @@ export const getCachedPatristicQuoteBySlug = cache(async (slug: string) => {
 });
 
 export const getCachedRelatedPatristicQuotes = cache(
-    async (
-        slug: string,
-        father: string,
-        topic: string,
-        subtopics: string[],
-        limit: number = 5
-    ): Promise<PatristicQuote[]> => {
+    async (quote: PatristicQuote, limit: number = 5): Promise<PatristicQuote[]> => {
         const serverSanity = await createServerSanity();
-        const docs = await serverSanity.getRelatedPatristicQuotes(slug, father, topic, subtopics, limit);
+        const docs = await serverSanity.getRelatedPatristicQuotes(
+            quote.slug,
+            quote.father,
+            quote.topicSlug,
+            quote.subtopicSlugs,
+            quote.topic,
+            quote.subtopics,
+            limit
+        );
         return mapSanityPatristicQuotes(docs);
     }
 );

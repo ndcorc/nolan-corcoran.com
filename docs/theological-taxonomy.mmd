@@ -1,0 +1,441 @@
+---
+title: Theological Taxonomy
+---
+flowchart TD
+    ROOT["Theological Taxonomy"]
+
+    %% Editorial tags (not in tree): Strange Teachings · False Accusations · Fathers Know Best?
+
+    subgraph topic__prolegomena_sg["Prolegomena"]
+        direction TD
+        topic__prolegomena["Prolegomena"]
+        prolegomena__epistemology["Epistemology"]
+        topic__prolegomena --> prolegomena__epistemology
+        prolegomena__theology["Theology"]
+        topic__prolegomena --> prolegomena__theology
+        prolegomena__natural_theology["Natural Theology"]
+        prolegomena__theology --> prolegomena__natural_theology
+        prolegomena__innate_knowledge_of_god["Innate Knowledge of God"]
+        prolegomena__natural_theology --> prolegomena__innate_knowledge_of_god
+        prolegomena__pagan_antecedents["Pagan Antecedents (question)"]
+        prolegomena__natural_theology --> prolegomena__pagan_antecedents
+        prolegomena__supernatural_theology["Supernatural Theology"]
+        prolegomena__theology --> prolegomena__supernatural_theology
+        prolegomena__revelation["Revelation"]
+        topic__prolegomena --> prolegomena__revelation
+        prolegomena__the_holy_scriptures["The Holy Scriptures"]
+        topic__prolegomena --> prolegomena__the_holy_scriptures
+        prolegomena__the_inerrancy_of_scripture["The Inerrancy of Scripture"]
+        prolegomena__the_holy_scriptures --> prolegomena__the_inerrancy_of_scripture
+        prolegomena__the_sufficiency_of_scripture["The Sufficiency of Scripture"]
+        prolegomena__the_holy_scriptures --> prolegomena__the_sufficiency_of_scripture
+        prolegomena__sola_scriptura["Sola Scriptura"]
+        prolegomena__the_sufficiency_of_scripture --> prolegomena__sola_scriptura
+        prolegomena__tradition_vs_scripture["Tradition vs. Scripture"]
+        prolegomena__the_sufficiency_of_scripture --> prolegomena__tradition_vs_scripture
+        prolegomena__patristic_fallibility["Patristic Fallibility (question)"]
+        prolegomena__the_sufficiency_of_scripture --> prolegomena__patristic_fallibility
+        prolegomena__the_perspicuity_of_scripture["The Perspicuity of Scripture"]
+        prolegomena__the_holy_scriptures --> prolegomena__the_perspicuity_of_scripture
+        prolegomena__the_canon_of_scripture["The Canon of Scripture"]
+        prolegomena__the_holy_scriptures --> prolegomena__the_canon_of_scripture
+        prolegomena__the_old_testament_canon["The Old Testament Canon"]
+        prolegomena__the_canon_of_scripture --> prolegomena__the_old_testament_canon
+        prolegomena__the_new_testament_canon["The New Testament Canon"]
+        prolegomena__the_canon_of_scripture --> prolegomena__the_new_testament_canon
+        prolegomena__the_woman_caught_in_adultery["The Woman Caught in Adultery (passage)"]
+        prolegomena__the_canon_of_scripture --> prolegomena__the_woman_caught_in_adultery
+    end
+    ROOT --> topic__prolegomena
+
+    subgraph topic__god_sg["God"]
+        direction TD
+        topic__god["God<br/><small>Theology Proper</small>"]
+        god__the_existence_of_god["The Existence of God"]
+        topic__god --> god__the_existence_of_god
+        god__the_knowledge_of_god["The Knowledge of God"]
+        topic__god --> god__the_knowledge_of_god
+        god__the_being_of_god["The Being of God"]
+        topic__god --> god__the_being_of_god
+        god__the_names_of_god["The Names of God"]
+        topic__god --> god__the_names_of_god
+        god__the_attributes_of_god["The Attributes of God"]
+        topic__god --> god__the_attributes_of_god
+        god__the_trinity["The Trinity"]
+        topic__god --> god__the_trinity
+        god__the_holy_spirit["The Holy Spirit"]
+        god__the_trinity --> god__the_holy_spirit
+        god__eternal_generation["Eternal Generation"]
+        god__the_trinity --> god__eternal_generation
+        god__the_filioque["The Filioque"]
+        god__the_trinity --> god__the_filioque
+        god__homoousios["Homoousios"]
+        god__the_trinity --> god__homoousios
+        god__person_and_hypostasis["Person and Hypostasis"]
+        god__the_trinity --> god__person_and_hypostasis
+        god__the_nicene_creed["The Nicene Creed (creed)"]
+        god__the_trinity --> god__the_nicene_creed
+    end
+    ROOT --> topic__god
+
+    subgraph topic__the_works_of_god_sg["The Works of God"]
+        direction TD
+        topic__the_works_of_god["The Works of God<br/><small>The Acts of God</small>"]
+        the_works_of_god__the_decree_of_god["The Decree of God"]
+        topic__the_works_of_god --> the_works_of_god__the_decree_of_god
+        the_works_of_god__predestination["Predestination"]
+        the_works_of_god__the_decree_of_god --> the_works_of_god__predestination
+        the_works_of_god__election["Election"]
+        the_works_of_god__predestination --> the_works_of_god__election
+        the_works_of_god__unconditional_election["Unconditional Election"]
+        the_works_of_god__predestination --> the_works_of_god__unconditional_election
+        the_works_of_god__the_execution_of_the_decree_of_god["The Execution of the Decree of God"]
+        the_works_of_god__the_decree_of_god --> the_works_of_god__the_execution_of_the_decree_of_god
+        the_works_of_god__creation["Creation"]
+        topic__the_works_of_god --> the_works_of_god__creation
+        the_works_of_god__angels["Angels"]
+        the_works_of_god__creation --> the_works_of_god__angels
+        the_works_of_god__angelic_hierarchy["Angelic Hierarchy (question)"]
+        the_works_of_god__angels --> the_works_of_god__angelic_hierarchy
+        the_works_of_god__man["Man"]
+        the_works_of_god__creation --> the_works_of_god__man
+        the_works_of_god__providence["Providence"]
+        topic__the_works_of_god --> the_works_of_god__providence
+    end
+    ROOT --> topic__the_works_of_god
+
+    subgraph topic__covenant_theology_sg["Covenant Theology"]
+        direction TD
+        topic__covenant_theology["Covenant Theology"]
+        covenant_theology__the_covenant_of_works["The Covenant of Works"]
+        topic__covenant_theology --> covenant_theology__the_covenant_of_works
+        covenant_theology__the_law["The Law"]
+        covenant_theology__the_covenant_of_works --> covenant_theology__the_law
+        covenant_theology__the_moral_law["The Moral Law"]
+        covenant_theology__the_law --> covenant_theology__the_moral_law
+        covenant_theology__the_ceremonial_law["The Ceremonial Law"]
+        covenant_theology__the_law --> covenant_theology__the_ceremonial_law
+        covenant_theology__the_judicial_law["The Judicial Law"]
+        covenant_theology__the_law --> covenant_theology__the_judicial_law
+        covenant_theology__sin["Sin"]
+        covenant_theology__the_covenant_of_works --> covenant_theology__sin
+        covenant_theology__the_fall["The Fall"]
+        covenant_theology__sin --> covenant_theology__the_fall
+        covenant_theology__original_sin["Original Sin"]
+        covenant_theology__sin --> covenant_theology__original_sin
+        covenant_theology__total_depravity["Total Depravity"]
+        covenant_theology__original_sin --> covenant_theology__total_depravity
+        covenant_theology__actual_sin["Actual Sin"]
+        covenant_theology__sin --> covenant_theology__actual_sin
+        covenant_theology__free_will["Free Will"]
+        covenant_theology__the_covenant_of_works --> covenant_theology__free_will
+        covenant_theology__the_bondage_of_the_will["The Bondage of the Will"]
+        covenant_theology__free_will --> covenant_theology__the_bondage_of_the_will
+        covenant_theology__synergism["Synergism (question)"]
+        covenant_theology__free_will --> covenant_theology__synergism
+        covenant_theology__the_covenant_of_redemption["The Covenant of Redemption"]
+        topic__covenant_theology --> covenant_theology__the_covenant_of_redemption
+        covenant_theology__the_covenant_of_grace["The Covenant of Grace"]
+        topic__covenant_theology --> covenant_theology__the_covenant_of_grace
+    end
+    ROOT --> topic__covenant_theology
+
+    subgraph topic__christ_sg["Christ"]
+        direction TD
+        topic__christ["Christ<br/><small>Christology</small>"]
+        christ__the_person_of_christ["The Person of Christ"]
+        topic__christ --> christ__the_person_of_christ
+        christ__the_deity_of_christ["The Deity of Christ"]
+        christ__the_person_of_christ --> christ__the_deity_of_christ
+        christ__the_incarnation["The Incarnation"]
+        christ__the_person_of_christ --> christ__the_incarnation
+        christ__the_two_natures_of_christ["The Two Natures of Christ"]
+        christ__the_person_of_christ --> christ__the_two_natures_of_christ
+        christ__theotokos["Theotokos"]
+        christ__the_person_of_christ --> christ__theotokos
+        christ__the_offices_of_christ["The Offices of Christ"]
+        topic__christ --> christ__the_offices_of_christ
+        christ__the_prophetical_office["The Prophetical Office"]
+        christ__the_offices_of_christ --> christ__the_prophetical_office
+        christ__the_priestly_office["The Priestly Office"]
+        christ__the_offices_of_christ --> christ__the_priestly_office
+        christ__the_oblation_of_christ["The Oblation of Christ"]
+        christ__the_priestly_office --> christ__the_oblation_of_christ
+        christ__the_intercession_of_christ["The Intercession of Christ"]
+        christ__the_priestly_office --> christ__the_intercession_of_christ
+        christ__christ_the_sole_mediator["Christ the Sole Mediator"]
+        christ__the_priestly_office --> christ__christ_the_sole_mediator
+        christ__the_kingly_office["The Kingly Office"]
+        christ__the_offices_of_christ --> christ__the_kingly_office
+        christ__the_work_of_christ["The Work of Christ"]
+        topic__christ --> christ__the_work_of_christ
+        christ__the_estates_of_christ["The Estates of Christ"]
+        christ__the_work_of_christ --> christ__the_estates_of_christ
+        christ__the_humiliation_of_christ["The Humiliation of Christ"]
+        christ__the_estates_of_christ --> christ__the_humiliation_of_christ
+        christ__the_conception_of_christ["The Conception of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_conception_of_christ
+        christ__the_birth_of_christ["The Birth of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_birth_of_christ
+        christ__the_life_of_christ["The Life of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_life_of_christ
+        christ__the_passion_of_christ["The Passion of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_passion_of_christ
+        christ__the_death_of_christ["The Death of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_death_of_christ
+        christ__the_burial_of_christ["The Burial of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_burial_of_christ
+        christ__christs_descent_into_hell["Christ's Descent into Hell"]
+        christ__the_humiliation_of_christ --> christ__christs_descent_into_hell
+        christ__the_satisfaction_of_christ["The Satisfaction of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_satisfaction_of_christ
+        christ__the_atonement_of_christ["The Atonement of Christ"]
+        christ__the_humiliation_of_christ --> christ__the_atonement_of_christ
+        christ__penal_substitutionary_atonement["Penal Substitutionary Atonement"]
+        christ__the_atonement_of_christ --> christ__penal_substitutionary_atonement
+        christ__limited_definite_atonement["Limited/Definite Atonement"]
+        christ__the_atonement_of_christ --> christ__limited_definite_atonement
+        christ__ransom_theory["Ransom Theory (question)"]
+        christ__the_atonement_of_christ --> christ__ransom_theory
+        christ__moral_influence_theory["Moral Influence Theory (question)"]
+        christ__the_atonement_of_christ --> christ__moral_influence_theory
+        christ__the_exaltation_of_christ["The Exaltation of Christ"]
+        christ__the_estates_of_christ --> christ__the_exaltation_of_christ
+        christ__the_resurrection_of_christ["The Resurrection of Christ"]
+        christ__the_exaltation_of_christ --> christ__the_resurrection_of_christ
+        christ__the_ascension_of_christ["The Ascension of Christ"]
+        christ__the_exaltation_of_christ --> christ__the_ascension_of_christ
+        christ__the_session_of_christ["The Session of Christ"]
+        christ__the_exaltation_of_christ --> christ__the_session_of_christ
+    end
+    ROOT --> topic__christ
+
+    subgraph topic__salvation_sg["Salvation"]
+        direction TD
+        topic__salvation["Salvation<br/><small>Soteriology</small>"]
+        salvation__the_gospel["The Gospel"]
+        topic__salvation --> salvation__the_gospel
+        salvation__the_ordo_salutis["The Ordo Salutis"]
+        topic__salvation --> salvation__the_ordo_salutis
+        salvation__mystical_union_with_christ["Mystical Union with Christ"]
+        salvation__the_ordo_salutis --> salvation__mystical_union_with_christ
+        salvation__duplex_gratia["Duplex Gratia"]
+        salvation__the_ordo_salutis --> salvation__duplex_gratia
+        salvation__calling["Calling"]
+        salvation__the_ordo_salutis --> salvation__calling
+        salvation__effectual_calling["Effectual Calling"]
+        salvation__calling --> salvation__effectual_calling
+        salvation__irresistible_grace["Irresistible Grace"]
+        salvation__calling --> salvation__irresistible_grace
+        salvation__regeneration["Regeneration"]
+        salvation__the_ordo_salutis --> salvation__regeneration
+        salvation__faith["Faith"]
+        salvation__the_ordo_salutis --> salvation__faith
+        salvation__justification["Justification"]
+        salvation__the_ordo_salutis --> salvation__justification
+        salvation__imputed_righteousness["Imputed Righteousness"]
+        salvation__justification --> salvation__imputed_righteousness
+        salvation__sola_gratia["Sola Gratia"]
+        salvation__justification --> salvation__sola_gratia
+        salvation__reconciliation["Reconciliation"]
+        salvation__the_ordo_salutis --> salvation__reconciliation
+        salvation__adoption["Adoption"]
+        salvation__the_ordo_salutis --> salvation__adoption
+        salvation__christian_liberty["Christian Liberty"]
+        salvation__the_ordo_salutis --> salvation__christian_liberty
+        salvation__sanctification["Sanctification"]
+        salvation__the_ordo_salutis --> salvation__sanctification
+        salvation__repentance["Repentance"]
+        salvation__the_ordo_salutis --> salvation__repentance
+        salvation__conversion["Conversion"]
+        salvation__the_ordo_salutis --> salvation__conversion
+        salvation__good_works["Good Works"]
+        salvation__the_ordo_salutis --> salvation__good_works
+        salvation__supererogation["Supererogation (question)"]
+        salvation__good_works --> salvation__supererogation
+        salvation__perseverance["Perseverance"]
+        salvation__the_ordo_salutis --> salvation__perseverance
+        salvation__assurance["Assurance"]
+        salvation__perseverance --> salvation__assurance
+        salvation__glorification["Glorification"]
+        salvation__the_ordo_salutis --> salvation__glorification
+        salvation__infant_salvation["Infant Salvation (question)"]
+        topic__salvation --> salvation__infant_salvation
+    end
+    ROOT --> topic__salvation
+
+    subgraph topic__the_church_sacraments_and_state_sg["The Church, Sacraments & State"]
+        direction TD
+        topic__the_church_sacraments_and_state["The Church, Sacraments & State<br/><small>Ecclesiology</small>"]
+        the_church_sacraments_and_state__the_church["The Church"]
+        topic__the_church_sacraments_and_state --> the_church_sacraments_and_state__the_church
+        the_church_sacraments_and_state__no_salvation_outside_the_church["No Salvation Outside the Church"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__no_salvation_outside_the_church
+        the_church_sacraments_and_state__the_visible_church["The Visible Church"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__the_visible_church
+        the_church_sacraments_and_state__the_church_as_the_kingdom_of_god["The Church as the Kingdom of God"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__the_church_as_the_kingdom_of_god
+        the_church_sacraments_and_state__polity["Polity"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__polity
+        the_church_sacraments_and_state__councils["Councils"]
+        the_church_sacraments_and_state__polity --> the_church_sacraments_and_state__councils
+        the_church_sacraments_and_state__the_papacy["The Papacy"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__the_papacy
+        the_church_sacraments_and_state__papal_primacy["Papal Primacy"]
+        the_church_sacraments_and_state__the_papacy --> the_church_sacraments_and_state__papal_primacy
+        the_church_sacraments_and_state__the_rock_of_matthew_16_18["The Rock of Matthew 16:18 (passage)"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__the_rock_of_matthew_16_18
+        the_church_sacraments_and_state__apostolic_succession["Apostolic Succession"]
+        the_church_sacraments_and_state__the_church --> the_church_sacraments_and_state__apostolic_succession
+        the_church_sacraments_and_state__the_sacraments["The Sacraments"]
+        topic__the_church_sacraments_and_state --> the_church_sacraments_and_state__the_sacraments
+        the_church_sacraments_and_state__baptism["Baptism"]
+        the_church_sacraments_and_state__the_sacraments --> the_church_sacraments_and_state__baptism
+        the_church_sacraments_and_state__infant_baptism["Infant Baptism"]
+        the_church_sacraments_and_state__baptism --> the_church_sacraments_and_state__infant_baptism
+        the_church_sacraments_and_state__believers_baptism["Believer's Baptism"]
+        the_church_sacraments_and_state__baptism --> the_church_sacraments_and_state__believers_baptism
+        the_church_sacraments_and_state__baptismal_regeneration["Baptismal Regeneration"]
+        the_church_sacraments_and_state__baptism --> the_church_sacraments_and_state__baptismal_regeneration
+        the_church_sacraments_and_state__the_lords_supper["The Lord's Supper"]
+        the_church_sacraments_and_state__the_sacraments --> the_church_sacraments_and_state__the_lords_supper
+        the_church_sacraments_and_state__real_presence["Real Presence"]
+        the_church_sacraments_and_state__the_lords_supper --> the_church_sacraments_and_state__real_presence
+        the_church_sacraments_and_state__figurative_language["Figurative Language"]
+        the_church_sacraments_and_state__the_lords_supper --> the_church_sacraments_and_state__figurative_language
+        the_church_sacraments_and_state__transubstantiation["Transubstantiation (question)"]
+        the_church_sacraments_and_state__the_lords_supper --> the_church_sacraments_and_state__transubstantiation
+        the_church_sacraments_and_state__the_civil_magistrate["The Civil Magistrate"]
+        topic__the_church_sacraments_and_state --> the_church_sacraments_and_state__the_civil_magistrate
+    end
+    ROOT --> topic__the_church_sacraments_and_state
+
+    subgraph topic__the_christian_life_sg["The Christian Life"]
+        direction TD
+        topic__the_christian_life["The Christian Life"]
+        the_christian_life__religion["Religion"]
+        topic__the_christian_life --> the_christian_life__religion
+        the_christian_life__worship["Worship"]
+        topic__the_christian_life --> the_christian_life__worship
+        the_christian_life__lords_day_worship["Lord's Day Worship (practice)"]
+        the_christian_life__worship --> the_christian_life__lords_day_worship
+        the_christian_life__fasting["Fasting (practice)"]
+        the_christian_life__lords_day_worship --> the_christian_life__fasting
+        the_christian_life__liturgical_practice["Liturgical Practice (practice)"]
+        the_christian_life__lords_day_worship --> the_christian_life__liturgical_practice
+        the_christian_life__the_sign_of_the_cross["The Sign of the Cross (practice)"]
+        the_christian_life__lords_day_worship --> the_christian_life__the_sign_of_the_cross
+        the_christian_life__images["Images (practice)"]
+        the_christian_life__worship --> the_christian_life__images
+        the_christian_life__iconoclasm["Iconoclasm (practice)"]
+        the_christian_life__images --> the_christian_life__iconoclasm
+        the_christian_life__moral_issues["Moral Issues"]
+        topic__the_christian_life --> the_christian_life__moral_issues
+        the_christian_life__abortion["Abortion (question)"]
+        the_christian_life__moral_issues --> the_christian_life__abortion
+        the_christian_life__homosexuality["Homosexuality (question)"]
+        the_christian_life__moral_issues --> the_christian_life__homosexuality
+        the_christian_life__the_law_of_continence["The Law of Continence (practice)"]
+        the_christian_life__moral_issues --> the_christian_life__the_law_of_continence
+        the_christian_life__marriage_and_celibacy["Marriage & Celibacy (practice)"]
+        the_christian_life__the_law_of_continence --> the_christian_life__marriage_and_celibacy
+        the_christian_life__prayer["Prayer (practice)"]
+        topic__the_christian_life --> the_christian_life__prayer
+        the_christian_life__virtues["Virtues"]
+        topic__the_christian_life --> the_christian_life__virtues
+    end
+    ROOT --> topic__the_christian_life
+
+    subgraph topic__mariology_and_dulia_sg["Mariology & Dulia"]
+        direction TD
+        topic__mariology_and_dulia["Mariology & Dulia"]
+        mariology_and_dulia__the_perpetual_virginity_of_mary["The Perpetual Virginity of Mary"]
+        topic__mariology_and_dulia --> mariology_and_dulia__the_perpetual_virginity_of_mary
+        mariology_and_dulia__the_sinfulness_of_mary["The Sinfulness of Mary"]
+        topic__mariology_and_dulia --> mariology_and_dulia__the_sinfulness_of_mary
+        mariology_and_dulia__the_bodily_assumption_of_mary["The Bodily Assumption of Mary"]
+        topic__mariology_and_dulia --> mariology_and_dulia__the_bodily_assumption_of_mary
+        mariology_and_dulia__praying_to_mary_and_the_saints["Praying to Mary & the Saints (practice)"]
+        topic__mariology_and_dulia --> mariology_and_dulia__praying_to_mary_and_the_saints
+        mariology_and_dulia__invocation_of_the_saints["Invocation of the Saints"]
+        mariology_and_dulia__praying_to_mary_and_the_saints --> mariology_and_dulia__invocation_of_the_saints
+        mariology_and_dulia__commemoration_of_the_saints["Commemoration of the Saints"]
+        mariology_and_dulia__praying_to_mary_and_the_saints --> mariology_and_dulia__commemoration_of_the_saints
+        mariology_and_dulia__the_merits_of_the_saints["The Merits of the Saints"]
+        mariology_and_dulia__praying_to_mary_and_the_saints --> mariology_and_dulia__the_merits_of_the_saints
+    end
+    ROOT --> topic__mariology_and_dulia
+
+    subgraph topic__eschatology_sg["Eschatology"]
+        direction TD
+        topic__eschatology["Eschatology"]
+        eschatology__death["Death"]
+        topic__eschatology --> eschatology__death
+        eschatology__the_intermediate_state["The Intermediate State"]
+        topic__eschatology --> eschatology__the_intermediate_state
+        eschatology__the_subterranean_intermediate_state["The Subterranean Intermediate State"]
+        eschatology__the_intermediate_state --> eschatology__the_subterranean_intermediate_state
+        eschatology__purgatory["Purgatory"]
+        eschatology__the_intermediate_state --> eschatology__purgatory
+        eschatology__souls_cannot_return["Souls Cannot Return (question)"]
+        eschatology__the_intermediate_state --> eschatology__souls_cannot_return
+        eschatology__the_millennial_kingdom["The Millennial Kingdom"]
+        topic__eschatology --> eschatology__the_millennial_kingdom
+        eschatology__the_second_coming_of_christ["The Second Coming of Christ"]
+        topic__eschatology --> eschatology__the_second_coming_of_christ
+        eschatology__the_general_resurrection["The General Resurrection"]
+        topic__eschatology --> eschatology__the_general_resurrection
+        eschatology__the_final_judgment["The Final Judgment"]
+        topic__eschatology --> eschatology__the_final_judgment
+        eschatology__the_final_estate["The Final Estate"]
+        topic__eschatology --> eschatology__the_final_estate
+        eschatology__heaven["Heaven"]
+        eschatology__the_final_estate --> eschatology__heaven
+        eschatology__hell["Hell"]
+        eschatology__the_final_estate --> eschatology__hell
+    end
+    ROOT --> topic__eschatology
+
+    subgraph topic__heresies_and_schisms_sg["Heresies & Schisms"]
+        direction TD
+        topic__heresies_and_schisms["Heresies & Schisms"]
+        heresies_and_schisms__arianism["Arianism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__arianism
+        heresies_and_schisms__modalism["Modalism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__modalism
+        heresies_and_schisms__binitarianism["Binitarianism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__binitarianism
+        heresies_and_schisms__adoptionism["Adoptionism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__adoptionism
+        heresies_and_schisms__montanism["Montanism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__montanism
+        heresies_and_schisms__logos_christology["Logos Christology (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__logos_christology
+        heresies_and_schisms__nestorianism["Nestorianism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__nestorianism
+        heresies_and_schisms__apollinarianism["Apollinarianism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__apollinarianism
+        heresies_and_schisms__monophysitism["Monophysitism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__monophysitism
+        heresies_and_schisms__monotheletism["Monotheletism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__monotheletism
+        heresies_and_schisms__docetism["Docetism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__docetism
+        heresies_and_schisms__novatianism["Novatianism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__novatianism
+        heresies_and_schisms__donatism["Donatism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__donatism
+        heresies_and_schisms__gnosticism["Gnosticism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__gnosticism
+        heresies_and_schisms__marcionism["Marcionism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__marcionism
+        heresies_and_schisms__catharism["Catharism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__catharism
+        heresies_and_schisms__paulicianism["Paulicianism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__paulicianism
+        heresies_and_schisms__bogomilism["Bogomilism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__bogomilism
+        heresies_and_schisms__universalism["Universalism (heresy)"]
+        topic__heresies_and_schisms --> heresies_and_schisms__universalism
+    end
+    ROOT --> topic__heresies_and_schisms

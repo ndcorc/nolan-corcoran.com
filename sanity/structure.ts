@@ -1,6 +1,7 @@
 import type { StructureResolver } from 'sanity/structure';
 import { apiVersion } from './env';
 import { PATRISTIC_QUOTE_TYPES } from './schemaTypes/patristicVocabulary';
+import { TAXONOMY_TYPES } from './schemaTypes/taxonomy';
 import { comparePatristicTopics } from '../src/lib/apologetics/patristicTaxonomyOrder';
 
 function topicQuotesList(S: Parameters<StructureResolver>[0], topicId: string) {
@@ -123,7 +124,82 @@ export const structure: StructureResolver = (S, context) =>
                                 .child(S.documentTypeList('patristicPosition').title('Positions'))
                         ])
                 ),
-            ...S.documentTypeListItems().filter(
-                (item) => !PATRISTIC_QUOTE_TYPES.includes(item.getId?.() as (typeof PATRISTIC_QUOTE_TYPES)[number])
-            )
+            S.listItem()
+                .title('Theological Taxonomy')
+                .child(
+                    S.list()
+                        .title('Theological Taxonomy')
+                        .items([
+                            S.listItem().title('Topics').child(async () => {
+                                const client = context.getClient({ apiVersion });
+                                const topics = await client.fetch<
+                                    Array<{ _id: string; title: string }>
+                                >('*[_type == "topic"] | order(order asc){ _id, title }');
+
+                                return S.list()
+                                    .title('Topics')
+                                    .items(
+                                        topics.map((topic) =>
+                                            S.listItem()
+                                                .id(topic._id)
+                                                .title(topic.title)
+                                                .child(
+                                                    S.list()
+                                                        .title(topic.title)
+                                                        .items([
+                                                            S.listItem()
+                                                                .title('Subtopics')
+                                                                .child(
+                                                                    S.documentList()
+                                                                        .title('Subtopics')
+                                                                        .schemaType('subtopic')
+                                                                        .filter(
+                                                                            '_type == "subtopic" && topic._ref == $topicId'
+                                                                        )
+                                                                        .params({
+                                                                            topicId: topic._id
+                                                                        })
+                                                                        .defaultOrdering([
+                                                                            {
+                                                                                field: 'order',
+                                                                                direction: 'asc'
+                                                                            }
+                                                                        ])
+                                                                ),
+                                                            S.listItem()
+                                                                .title('Edit Topic')
+                                                                .child(
+                                                                    S.document()
+                                                                        .schemaType('topic')
+                                                                        .documentId(topic._id)
+                                                                )
+                                                        ])
+                                                )
+                                        )
+                                    );
+                            }),
+                            S.listItem()
+                                .title('All Subtopics')
+                                .child(S.documentTypeList('subtopic').title('All Subtopics')),
+                            S.listItem()
+                                .title('Heresies & Schisms')
+                                .child(
+                                    S.documentList()
+                                        .title('Heresies & Schisms')
+                                        .schemaType('subtopic')
+                                        .filter('_type == "subtopic" && kind == "heresy"')
+                                        .defaultOrdering([{ field: 'title', direction: 'asc' }])
+                                ),
+                            S.listItem()
+                                .title('Tags')
+                                .child(S.documentTypeList('tag').title('Tags'))
+                        ])
+                ),
+            ...S.documentTypeListItems().filter((item) => {
+                const id = item.getId?.() ?? '';
+                return (
+                    !PATRISTIC_QUOTE_TYPES.includes(id as (typeof PATRISTIC_QUOTE_TYPES)[number]) &&
+                    !TAXONOMY_TYPES.includes(id as (typeof TAXONOMY_TYPES)[number])
+                );
+            })
         ]);

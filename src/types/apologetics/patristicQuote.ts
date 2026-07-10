@@ -15,8 +15,16 @@ export interface PatristicQuote {
     quote: string;
     /** Rich quote body with inline bold / italic marks from Sanity. */
     quoteBlocks: PortableTextBlock[];
+    /** Primary topic display title (from new taxonomy when assigned). */
     topic: string;
+    /** Primary topic slug for filtering (null when only legacy labels exist). */
+    topicSlug: string | null;
+    /** All topic slugs covered by assigned subtopics. */
+    topicSlugs: string[];
+    /** Subtopic display titles. */
     subtopics: string[];
+    /** Subtopic slugs for filtering. */
+    subtopicSlugs: string[];
     position: QuotePosition | '';
     book: string;
     section: string;

@@ -7,8 +7,11 @@ import {
     computePatristicQuoteStats,
     filterAndSortPatristicQuotes,
     getPatristicFilterOptions,
-    hasActivePatristicFilters
+    getVisibleSubtopicFilterOptions,
+    hasActivePatristicFilters,
+    sanitizeSubtopicFilters
 } from '@/lib/apologetics/patristicQuotes';
+import type { TheologicalTaxonomy } from '@/lib/apologetics/theologicalTaxonomy';
 import { QuoteFilterBar } from './QuoteFilterBar';
 import { QuoteSortBar } from './QuoteSortBar';
 import { QuoteStats } from './QuoteStats';
@@ -34,17 +37,29 @@ const EMPTY_FILTERS: PatristicQuoteFilters = {
 
 interface PatristicQuotesAppProps {
     quotes: PatristicQuote[];
+    taxonomy: TheologicalTaxonomy;
 }
 
-export function PatristicQuotesApp({ quotes }: PatristicQuotesAppProps) {
+export function PatristicQuotesApp({ quotes, taxonomy }: PatristicQuotesAppProps) {
     const [filters, setFilters] = useState<PatristicQuoteFilters>(EMPTY_FILTERS);
     const [sortBy, setSortBy] = useState<PatristicQuoteSortField>('father');
     const [sortDir, setSortDir] = useState<SortDirection>('asc');
     const [expandedId, setExpandedId] = useState<string | null>(null);
     const [view, setView] = useState<PatristicQuoteViewMode>('cards');
 
-    const filterOptions = useMemo(() => getPatristicFilterOptions(quotes), [quotes]);
+    const filterOptions = useMemo(
+        () => getPatristicFilterOptions(quotes, taxonomy),
+        [quotes, taxonomy]
+    );
+    const visibleSubtopicOptions = useMemo(
+        () => getVisibleSubtopicFilterOptions(filterOptions, filters.topic),
+        [filterOptions, filters.topic]
+    );
     const stats = useMemo(() => computePatristicQuoteStats(quotes), [quotes]);
+
+    const handleFilterChange = (next: PatristicQuoteFilters) => {
+        setFilters(sanitizeSubtopicFilters(next, filterOptions));
+    };
 
     const filteredQuotes = useMemo(
         () => filterAndSortPatristicQuotes(quotes, filters, sortBy, sortDir),
@@ -62,6 +77,10 @@ export function PatristicQuotesApp({ quotes }: PatristicQuotesAppProps) {
 
     const handleClearFilters = () => setFilters(EMPTY_FILTERS);
 
+    const handleTopicChange = (topic: string | null) => {
+        handleFilterChange({ ...filters, topic, subtopics: [] });
+    };
+
     return (
         <Stack gap="lg" className="patristic-quotes-page">
             <Paper withBorder radius="md" p="md">
@@ -73,7 +92,9 @@ export function PatristicQuotesApp({ quotes }: PatristicQuotesAppProps) {
                 <QuoteFilterBar
                     filters={filters}
                     filterOptions={filterOptions}
-                    onChange={setFilters}
+                    subtopicOptions={visibleSubtopicOptions}
+                    onChange={handleFilterChange}
+                    onTopicChange={handleTopicChange}
                     onClear={handleClearFilters}
                     hasActiveFilters={hasActivePatristicFilters(filters)}
                 />

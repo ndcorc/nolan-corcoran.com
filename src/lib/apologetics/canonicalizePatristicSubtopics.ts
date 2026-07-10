@@ -196,7 +196,11 @@ export const PATRISTIC_SUBTOPIC_ALIASES: Record<string, string | string[]> = {
     'Descent into Hell': 'Intermediate State',
     Purgatory: 'Intermediate State',
     'Souls Cannot Return': 'Souls Cannot Return',
-    'Pagan Antecedents': 'Eschatological Purging'
+
+    // Natural theology
+    'Innate Knowledge of God': 'Innate Knowledge of God',
+    Pagan: 'Pagan',
+    'Pagan Antecedents': 'Pagan'
 };
 
 function expandAlias(label: string): string[] {

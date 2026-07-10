@@ -2,7 +2,27 @@ import { canonicalizePatristicSubtopics } from '@/lib/apologetics/canonicalizePa
 import { normalizePatristicQuoteText } from '@/lib/apologetics/patristicQuoteText';
 import { resolvePatristicEra } from '@/lib/apologetics/patristicQuotesEras';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
-import type { SanityPatristicQuote } from '@/types/sanity';
+import type { SanityPatristicQuote, SanityTaxonomySubtopic } from '@/types/sanity';
+
+function sortTaxonomySubtopics(subtopics: SanityTaxonomySubtopic[]): SanityTaxonomySubtopic[] {
+    return [...subtopics].sort((a, b) => {
+        if (a.topicOrder !== b.topicOrder) return a.topicOrder - b.topicOrder;
+        return a.order - b.order;
+    });
+}
+
+function mapTaxonomyFields(doc: SanityPatristicQuote) {
+    const assigned = sortTaxonomySubtopics(doc.taxonomySubtopics ?? []);
+    if (assigned.length === 0) return null;
+
+    return {
+        topic: assigned[0].topicTitle,
+        topicSlug: assigned[0].topicSlug,
+        topicSlugs: [...new Set(assigned.map((subtopic) => subtopic.topicSlug))],
+        subtopics: assigned.map((subtopic) => subtopic.title),
+        subtopicSlugs: assigned.map((subtopic) => subtopic.slug)
+    };
+}
 
 export function mapSanityPatristicQuote(doc: SanityPatristicQuote): PatristicQuote {
     const rawSubtopics = doc.subtopics?.length
@@ -12,6 +32,8 @@ export function mapSanityPatristicQuote(doc: SanityPatristicQuote): PatristicQuo
           : [];
 
     const { blocks, plain } = normalizePatristicQuoteText(doc.quoteText);
+    const taxonomy = mapTaxonomyFields(doc);
+    const legacySubtopics = canonicalizePatristicSubtopics(rawSubtopics);
 
     return {
         id: doc.legacyId,
@@ -24,8 +46,11 @@ export function mapSanityPatristicQuote(doc: SanityPatristicQuote): PatristicQuo
         ref: doc.sourceRef ?? '',
         quote: plain,
         quoteBlocks: blocks,
-        topic: doc.topic,
-        subtopics: canonicalizePatristicSubtopics(rawSubtopics),
+        topic: taxonomy?.topic ?? doc.topic,
+        topicSlug: taxonomy?.topicSlug ?? null,
+        topicSlugs: taxonomy?.topicSlugs ?? [],
+        subtopics: taxonomy?.subtopics ?? legacySubtopics,
+        subtopicSlugs: taxonomy?.subtopicSlugs ?? [],
         position: doc.position ?? '',
         book: doc.book ?? '',
         section: doc.section ?? '',

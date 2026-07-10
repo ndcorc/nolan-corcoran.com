@@ -158,10 +158,38 @@ export interface SanityPatristicQuote {
     subtopics?: string[];
     /** @deprecated Legacy field — mapped to subtopics when present */
     subtopic?: string;
+    taxonomySubtopics?: SanityTaxonomySubtopic[];
     position: 'Reformed' | 'Roman Catholic' | 'Nuanced' | '';
     book: string;
     section: string;
     notes: string;
+}
+
+export interface SanityTaxonomySubtopic {
+    title: string;
+    slug: string;
+    order: number;
+    topicSlug: string;
+    topicTitle: string;
+    topicOrder: number;
+    parentSlug?: string | null;
+}
+
+export interface SanityTaxonomyTopic {
+    title: string;
+    slug: string;
+    order: number;
+    aliases?: string[];
+}
+
+export interface SanityTheologicalTaxonomy {
+    topics: SanityTaxonomyTopic[];
+    subtopics: Array<
+        SanityTaxonomySubtopic & {
+            kind?: string;
+            aliases?: string[];
+        }
+    >;
 }
 
 export interface PatristicQuoteSlug {

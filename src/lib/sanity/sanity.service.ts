@@ -11,7 +11,8 @@ import type {
     Quote,
     QuoteFilterOptions,
     SanityPatristicQuote,
-    PatristicQuoteSlug
+    PatristicQuoteSlug,
+    SanityTheologicalTaxonomy
 } from '@/types/sanity';
 import {
     getAllPostsQuery,
@@ -47,7 +48,8 @@ import {
     getAllPatristicQuotesQuery,
     getPatristicQuoteBySlugQuery,
     getPatristicQuoteSlugsQuery,
-    getRelatedPatristicQuotesQuery
+    getRelatedPatristicQuotesQuery,
+    getTheologicalTaxonomyQuery
 } from './sanity.queries';
 import { QueryParams } from 'next-sanity';
 
@@ -356,14 +358,32 @@ export class SanityService {
     async getRelatedPatristicQuotes(
         slug: string,
         father: string,
-        topic: string,
-        subtopics: string[],
+        topicSlug: string | null,
+        subtopicSlugs: string[],
+        legacyTopic: string,
+        legacySubtopics: string[],
         limit: number = 5
     ): Promise<SanityPatristicQuote[]> {
         return this.extractData(
             this.fetcher({
                 query: getRelatedPatristicQuotesQuery,
-                params: { slug, father, topic, subtopics, limit }
+                params: {
+                    slug,
+                    father,
+                    topicSlug: topicSlug ?? '',
+                    subtopicSlugs,
+                    legacyTopic,
+                    legacySubtopics,
+                    limit
+                }
+            })
+        );
+    }
+
+    async getTheologicalTaxonomy(): Promise<SanityTheologicalTaxonomy> {
+        return this.extractData(
+            this.fetcher({
+                query: getTheologicalTaxonomyQuery
             })
         );
     }

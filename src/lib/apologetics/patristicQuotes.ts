@@ -1,5 +1,9 @@
 import { ERA_ORDER } from '@/lib/apologetics/patristicQuotesTheme';
-import { comparePatristicTopics } from '@/lib/apologetics/patristicTaxonomyOrder';
+import {
+    buildTaxonomyFilterOptions,
+    filterSubtopicOptionsForTopic,
+    type TheologicalTaxonomy
+} from '@/lib/apologetics/theologicalTaxonomy';
 import type {
     PatristicQuote,
     PatristicQuoteFilters,
@@ -22,6 +26,11 @@ export function computePatristicQuoteStats(quotes: PatristicQuote[]): PatristicQ
     return { byEra, byPosition };
 }
 
+function quoteMatchesTopic(quote: PatristicQuote, topicSlug: string): boolean {
+    if (quote.topicSlug === topicSlug) return true;
+    return quote.topicSlugs.includes(topicSlug);
+}
+
 export function filterAndSortPatristicQuotes(
     quotes: PatristicQuote[],
     filters: PatristicQuoteFilters,
@@ -41,14 +50,21 @@ export function filterAndSortPatristicQuotes(
             quote.section.toLowerCase().includes(search) ||
             quote.notes.toLowerCase().includes(search);
 
+        const matchesTopic =
+            !filters.topic ||
+            (quote.topicSlug ? quoteMatchesTopic(quote, filters.topic) : quote.topic === filters.topic);
+
+        const matchesSubtopics =
+            filters.subtopics.length === 0 ||
+            filters.subtopics.some((subtopicSlug) => quote.subtopicSlugs.includes(subtopicSlug));
+
         return (
             matchesSearch &&
-            (!filters.topic || quote.topic === filters.topic) &&
+            matchesTopic &&
+            matchesSubtopics &&
             (!filters.father || quote.father === filters.father) &&
             (!filters.era || quote.era === filters.era) &&
             (!filters.source || quote.source === filters.source) &&
-            (filters.subtopics.length === 0 ||
-                filters.subtopics.some((subtopic) => quote.subtopics.includes(subtopic))) &&
             (!filters.position || quote.position === filters.position)
         );
     });
@@ -88,15 +104,48 @@ export function hasActivePatristicFilters(filters: PatristicQuoteFilters): boole
 
 const unique = (values: string[]) => [...new Set(values)].sort();
 
-export function getPatristicFilterOptions(quotes: PatristicQuote[]) {
+export function getPatristicFilterOptions(
+    quotes: PatristicQuote[],
+    taxonomy: TheologicalTaxonomy
+) {
+    const usedTopicSlugs = new Set(quotes.flatMap((quote) => quote.topicSlugs));
+    const usedSubtopicSlugs = new Set(quotes.flatMap((quote) => quote.subtopicSlugs));
+
+    const { topics, subtopics } = buildTaxonomyFilterOptions(
+        taxonomy,
+        usedTopicSlugs,
+        usedSubtopicSlugs
+    );
+
     return {
-        topics: unique(quotes.map((q) => q.topic)).sort(comparePatristicTopics),
+        topics,
+        subtopics,
         fathers: unique(quotes.map((q) => q.father)),
         eras: unique(quotes.map((q) => q.era)),
         sources: unique(quotes.map((q) => q.source).filter(Boolean)),
-        subtopics: unique(quotes.flatMap((q) => q.subtopics)),
         positions: unique(quotes.map((q) => q.position).filter(Boolean))
     };
 }
 
+export function getVisibleSubtopicFilterOptions(
+    filterOptions: ReturnType<typeof getPatristicFilterOptions>,
+    topicSlug: string | null
+) {
+    return filterSubtopicOptionsForTopic(filterOptions.subtopics, topicSlug);
+}
+
 export type PatristicFilterOptions = ReturnType<typeof getPatristicFilterOptions>;
+
+export function sanitizeSubtopicFilters(
+    filters: PatristicQuoteFilters,
+    filterOptions: PatristicFilterOptions
+): PatristicQuoteFilters {
+    if (!filters.topic || filters.subtopics.length === 0) return filters;
+
+    const allowed = new Set(
+        getVisibleSubtopicFilterOptions(filterOptions, filters.topic).map((option) => option.value)
+    );
+    const subtopics = filters.subtopics.filter((slug) => allowed.has(slug));
+    if (subtopics.length === filters.subtopics.length) return filters;
+    return { ...filters, subtopics };
+}

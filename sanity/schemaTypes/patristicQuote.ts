@@ -63,6 +63,14 @@ export default defineType({
             'patristicSubtopic',
             'One or more thematic labels. Quotes match a subtopic filter if any value is included.'
         ),
+        defineField({
+            name: 'taxonomySubtopics',
+            title: 'Taxonomy Subtopics',
+            type: 'array',
+            of: [{ type: 'reference', to: [{ type: 'subtopic' }] }],
+            description:
+                'Subtopics in the new theological taxonomy. The first entry is the primary placement; the topic is derived from it.'
+        }),
         defineVocabularyReferenceField('position', 'Position', 'patristicPosition'),
         defineVocabularyReferenceField('book', 'Source', 'patristicSource'),
         defineField({
