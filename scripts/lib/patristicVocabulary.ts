@@ -1,3 +1,7 @@
+import {
+    getPatristicFatherAliases,
+    normalizePatristicFatherTitle
+} from '@/lib/apologetics/patristicFatherAliases';
 import { slugify } from './patristicQuotesCsv';
 
 export const PATRISTIC_VOCABULARY_TYPES = [
@@ -17,17 +21,32 @@ export function patristicVocabularyId(type: PatristicVocabularyType, title: stri
 }
 
 export function patristicVocabularyDocument(type: PatristicVocabularyType, title: string) {
-    const trimmed = title.trim();
-    return {
+    const trimmed = (type === 'patristicFather' ? normalizePatristicFatherTitle(title) : title).trim();
+    const doc: {
+        _id: string;
+        _type: PatristicVocabularyType;
+        title: string;
+        slug: { _type: 'slug'; current: string };
+        aliases?: string[];
+    } = {
         _id: patristicVocabularyId(type, trimmed),
         _type: type,
         title: trimmed,
         slug: { _type: 'slug' as const, current: slugify(trimmed) }
     };
+
+    if (type === 'patristicFather') {
+        const aliases = getPatristicFatherAliases(trimmed);
+        if (aliases.length > 0) {
+            doc.aliases = aliases;
+        }
+    }
+
+    return doc;
 }
 
 export function patristicVocabularyReference(type: PatristicVocabularyType, title: string) {
-    const trimmed = title.trim();
+    const trimmed = (type === 'patristicFather' ? normalizePatristicFatherTitle(title) : title).trim();
     if (!trimmed) return undefined;
 
     return {

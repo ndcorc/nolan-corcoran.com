@@ -467,6 +467,7 @@ const patristicQuoteProjection = `
   legacyId,
   slug,
   "father": father->title,
+  "fatherAliases": coalesce(father->aliases, []),
   died,
   diedSort,
   "era": era->title,

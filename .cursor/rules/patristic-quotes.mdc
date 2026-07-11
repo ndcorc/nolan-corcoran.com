@@ -1,0 +1,74 @@
+---
+description: Patristic quotes data model, citation conventions, and CCEL as the gold-standard English translation source
+globs: **/*patristic*,**/apologetics/quotes/**,data/patristic_quotes_complete.csv
+alwaysApply: false
+---
+
+# Patristic Quotes
+
+## Gold standard: CCEL (Philip Schaff)
+
+For English translations of the early Church Fathers, prefer [CCEL Early Church Fathers](https://www.ccel.org/fathers) — the complete Schaff **ANF** (Ante-Nicene) and **NPNF** (Nicene and Post-Nicene) series. CCEL text is indexable, searchable, and linkable.
+
+When verifying, correcting, or adding quotes, **locate the passage on CCEL first** and align `Quote_Text` to that Schaff translation unless there is a documented reason not to (e.g. the quote is intentionally from a named modern translator).
+
+### CCEL URL patterns
+
+| Series | Volumes | Base URL |
+|--------|---------|----------|
+| ANF | I–X | `https://www.ccel.org/ccel/schaff/anf{01–10}.html` |
+| NPNF Series I | I–XIV | `https://www.ccel.org/ccel/schaff/npnf{101–114}.html` |
+| NPNF Series II | I–XIV | `https://www.ccel.org/ccel/schaff/npnf2{01–14}.html` |
+
+Use volume landing pages and in-volume search to find the exact chapter/section. Record a stable CCEL URL in `Source_Ref` or `Notes` (no dedicated URL field yet).
+
+### NPNF/ANF abbreviations in data
+
+Existing `Source_Ref` values use series shorthand — map them to CCEL:
+
+- `NPNF1` / `NPNF` (Series I) → `npnf1XX` (vol. 1 = 101, vol. 14 = 114)
+- `NPNF2` / `NPNF II` (Series II) → `npnf2XX` (vol. 1 = 201, vol. 14 = 214)
+- `ANF` → `anf0X` (vol. 1 = anf01, vol. 10 = anf10)
+
+## Citation field semantics
+
+Source of truth: `data/patristic_quotes_complete.csv` → Sanity `patristicQuote` → `/apologetics/quotes`.
+
+| CSV column | Meaning | Example |
+|------------|---------|---------|
+| `Source_Work` | Primary patristic **work title** only | `Homilies on Romans` |
+| `Source_Ref` | In-work reference + **translation locator** | `Homily 33; NPNF1 11:210` or CCEL URL |
+| `Book` | Secondary **compilation** (if any) | `Forged Catholicism`, `Berkhof — History of Christian Doctrine` |
+| `Section` | Section within that compilation only | `Holy Scripture` |
+| `Notes` | Editorial context, translator notes, mapping notes | Why text differs from secondary source |
+
+**Do not** put compilation titles in `Source_Work`. **Do not** confuse Sanity `patristicSource` vocab (maps to CSV `Book`) with the primary patristic work (`Source_Work`).
+
+Display/copy format: `"{quote}" — {father}, {source} {ref} · {book} · {section}`
+
+## Mapping difficult quotes
+
+Many rows cite a secondary source whose English text differs from Schaff (older translation, paraphrase, or direct from Greek/Latin). When fixing:
+
+1. Identify primary work + in-work location (chapter, homily, letter, etc.).
+2. Find the Schaff/CCEL passage at https://www.ccel.org/fathers.
+3. Update `Quote_Text` to match CCEL when the quote should reflect the standard English translation.
+4. Record `NPNF/ANF vol:page` and/or CCEL URL in `Source_Ref`; use `Notes` to explain discrepancies with the original secondary source.
+5. Leave `Book`/`Section` populated only when the quote was **indexed via** a secondary compilation — not when quoting CCEL/NPNF directly.
+
+Fallback order when CCEL lacks a work: named modern translator (note in `Source_Ref`/`Notes`) → PG/PL reference for the original language.
+
+## Adding or editing quotes
+
+- Assign next `FC###` ID; build slug from `{Father} {primarySubtopic} {ID}`.
+- Subtopics: pipe-separated (`Sola Scriptura|Tradition vs. Scripture`); use `canonicalizePatristicSubtopics`.
+- Quote markup in CSV: `**bold**`, `*italic*`, `***bold+italic***`.
+- After CSV changes: `yarn migrate:patristic-quotes` (and related migrate scripts as needed).
+- Follow existing `scripts/add*PatristicQuotes.ts` patterns for bulk imports.
+
+## Key paths
+
+- Data: `data/patristic_quotes_complete.csv`
+- Types: `src/types/apologetics/patristicQuote.ts`
+- Citation helper: `src/lib/apologetics/formatPatristicQuoteCitation.ts`
+- UI: `src/components/apologetics/quotes/`, `src/app/(site)/apologetics/quotes/`

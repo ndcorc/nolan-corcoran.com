@@ -39,6 +39,7 @@ export function mapSanityPatristicQuote(doc: SanityPatristicQuote): PatristicQuo
         id: doc.legacyId,
         slug: doc.slug.current,
         father: doc.father,
+        fatherAliases: doc.fatherAliases ?? [],
         died: doc.died,
         diedSort: doc.diedSort ?? 0,
         era: resolvePatristicEra(doc.father, doc.era),

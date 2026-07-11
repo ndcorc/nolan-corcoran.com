@@ -3,7 +3,7 @@
 import { Box, Group, Text, TextInput, Select, MultiSelect, Button } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { IconSearch, IconFilterX } from '@tabler/icons-react';
-import type { PatristicFilterOptions } from '@/lib/apologetics/patristicQuotes';
+import type { FatherFilterOption, PatristicFilterOptions } from '@/lib/apologetics/patristicQuotes';
 import type { TaxonomySubtopicFilterOption } from '@/lib/apologetics/theologicalTaxonomy';
 import type { PatristicQuoteFilters } from '@/types/apologetics/patristicQuote';
 
@@ -68,6 +68,32 @@ const subtopicsSelectStyles = {
 };
 
 const toOptions = (values: string[]) => values.map((value) => ({ value, label: value }));
+
+function isFatherSelectOption(
+    option: { value: string; label: string; disabled?: boolean } | { group: string }
+): option is { value: string; label: string; disabled?: boolean } {
+    return 'value' in option;
+}
+
+function filterFatherSelectOptions(
+    fathers: FatherFilterOption[],
+    options: Array<{ value: string; label: string; disabled?: boolean } | { group: string }>,
+    search: string
+) {
+    const query = search.trim().toLowerCase();
+    const selectableOptions = options.filter(isFatherSelectOption);
+    if (!query) return selectableOptions;
+
+    const aliasesByValue = new Map(fathers.map((father) => [father.value, father.aliases]));
+
+    return selectableOptions.filter((option) => {
+        const aliases = aliasesByValue.get(option.value) ?? [];
+        return (
+            option.label.toLowerCase().includes(query) ||
+            aliases.some((alias) => alias.toLowerCase().includes(query))
+        );
+    });
+}
 
 export function QuoteFilterBar({
     filters,
@@ -136,9 +162,15 @@ export function QuoteFilterBar({
                 <Select
                     {...sharedFilterProps}
                     placeholder="Father"
-                    data={toOptions(filterOptions.fathers)}
+                    data={filterOptions.fathers.map((father) => ({
+                        value: father.value,
+                        label: father.label
+                    }))}
                     value={filters.father}
                     onChange={(value) => update({ father: value })}
+                    filter={({ options, search }) =>
+                        filterFatherSelectOptions(filterOptions.fathers, options, search)
+                    }
                     style={{ flex: '1 1 140px', minWidth: 140 }}
                 />
                 <Select

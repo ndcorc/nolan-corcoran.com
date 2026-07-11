@@ -1,5 +1,6 @@
 import { execSync } from 'child_process';
 import path from 'path';
+import { normalizePatristicFatherTitle } from '../../src/lib/apologetics/patristicFatherAliases';
 
 export type TextSpan = { text: string; bold: boolean; italic: boolean };
 
@@ -21,12 +22,12 @@ const DOCX_PATH = path.join(process.cwd(), 'data/Patristics_on_the_Canon_formatt
 const FATHER_ALIASES: Record<string, string> = {
     'augustinus hibernicus': 'Augustinus Hibernicus',
     'the irish augustine': 'Augustinus Hibernicus',
-    'basil the great': 'Basil the Great',
-    'basil of caesarea': 'Basil the Great',
+    'basil the great': 'Basil of Caesarea',
+    'basil of caesarea': 'Basil of Caesarea',
     'bryennios list': 'Bryennios List',
     'cyril of jerusalem': 'Cyril of Jerusalem',
     'dialogue between timothy the christian and aquila the jew': 'Dialogue of Timothy and Aquila',
-    'gregory of nazianzus': 'Gregory of Nazianzus',
+    'gregory of nazianzus': 'Saint Gregory the Theologian',
     'gregory the great': 'Gregory the Great',
     'epiphanius of salamis': 'Epiphanius',
     'epiphanius of constantia': 'Epiphanius',
@@ -71,7 +72,8 @@ const FATHER_ALIASES: Record<string, string> = {
     'patriarch nikephoros i of constantinople': 'Nicephorus of Constantinople',
     'the sixty books': 'The Sixty Books',
     'melito of sardis': 'Melito of Sardis',
-    'origen': 'Origen',
+    'origen': 'Origen of Alexandria',
+    'origen of alexandria': 'Origen of Alexandria',
     'eusebius of caesarea': 'Eusebius of Caesarea',
     'rufinus': 'Rufinus',
     'bede': 'Bede',
@@ -83,14 +85,15 @@ const FATHER_ALIASES: Record<string, string> = {
     'council of florence': 'Council of Florence',
     'council of trent': 'Council of Trent',
     'alexander of alexandria': 'Alexander of Alexandria',
-    'ambrose of milan': 'Ambrose',
+    'ambrose of milan': 'Ambrose of Milan',
+    'ambrose': 'Ambrose of Milan',
     'ambrosiaster': 'Ambrosiaster',
     'caesarius of arles': 'Caesarius of Arles',
     'cyril of alexandria': 'Cyril of Alexandria',
     'didymus the blind': 'Didymus the Blind',
     'fulgentius of ruspe': 'Fulgentius of Ruspe',
     'gennadius of massilia': 'Gennadius of Massilia',
-    'gregory of nyssa': 'Gregory of Nyssa',
+    'gregory of nyssa': 'Gregory Nyssen',
     'hilarion the hermit': 'Hilarion the Hermit',
     'hippolytus of rome': 'Hippolytus of Rome',
     'irenaeus of lyons': 'Irenaeus',
@@ -270,7 +273,7 @@ function parseFatherHeader(header: string): { father: string; died: string; era:
             .trim();
 
     const era = inferEra(died, father);
-    return { father, died, era };
+    return { father: normalizePatristicFatherTitle(father), died, era };
 }
 
 function inferEra(died: string, father: string): string {

@@ -29,10 +29,50 @@ function definePatristicVocabulary(name: string, title: string) {
     });
 }
 
+export const patristicFather = defineType({
+    name: 'patristicFather',
+    title: 'Father',
+    type: 'document',
+    fields: [
+        defineField({
+            name: 'title',
+            title: 'Title',
+            type: 'string',
+            validation: (Rule) => Rule.required()
+        }),
+        defineField({
+            name: 'slug',
+            title: 'Slug',
+            type: 'slug',
+            options: {
+                source: 'title',
+                maxLength: 96
+            },
+            validation: (Rule) => Rule.required()
+        }),
+        defineField({
+            name: 'aliases',
+            title: 'Aliases',
+            type: 'array',
+            of: [{ type: 'string' }],
+            description:
+                'Alternate names for search. Searchable in the quote browser but not shown as separate Father filter options.'
+        })
+    ],
+    preview: {
+        select: { title: 'title', aliases: 'aliases' },
+        prepare({ title, aliases }) {
+            const aliasList = (aliases as string[] | undefined)?.filter(Boolean) ?? [];
+            return {
+                title,
+                subtitle: aliasList.length > 0 ? `aka ${aliasList.join(', ')}` : undefined
+            };
+        }
+    }
+});
 export const patristicTopic = definePatristicVocabulary('patristicTopic', 'Topic');
 export const patristicSubtopic = definePatristicVocabulary('patristicSubtopic', 'Subtopic');
 export const patristicEra = definePatristicVocabulary('patristicEra', 'Era');
-export const patristicFather = definePatristicVocabulary('patristicFather', 'Father');
 export const patristicSource = definePatristicVocabulary('patristicSource', 'Source');
 export const patristicWork = definePatristicVocabulary('patristicWork', 'Work');
 export const patristicPosition = definePatristicVocabulary('patristicPosition', 'Position');

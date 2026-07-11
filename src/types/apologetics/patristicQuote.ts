@@ -6,6 +6,7 @@ export interface PatristicQuote {
     id: string;
     slug: string;
     father: string;
+    fatherAliases: string[];
     died: string;
     diedSort: number;
     era: string;

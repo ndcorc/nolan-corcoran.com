@@ -148,6 +148,7 @@ export interface SanityPatristicQuote {
         current: string;
     };
     father: string;
+    fatherAliases?: string[];
     died: string;
     diedSort: number;
     era: string;

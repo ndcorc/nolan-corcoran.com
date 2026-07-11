@@ -3,6 +3,7 @@
  * - merges duplicate Fathers
  * - re-points quote references to canonical Father documents
  * - renames malformed titles (citation strings, quote wrappers, typos)
+ * - syncs aliases on canonical Father documents
  *
  *   yarn cleanup:patristic-fathers           # dry run
  *   yarn cleanup:patristic-fathers --apply   # write to Sanity
@@ -13,6 +14,7 @@ import {
     loadSanityEnvFiles
 } from './lib/sanityMigrationClient';
 import {
+    getPatristicFatherAliases,
     inferCanonicalFatherTitle,
     isMalformedFatherTitle,
     PATRISTIC_FATHER_MERGE_MAP,
@@ -24,7 +26,7 @@ import {
 } from './lib/patristicVocabulary';
 import { slugify } from './lib/patristicQuotesCsv';
 
-type FatherDoc = { _id: string; title: string };
+type FatherDoc = { _id: string; title: string; aliases?: string[] };
 type QuoteDoc = { _id: string; legacyId?: string; father?: { _ref: string } };
 
 async function createReadClient(apply: boolean): Promise<SanityClient> {
@@ -127,9 +129,35 @@ function summarizeMergeMap(mergeMap: Map<string, string>, fathers: FatherDoc[]) 
     return [...mergeMap.entries()]
         .sort((a, b) => (titleById.get(a[0]) ?? '').localeCompare(titleById.get(b[0]) ?? ''))
         .map(([fromId, toId]) => {
-            const toTitle = titleById.get(toId) ?? toId.replace(/^patristicFather-/, '');
+            const toTitle =
+                titleById.get(toId) ??
+                Object.entries(PATRISTIC_FATHER_MERGE_MAP).find(([, title]) => {
+                    return patristicVocabularyId('patristicFather', title) === toId;
+                })?.[1] ??
+                toId.replace(/^patristicFather-/, '');
             return `  ${titleById.get(fromId)} → ${toTitle}`;
         });
+}
+
+function sameStringArrays(a: string[], b: string[] | undefined): boolean {
+    const left = [...a].sort();
+    const right = [...(b ?? [])].sort();
+    return left.length === right.length && left.every((value, index) => value === right[index]);
+}
+
+function buildAliasPatches(fathers: FatherDoc[], mergeMap: Map<string, string>) {
+    const patches: Array<{ _id: string; aliases: string[] }> = [];
+
+    for (const doc of fathers) {
+        if (mergeMap.has(doc._id)) continue;
+
+        const expected = getPatristicFatherAliases(doc.title);
+        if (sameStringArrays(expected, doc.aliases)) continue;
+
+        patches.push({ _id: doc._id, aliases: expected });
+    }
+
+    return patches;
 }
 
 function buildTitlePatches(fathers: FatherDoc[], mergeMap: Map<string, string>) {
@@ -155,7 +183,7 @@ async function migrate(apply: boolean) {
     const dataset = client.config().dataset ?? 'production';
 
     const [fathers, quotes] = await Promise.all([
-        client.fetch<FatherDoc[]>('*[_type == "patristicFather"]{ _id, title }'),
+        client.fetch<FatherDoc[]>('*[_type == "patristicFather"]{ _id, title, aliases }'),
         client.fetch<QuoteDoc[]>(
             '*[_type == "patristicQuote"]{ _id, legacyId, father }'
         )
@@ -163,6 +191,7 @@ async function migrate(apply: boolean) {
 
     const mergeMap = buildMergeMap(fathers);
     const titlePatches = buildTitlePatches(fathers, mergeMap);
+    const aliasPatches = buildAliasPatches(fathers, mergeMap);
     const fathersToCreateDocs = fathersToCreate(fathers, mergeMap);
     const mergedFatherIds = new Set(mergeMap.keys());
 
@@ -206,6 +235,14 @@ async function migrate(apply: boolean) {
         });
     }
     console.log('');
+    console.log(`Sync aliases on ${aliasPatches.length} Father document(s)`);
+    if (aliasPatches.length > 0) {
+        aliasPatches.forEach((patch) => {
+            const title = fathers.find((doc) => doc._id === patch._id)?.title;
+            console.log(`  ${title}: [${patch.aliases.join(', ')}]`);
+        });
+    }
+    console.log('');
     console.log(`Patch ${quotePatches.length} patristic quote(s)`);
     console.log(`Delete ${mergedFatherIds.size} merged/obsolete Father document(s)`);
 
@@ -227,7 +264,8 @@ async function migrate(apply: boolean) {
             tx.patch(patch._id, (p) =>
                 p.set({
                     title: patch.title,
-                    slug: { _type: 'slug', current: slugify(patch.title) }
+                    slug: { _type: 'slug', current: slugify(patch.title) },
+                    aliases: getPatristicFatherAliases(patch.title)
                 })
             )
         );
@@ -257,6 +295,13 @@ async function migrate(apply: boolean) {
         [...mergedFatherIds].forEach((id) => tx.delete(id));
         await tx.commit();
         console.log(`Deleted ${mergedFatherIds.size} merged Father document(s).`);
+    }
+
+    if (aliasPatches.length > 0) {
+        const tx = client.transaction();
+        aliasPatches.forEach((patch) => tx.patch(patch._id, (p) => p.set({ aliases: patch.aliases })));
+        await tx.commit();
+        console.log(`Synced aliases on ${aliasPatches.length} Father document(s).`);
     }
 
     const remaining = await client.fetch<number>('count(*[_type == "patristicFather"])');

@@ -78,7 +78,7 @@ export function filterAndSortPatristicQuotes(
 
         const matchesSearch =
             !search ||
-            quote.father.toLowerCase().includes(search) ||
+            quoteMatchesFatherSearch(quote, search) ||
             quote.quote.toLowerCase().includes(search) ||
             quote.source.toLowerCase().includes(search) ||
             quote.topic.toLowerCase().includes(search) ||
@@ -141,6 +141,37 @@ export function hasActivePatristicFilters(filters: PatristicQuoteFilters): boole
 
 const unique = (values: string[]) => [...new Set(values)].sort();
 
+export interface FatherFilterOption {
+    value: string;
+    label: string;
+    aliases: string[];
+}
+
+function buildFatherFilterOptions(quotes: PatristicQuote[]): FatherFilterOption[] {
+    const aliasesByFather = new Map<string, Set<string>>();
+
+    quotes.forEach((quote) => {
+        if (!aliasesByFather.has(quote.father)) {
+            aliasesByFather.set(quote.father, new Set(quote.fatherAliases));
+        } else {
+            quote.fatherAliases.forEach((alias) => aliasesByFather.get(quote.father)!.add(alias));
+        }
+    });
+
+    return [...aliasesByFather.keys()]
+        .sort((a, b) => a.localeCompare(b))
+        .map((father) => ({
+            value: father,
+            label: father,
+            aliases: [...(aliasesByFather.get(father) ?? [])].sort()
+        }));
+}
+
+function quoteMatchesFatherSearch(quote: PatristicQuote, search: string): boolean {
+    if (quote.father.toLowerCase().includes(search)) return true;
+    return quote.fatherAliases.some((alias) => alias.toLowerCase().includes(search));
+}
+
 export function getPatristicFilterOptions(
     quotes: PatristicQuote[],
     taxonomy: TheologicalTaxonomy
@@ -156,7 +187,7 @@ export function getPatristicFilterOptions(
     return {
         topics,
         subtopics: subtopics.filter((subtopic) => filterableSubtopicSlugs.has(subtopic.value)),
-        fathers: unique(quotes.map((q) => q.father)),
+        fathers: buildFatherFilterOptions(quotes),
         eras: unique(quotes.map((q) => q.era)),
         sources: unique(quotes.map((q) => q.source).filter(Boolean)),
         positions: unique(quotes.map((q) => q.position).filter(Boolean))

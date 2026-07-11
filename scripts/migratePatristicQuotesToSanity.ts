@@ -11,6 +11,7 @@ import path from 'path';
 import { createClient } from '@sanity/client';
 import { plainTextToPatristicQuoteBlocks } from '../src/lib/apologetics/patristicQuoteText';
 import { resolvePatristicEra } from '../src/lib/apologetics/patristicQuotesEras';
+import { normalizePatristicFatherTitle } from '../src/lib/apologetics/patristicFatherAliases';
 import {
     buildPatristicQuoteSlug,
     parseDiedSort,
@@ -82,7 +83,7 @@ function collectVocabulary(rows: PatristicQuoteCsvRow[]) {
     const eras = uniqueValues(
         rows.map((row) => resolvePatristicEra(row.Father, row.Era))
     );
-    const fathers = uniqueValues(rows.map((row) => row.Father));
+    const fathers = uniqueValues(rows.map((row) => normalizePatristicFatherTitle(row.Father)));
     const sources = uniqueValues(rows.map((row) => row.Book));
     const works = uniqueValues(rows.map((row) => row.Source_Work));
     const positions = uniqueValues(rows.map((row) => row.Position));
@@ -101,7 +102,8 @@ function collectVocabulary(rows: PatristicQuoteCsvRow[]) {
 function toSanityDocument(row: PatristicQuoteCsvRow) {
     const legacyId = row.ID.trim();
     const slug = buildPatristicQuoteSlug(row);
-    const era = resolvePatristicEra(row.Father, row.Era);
+    const father = normalizePatristicFatherTitle(row.Father);
+    const era = resolvePatristicEra(father, row.Era);
     const subtopics = parseSubtopics(row.Subtopics);
 
     return {
@@ -109,7 +111,7 @@ function toSanityDocument(row: PatristicQuoteCsvRow) {
         _type: 'patristicQuote' as const,
         legacyId,
         slug: { _type: 'slug' as const, current: slug },
-        father: patristicVocabularyReference('patristicFather', row.Father),
+        father: patristicVocabularyReference('patristicFather', father),
         died: row.Died_AD.trim(),
         diedSort: parseDiedSort(row.Died_AD),
         era: patristicVocabularyReference('patristicEra', era),
