@@ -6,6 +6,18 @@ interface QuoteStatsProps {
     stats: PatristicQuoteStats;
 }
 
+/** Position tags which tradition a quote supports; stats describe the opposing side in apologetic use. */
+const OPPOSING_POSITION: Record<string, string> = {
+    Reformed: 'Roman Catholic',
+    'Roman Catholic': 'Reformed'
+};
+
+function positionStatLabel(position: string): string {
+    if (position === 'Nuanced') return 'nuanced cases';
+    const opposing = OPPOSING_POSITION[position];
+    return opposing ? `used against ${opposing} position` : `${position} position`;
+}
+
 export function QuoteStats({ stats }: QuoteStatsProps) {
     return (
         <Group gap="xs" mt="md">
@@ -22,8 +34,7 @@ export function QuoteStats({ stats }: QuoteStatsProps) {
                             color: colors.text,
                             border: colors.border ? `1px solid ${colors.border}` : undefined
                         }}>
-                        <strong>{count}</strong>{' '}
-                        {position === 'Nuanced' ? 'nuanced cases' : `used against ${position} position`}
+                        <strong>{count}</strong> {positionStatLabel(position)}
                     </Badge>
                 );
             })}

@@ -258,6 +258,11 @@ body {
     color: var(--mantine-color-gray-7);
 }
 
+[data-mantine-color-scheme='light'] .patristic-quotes-page .mantine-Badge-root,
+[data-mantine-color-scheme='light'] .patristic-quote-detail .mantine-Badge-root {
+    border: 0.25px solid currentColor;
+}
+
 [data-mantine-color-scheme='dark'] .patristic-quote-card__subtopic-badge {
     background-color: var(--mantine-color-dark-6);
     color: var(--mantine-color-dark-1);

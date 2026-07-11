@@ -16,7 +16,7 @@ export function PatristicQuoteDetail({ quote, relatedQuotes }: PatristicQuoteDet
     const posStyle = POSITION_COLORS[quote.position];
 
     return (
-        <Stack gap="lg">
+        <Stack gap="lg" className="patristic-quote-detail">
             <Link
                 href="/apologetics/quotes"
                 style={{
