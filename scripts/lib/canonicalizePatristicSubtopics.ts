@@ -1,4 +1,7 @@
-/** Maps legacy patristic subtopic labels to proposed canonical name(s). */
+/**
+ * Old subtopic labels in patristic_quotes_complete.csv. Only the one-off add*
+ * import scripts still use them; the site reads patristic_quotes_taxonomy.csv.
+ */
 export const PATRISTIC_SUBTOPIC_ALIASES: Record<string, string | string[]> = {
     // Scripture
     "Scripture's Authority": 'Sola Scriptura',

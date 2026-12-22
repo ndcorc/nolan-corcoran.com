@@ -155,12 +155,9 @@ export interface SanityPatristicQuote {
     sourceWork: string;
     sourceRef: string;
     quoteText: PortableTextBlock[] | string;
-    topic: string;
-    subtopics?: string[];
-    /** @deprecated Legacy field — mapped to subtopics when present */
-    subtopic?: string;
-    taxonomySubtopics?: SanityTaxonomySubtopic[];
-    position: 'Reformed' | 'Roman Catholic' | 'Nuanced' | '';
+    /** The first entry is the primary placement; the quote's topic comes from it. */
+    taxonomySubtopics?: SanityTaxonomySubtopic[] | null;
+    positions?: Array<string | null> | null;
     book: string;
     section: string;
     notes: string;

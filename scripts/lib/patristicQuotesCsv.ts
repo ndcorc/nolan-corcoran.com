@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { canonicalizePatristicSubtopics } from '../../src/lib/apologetics/canonicalizePatristicSubtopics';
+import { canonicalizePatristicSubtopics } from './canonicalizePatristicSubtopics';
 
 export interface PatristicQuoteCsvRow {
     ID: string;
@@ -10,8 +10,11 @@ export interface PatristicQuoteCsvRow {
     Source_Work: string;
     Source_Ref: string;
     Quote_Text: string;
+    /** Old label, kept for reference only. See data/patristic_quotes_taxonomy.csv. */
     Topic: string;
+    /** Old labels, kept for reference only. See data/patristic_quotes_taxonomy.csv. */
     Subtopics: string;
+    /** One or more, joined with "|". An approved row in data/patristic_quotes_positions.csv replaces it. */
     Position: string;
     Book: string;
     Section: string;
@@ -19,6 +22,10 @@ export interface PatristicQuoteCsvRow {
 }
 
 export function parsePatristicQuotesCsv(text: string): PatristicQuoteCsvRow[] {
+    return parseCsv(text) as unknown as PatristicQuoteCsvRow[];
+}
+
+export function parseCsv(text: string): Record<string, string>[] {
     const rows: string[][] = [];
     let row: string[] = [];
     let field = '';
@@ -68,7 +75,7 @@ export function parsePatristicQuotesCsv(text: string): PatristicQuoteCsvRow[] {
 
     return rows.map((values) =>
         Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']))
-    ) as unknown as PatristicQuoteCsvRow[];
+    );
 }
 
 export function parseDiedSort(died: string): number {
@@ -99,12 +106,6 @@ export function parseSubtopics(value: string): string[] {
 
 export function formatSubtopics(subtopics: string[]): string {
     return canonicalizePatristicSubtopics(subtopics).join('|');
-}
-
-export function buildPatristicQuoteSlug(row: PatristicQuoteCsvRow): string {
-    const primarySubtopic = parseSubtopics(row.Subtopics)[0];
-    const parts = [row.Father, primarySubtopic || row.Topic, row.ID].filter(Boolean);
-    return slugify(parts.join(' '));
 }
 
 export function readPatristicQuotesCsv(csvPath?: string): PatristicQuoteCsvRow[] {

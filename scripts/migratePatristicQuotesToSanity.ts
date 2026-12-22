@@ -1,116 +1,89 @@
 /**
- * One-time (idempotent) migration: CSV → Sanity patristicQuote documents.
+ * Imports data/patristic_quotes_complete.csv into Sanity, with each quote's
+ * page address and subtopics from data/patristic_quotes_taxonomy.csv, and any
+ * approved positions from data/patristic_quotes_positions.csv.
  *
- * Requires a Sanity write token:
- *   SANITY_API_WRITE_TOKEN=<token> yarn migrate:patristic-quotes
+ *   yarn migrate:patristic-quotes           # dry run: count and sample, writes nothing
+ *   yarn migrate:patristic-quotes --apply   # write to Sanity
  *
- * Re-running replaces documents with the same deterministic _id (safe to re-run).
+ * Each quote document is replaced whole, so edits made in the Studio are lost,
+ * and so is the old single `position` field. Run it only once the code that reads
+ * `positions` is live.
+ * Back up the dataset first: yarn backup:sanity
  */
-import fs from 'fs';
-import path from 'path';
-import { createClient } from '@sanity/client';
+import type { SanityClient } from '@sanity/client';
 import { plainTextToPatristicQuoteBlocks } from '../src/lib/apologetics/patristicQuoteText';
+import { QUOTE_POSITIONS, type QuotePosition } from '../src/lib/apologetics/patristicQuotePositions';
 import { resolvePatristicEra } from '../src/lib/apologetics/patristicQuotesEras';
 import { normalizePatristicFatherTitle } from '../src/lib/apologetics/patristicFatherAliases';
-import {
-    buildPatristicQuoteSlug,
-    parseDiedSort,
-    parseSubtopics,
-    readPatristicQuotesCsv,
-    type PatristicQuoteCsvRow
-} from './lib/patristicQuotesCsv';
+import { parseDiedSort, readPatristicQuotesCsv, type PatristicQuoteCsvRow } from './lib/patristicQuotesCsv';
 import {
     patristicVocabularyDocument,
     patristicVocabularyReference,
-    patristicVocabularyReferences,
     type PatristicVocabularyType
 } from './lib/patristicVocabulary';
+import {
+    loadPatristicQuoteTaxonomy,
+    taxonomySubtopicReferences,
+    type PatristicQuoteTaxonomyEntry
+} from './lib/patristicQuoteTaxonomyCsv';
+import {
+    loadQuotePositionReviews,
+    parseQuotePositions,
+    positionReferences,
+    quotePositionId
+} from './lib/patristicQuotePositionsCsv';
+import { createSanityMigrationClient } from './lib/sanityMigrationClient';
 
-function loadEnvFile(filename: string) {
-    const envPath = path.join(process.cwd(), filename);
-    if (!fs.existsSync(envPath)) return;
-
-    const contents = fs.readFileSync(envPath, 'utf8');
-    for (const line of contents.split('\n')) {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith('#')) continue;
-        const eqIndex = trimmed.indexOf('=');
-        if (eqIndex === -1) continue;
-        const key = trimmed.slice(0, eqIndex).trim();
-        let value = trimmed.slice(eqIndex + 1).trim();
-        if (
-            (value.startsWith('"') && value.endsWith('"')) ||
-            (value.startsWith("'") && value.endsWith("'"))
-        ) {
-            value = value.slice(1, -1);
-        }
-        if (!(key in process.env)) {
-            process.env[key] = value;
-        }
-    }
-}
-
-loadEnvFile('.env.local');
-loadEnvFile('.env');
-
-const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
-const token = process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_API_TOKEN;
-
-if (!projectId || !dataset) {
-    throw new Error('Missing NEXT_PUBLIC_SANITY_PROJECT_ID or NEXT_PUBLIC_SANITY_DATASET');
-}
-
-if (!token) {
-    throw new Error('Missing SANITY_API_WRITE_TOKEN (or SANITY_API_TOKEN) for write access');
-}
-
-const client = createClient({
-    projectId,
-    dataset,
-    apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2024-01-08',
-    token,
-    useCdn: false
-});
+const APPLY = process.argv.includes('--apply');
 
 function uniqueValues(values: string[]): string[] {
     return [...new Set(values.map((value) => value.trim()).filter(Boolean))].sort();
 }
 
 function collectVocabulary(rows: PatristicQuoteCsvRow[]) {
-    const topics = uniqueValues(rows.map((row) => row.Topic));
-    const subtopics = uniqueValues(rows.flatMap((row) => parseSubtopics(row.Subtopics)));
-    const eras = uniqueValues(
-        rows.map((row) => resolvePatristicEra(row.Father, row.Era))
-    );
+    const eras = uniqueValues(rows.map((row) => resolvePatristicEra(row.Father, row.Era)));
     const fathers = uniqueValues(rows.map((row) => normalizePatristicFatherTitle(row.Father)));
     const sources = uniqueValues(rows.map((row) => row.Book));
     const works = uniqueValues(rows.map((row) => row.Source_Work));
-    const positions = uniqueValues(rows.map((row) => row.Position));
 
     return {
-        patristicTopic: topics,
-        patristicSubtopic: subtopics,
         patristicEra: eras,
         patristicFather: fathers,
         patristicSource: sources,
         patristicWork: works,
-        patristicPosition: positions
+        patristicPosition: [...QUOTE_POSITIONS]
     } satisfies Record<PatristicVocabularyType, string[]>;
 }
 
-function toSanityDocument(row: PatristicQuoteCsvRow) {
+/** The approved positions of a reviewed quote, and the CSV's Position column for the rest. */
+function resolvePositions(rows: PatristicQuoteCsvRow[]): Map<string, QuotePosition[]> {
+    const reviews = loadQuotePositionReviews(rows);
+    const errors: string[] = [];
+    const positions = new Map(
+        rows.map((row) => {
+            const id = row.ID.trim();
+            return [id, reviews.get(id)?.approved ?? parseQuotePositions(row.Position, id, errors)] as const;
+        })
+    );
+    if (errors.length > 0) throw new Error(errors.join('\n'));
+    return positions;
+}
+
+function toSanityDocument(
+    row: PatristicQuoteCsvRow,
+    placement: PatristicQuoteTaxonomyEntry,
+    positions: QuotePosition[]
+) {
     const legacyId = row.ID.trim();
-    const slug = buildPatristicQuoteSlug(row);
     const father = normalizePatristicFatherTitle(row.Father);
     const era = resolvePatristicEra(father, row.Era);
-    const subtopics = parseSubtopics(row.Subtopics);
 
     return {
         _id: `patristicQuote-${legacyId.toLowerCase()}`,
         _type: 'patristicQuote' as const,
         legacyId,
-        slug: { _type: 'slug' as const, current: slug },
+        slug: { _type: 'slug' as const, current: placement.slug },
         father: patristicVocabularyReference('patristicFather', father),
         died: row.Died_AD.trim(),
         diedSort: parseDiedSort(row.Died_AD),
@@ -118,9 +91,8 @@ function toSanityDocument(row: PatristicQuoteCsvRow) {
         sourceWork: patristicVocabularyReference('patristicWork', row.Source_Work),
         sourceRef: row.Source_Ref.trim(),
         quoteText: plainTextToPatristicQuoteBlocks(row.Quote_Text.trim()),
-        topic: patristicVocabularyReference('patristicTopic', row.Topic),
-        subtopics: patristicVocabularyReferences('patristicSubtopic', subtopics),
-        position: patristicVocabularyReference('patristicPosition', row.Position),
+        taxonomySubtopics: taxonomySubtopicReferences(placement.subtopics),
+        positions: positionReferences(positions.map(quotePositionId)),
         book: patristicVocabularyReference('patristicSource', row.Book),
         section: row.Section.trim(),
         notes: row.Notes.trim()
@@ -128,6 +100,7 @@ function toSanityDocument(row: PatristicQuoteCsvRow) {
 }
 
 async function commitInBatches(
+    client: SanityClient,
     label: string,
     documents: Array<{ _id: string; _type: string }>,
     batchSize = 50
@@ -143,37 +116,42 @@ async function commitInBatches(
 
 async function migrate() {
     const rows = readPatristicQuotesCsv();
+    const taxonomy = loadPatristicQuoteTaxonomy(rows);
     const vocabulary = collectVocabulary(rows);
     const vocabularyDocuments = Object.entries(vocabulary).flatMap(([type, titles]) =>
         titles.map((title) => patristicVocabularyDocument(type as PatristicVocabularyType, title))
     );
-    const documents = rows.map(toSanityDocument);
+    const positions = resolvePositions(rows);
+    const documents = rows.map((row) => {
+        const id = row.ID.trim();
+        return toSanityDocument(row, taxonomy.get(id)!, positions.get(id)!);
+    });
 
-    const slugCounts = new Map<string, number>();
-    for (const doc of documents) {
-        const slug = doc.slug.current;
-        slugCounts.set(slug, (slugCounts.get(slug) ?? 0) + 1);
+    if (!APPLY) {
+        console.log(`Would replace ${documents.length} quotes and ${vocabularyDocuments.length} label documents.`);
+        console.log('\nSample:');
+        documents
+            .filter((_, index) => index % Math.ceil(documents.length / 8) === 0)
+            .forEach((doc) => {
+                const subtopics = doc.taxonomySubtopics.map((ref) => ref._ref).join(', ');
+                console.log(`  ${doc.legacyId}  ${doc.slug.current}: ${subtopics}`);
+            });
+        console.log('\nDry run: nothing was written. Add --apply to write.');
+        return;
     }
-    const duplicateSlugs = [...slugCounts.entries()].filter(([, count]) => count > 1);
-    if (duplicateSlugs.length > 0) {
-        console.warn('Warning: duplicate slugs detected (appending legacy ID):');
-        for (const doc of documents) {
-            if ((slugCounts.get(doc.slug.current) ?? 0) > 1) {
-                doc.slug.current = `${doc.slug.current}-${doc.legacyId.toLowerCase()}`;
-            }
-        }
-    }
+
+    const client = await createSanityMigrationClient();
 
     console.log(`Seeding ${vocabularyDocuments.length} patristic vocabulary documents…`);
-    await commitInBatches('vocabulary', vocabularyDocuments);
+    await commitInBatches(client, 'vocabulary', vocabularyDocuments);
 
-    console.log(`Migrating ${documents.length} patristic quotes to Sanity (${dataset})…`);
-    await commitInBatches('quotes', documents);
+    console.log(`Migrating ${documents.length} patristic quotes to Sanity…`);
+    await commitInBatches(client, 'quotes', documents);
 
     console.log('Migration complete.');
 }
 
 migrate().catch((err) => {
-    console.error(err);
+    console.error(err instanceof Error ? err.message : err);
     process.exit(1);
 });

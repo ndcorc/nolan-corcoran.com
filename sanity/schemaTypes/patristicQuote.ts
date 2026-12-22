@@ -1,10 +1,7 @@
 import { defineField, defineType } from 'sanity';
 import { toPlainText } from '@portabletext/react';
 import { patristicQuoteTextBlock } from './blocks/patristicQuoteTextBlock';
-import {
-    defineVocabularyReferenceArrayField,
-    defineVocabularyReferenceField
-} from './patristicVocabulary';
+import { defineVocabularyReferenceField } from './patristicVocabulary';
 
 export default defineType({
     name: 'patristicQuote',
@@ -56,22 +53,32 @@ export default defineType({
             of: [patristicQuoteTextBlock],
             validation: (Rule) => Rule.required().min(1)
         }),
-        defineVocabularyReferenceField('topic', 'Topic', 'patristicTopic', true),
-        defineVocabularyReferenceArrayField(
-            'subtopics',
-            'Subtopics',
-            'patristicSubtopic',
-            'One or more thematic labels. Quotes match a subtopic filter if any value is included.'
-        ),
         defineField({
             name: 'taxonomySubtopics',
-            title: 'Taxonomy Subtopics',
+            title: 'Subtopics',
             type: 'array',
             of: [{ type: 'reference', to: [{ type: 'subtopic' }] }],
             description:
-                'Subtopics in the new theological taxonomy. The first entry is the primary placement; the topic is derived from it.'
+                'The most specific subtopics that fit, from the theological taxonomy. The first entry is the primary placement; the topic is derived from it.',
+            validation: (Rule) => Rule.required().min(1).unique()
         }),
-        defineVocabularyReferenceField('position', 'Position', 'patristicPosition'),
+        defineField({
+            name: 'positions',
+            title: 'Positions',
+            type: 'array',
+            of: [{ type: 'reference', to: [{ type: 'patristicPosition' }] }],
+            description:
+                'Every tradition whose teaching the quote supports. Use Nuanced alone, for a quote that none can claim as it stands.',
+            validation: (Rule) => [
+                Rule.unique(),
+                Rule.custom((positions) => {
+                    const refs = (positions ?? []) as Array<{ _ref?: string }>;
+                    return refs.length > 1 && refs.some(({ _ref }) => _ref === 'patristicPosition-nuanced')
+                        ? 'Nuanced says that no tradition can claim the quote, so it is normally used alone.'
+                        : true;
+                }).warning()
+            ]
+        }),
         defineVocabularyReferenceField('book', 'Source', 'patristicSource'),
         defineField({
             name: 'section',

@@ -32,7 +32,7 @@ const EMPTY_FILTERS: PatristicQuoteFilters = {
     era: null,
     source: null,
     subtopics: [],
-    position: null
+    positions: []
 };
 
 interface PatristicQuotesAppProps {

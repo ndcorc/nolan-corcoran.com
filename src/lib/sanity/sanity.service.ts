@@ -370,8 +370,6 @@ export class SanityService {
         father: string,
         topicSlug: string | null,
         subtopicSlugs: string[],
-        legacyTopic: string,
-        legacySubtopics: string[],
         limit: number = 5
     ): Promise<SanityPatristicQuote[]> {
         return this.extractData(
@@ -382,8 +380,6 @@ export class SanityService {
                     father,
                     topicSlug: topicSlug ?? '',
                     subtopicSlugs,
-                    legacyTopic,
-                    legacySubtopics,
                     limit
                 }
             })

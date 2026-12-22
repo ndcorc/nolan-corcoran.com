@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { mapSanityPatristicQuote, mapSanityPatristicQuotes } from '@/lib/apologetics/mapPatristicQuote';
 import { getLegacyIdFromSlug } from '@/lib/apologetics/patristicQuoteSlug';
+import { getRemovedQuoteReplacement } from '@/lib/apologetics/removedPatristicQuotes';
 import { mapTheologicalTaxonomy } from '@/lib/apologetics/theologicalTaxonomy';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
 import { createServerSanity } from './sanity.service.server';
@@ -33,6 +34,18 @@ export const getCachedCurrentPatristicQuoteSlug = cache(async (slug: string) => 
     return currentSlug && currentSlug !== slug ? currentSlug : null;
 });
 
+/** Finds where the address of a removed quote should lead, or null if it was not removed. */
+export const getCachedRemovedPatristicQuotePath = cache(async (slug: string) => {
+    const legacyId = getLegacyIdFromSlug(slug);
+    const replacementId = legacyId ? getRemovedQuoteReplacement(legacyId) : undefined;
+    if (replacementId === undefined) return null;
+    if (replacementId === null) return '/apologetics/quotes';
+
+    const serverSanity = await createServerSanity();
+    const replacementSlug = await serverSanity.getPatristicQuoteSlugByLegacyId(replacementId);
+    return replacementSlug ? `/apologetics/quotes/${replacementSlug}` : '/apologetics/quotes';
+});
+
 export const getCachedRelatedPatristicQuotes = cache(
     async (quote: PatristicQuote, limit: number = 5): Promise<PatristicQuote[]> => {
         const serverSanity = await createServerSanity();
@@ -41,8 +54,6 @@ export const getCachedRelatedPatristicQuotes = cache(
             quote.father,
             quote.topicSlug,
             quote.subtopicSlugs,
-            quote.topic,
-            quote.subtopics,
             limit
         );
         return mapSanityPatristicQuotes(docs);

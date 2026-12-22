@@ -1,6 +1,6 @@
 ---
 description: Patristic quotes data model, citation conventions, and CCEL as the gold-standard English translation source
-globs: **/*patristic*,**/apologetics/quotes/**,data/patristic_quotes_complete.csv
+globs: **/*patristic*,**/apologetics/quotes/**,data/patristic_quotes_complete.csv,data/patristic_quotes_taxonomy.csv,data/patristic_quotes_positions.csv
 alwaysApply: false
 ---
 
@@ -32,7 +32,7 @@ Existing `Source_Ref` values use series shorthand — map them to CCEL:
 
 ## Citation field semantics
 
-Source of truth: `data/patristic_quotes_complete.csv` → Sanity `patristicQuote` → `/apologetics/quotes`.
+Source of truth: `data/patristic_quotes_complete.csv` (text and citation) and `data/patristic_quotes_taxonomy.csv` (page address and subtopics), with approved position changes in `data/patristic_quotes_positions.csv` → Sanity `patristicQuote` → `/apologetics/quotes`.
 
 | CSV column | Meaning | Example |
 |------------|---------|---------|
@@ -45,6 +45,23 @@ Source of truth: `data/patristic_quotes_complete.csv` → Sanity `patristicQuote
 **Do not** put compilation titles in `Source_Work`. **Do not** confuse Sanity `patristicSource` vocab (maps to CSV `Book`) with the primary patristic work (`Source_Work`).
 
 Display/copy format: `"{quote}" — {father}, {source} {ref} · {book} · {section}`
+
+## Position
+
+`positions` says which traditions a quote supports. It is a list, because one quote can support several.
+
+| Label | Use it when |
+|-------|-------------|
+| `Reformed` | Reformed teaching can fairly claim the quote |
+| `Roman Catholic` | Rome's teaching can fairly claim it |
+| `Eastern Orthodox` | Orthodox teaching can fairly claim it |
+| `Nuanced` | none of them can claim it as it stands: a hostile or heretical witness, a rhetorical line, a view all three reject |
+
+- Judge the quote on the point it is filed under, by what the tradition itself teaches (Trent, the Catechism, the Confession of Dositheus, the Reformed confessions), not by its critics.
+- A label means "supports", not "only this tradition holds it". `Reformed` alone does not say that others reject the quote; most Reformed quotes were never reviewed for the other two.
+- `Nuanced` stands alone.
+- In the CSV, join several with `|`: `Roman Catholic|Eastern Orthodox`. Order does not matter.
+- To change an existing quote, add or edit its row in `data/patristic_quotes_positions.csv` and fill in `Approved`, then run `yarn migrate:quote-positions` (dry run), then with `--apply`. An approved row replaces the CSV's `Position`.
 
 ## Mapping difficult quotes
 
@@ -60,15 +77,22 @@ Fallback order when CCEL lacks a work: named modern translator (note in `Source_
 
 ## Adding or editing quotes
 
-- Assign next `FC###` ID; build slug from `{Father} {primarySubtopic} {ID}`.
-- Subtopics: pipe-separated (`Sola Scriptura|Tradition vs. Scripture`); use `canonicalizePatristicSubtopics`.
+- Assign next `FC###` ID and add a row for it to `data/patristic_quotes_taxonomy.csv`: `ID,Slug,Subtopics`.
+- Slug: `{father}-{primary-subtopic}-{id}` for a new quote. Never change the slug of an existing quote, even when its author or subtopics change; that is its public address.
+- Subtopics: slugs from `scripts/data/theologicalTaxonomy.ts`, pipe-separated, best fit first (`the-sufficiency-of-scripture|sola-scriptura`). The first is the primary placement and decides the topic.
+- Tag what the quote itself says, with the most specific subtopic that fits. Do not add a subtopic's parent beside it; filters and search already include it.
+- Sufficiency and Sola Scriptura: `the-sufficiency-of-scripture` when Scripture holds all we need, `sola-scriptura` when Scripture alone is the rule or judge over other authorities. Link both when the quote fits both. Sola Scriptura sits under Salvation > Justification, so put the Scripture subtopic first.
+- The `Topic` and `Subtopics` columns in `patristic_quotes_complete.csv` are old labels. Nothing on the site reads them.
 - Quote markup in CSV: `**bold**`, `*italic*`, `***bold+italic***`.
-- After CSV changes: `yarn migrate:patristic-quotes` (and related migrate scripts as needed).
+- After changing subtopics only: `yarn assign:quote-taxonomy` (dry run), then with `--apply`.
+- After changing text or citations: `yarn migrate:patristic-quotes` (dry run), then with `--apply`. It replaces whole documents, so Studio edits are lost.
 - Follow existing `scripts/add*PatristicQuotes.ts` patterns for bulk imports.
+- To correct or remove quotes in Sanity without a full import, add rows to `data/patristic_quotes_corrections.csv`, make the same change in the CSVs, then run `yarn correct:quotes` (dry run), then with `--apply`. Removals need `--remove`, and the ID goes in `src/lib/apologetics/removedPatristicQuotes.ts` so that its page redirects.
 
 ## Key paths
 
-- Data: `data/patristic_quotes_complete.csv`
+- Data: `data/patristic_quotes_complete.csv`, `data/patristic_quotes_taxonomy.csv`, `data/patristic_quotes_positions.csv`
+- Positions: `src/lib/apologetics/patristicQuotePositions.ts`
 - Types: `src/types/apologetics/patristicQuote.ts`
 - Citation helper: `src/lib/apologetics/formatPatristicQuoteCitation.ts`
 - UI: `src/components/apologetics/quotes/`, `src/app/(site)/apologetics/quotes/`

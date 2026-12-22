@@ -7,7 +7,8 @@ import { createPageMetadata, siteMetadata } from '@/lib/config/metadata';
 import {
     getCachedCurrentPatristicQuoteSlug,
     getCachedPatristicQuoteBySlug,
-    getCachedRelatedPatristicQuotes
+    getCachedRelatedPatristicQuotes,
+    getCachedRemovedPatristicQuotePath
 } from '@/lib/sanity/patristicQuotes.cache';
 import { client } from '@/../sanity/lib/client';
 
@@ -69,6 +70,10 @@ export default async function PatristicQuotePage({ params }: PatristicQuotePageP
         // Slugs are rebuilt when a father or subtopic is renamed, so send old ones to the current page.
         const currentSlug = await getCachedCurrentPatristicQuoteSlug(slug);
         if (currentSlug) permanentRedirect(`/apologetics/quotes/${currentSlug}`);
+
+        const removedPath = await getCachedRemovedPatristicQuotePath(slug);
+        if (removedPath) permanentRedirect(removedPath);
+
         notFound();
     }
 

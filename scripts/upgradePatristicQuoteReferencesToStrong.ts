@@ -69,8 +69,6 @@ type QuoteDoc = {
     father?: SanityReference;
     era?: SanityReference;
     sourceWork?: SanityReference;
-    topic?: SanityReference;
-    subtopics?: SanityReference[];
     position?: SanityReference;
     book?: SanityReference;
 };
@@ -79,7 +77,6 @@ const REFERENCE_FIELDS = [
     'father',
     'era',
     'sourceWork',
-    'topic',
     'position',
     'book'
 ] as const;
@@ -89,37 +86,6 @@ function toStrongReference(ref: SanityReference | undefined): SanityReference | 
 
     const { _weak: _, ...strong } = ref;
     return strong;
-}
-
-function toStrongReferences(refs: SanityReference[] | undefined): SanityReference[] | undefined {
-    if (!refs?.length) return refs;
-
-    let changed = false;
-    const seenRefs = new Map<string, number>();
-
-    const upgraded = refs.map((ref) => {
-        let next = ref;
-
-        if (ref._weak) {
-            const { _weak: _, ...strong } = ref;
-            next = strong;
-            changed = true;
-        }
-
-        if (!next._key) {
-            const occurrence = seenRefs.get(next._ref) ?? 0;
-            seenRefs.set(next._ref, occurrence + 1);
-            next = {
-                ...next,
-                _key: occurrence === 0 ? next._ref : `${next._ref}-${occurrence}`
-            };
-            changed = true;
-        }
-
-        return next;
-    });
-
-    return changed ? upgraded : refs;
 }
 
 function upgradeDocument(doc: QuoteDoc): Record<string, unknown> | null {
@@ -132,20 +98,11 @@ function upgradeDocument(doc: QuoteDoc): Record<string, unknown> | null {
         }
     }
 
-    const upgradedSubtopics = toStrongReferences(doc.subtopics);
-    if (upgradedSubtopics !== doc.subtopics) {
-        patch.subtopics = upgradedSubtopics;
-    }
-
     return Object.keys(patch).length > 0 ? patch : null;
 }
 
 function documentNeedsUpgrade(doc: QuoteDoc): boolean {
-    for (const field of REFERENCE_FIELDS) {
-        if (doc[field]?._weak) return true;
-    }
-
-    return Boolean(doc.subtopics?.some((ref) => ref._weak || !ref._key));
+    return REFERENCE_FIELDS.some((field) => doc[field]?._weak);
 }
 
 async function upgrade() {
@@ -156,8 +113,6 @@ async function upgrade() {
             father,
             era,
             sourceWork,
-            topic,
-            subtopics,
             position,
             book
         }`

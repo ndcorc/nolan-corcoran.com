@@ -53,13 +53,13 @@ const filterSelectClassNames = {
     dropdown: 'patristic-quotes-filter-dropdown'
 };
 
-const subtopicsSelectClassNames = {
+const multiSelectClassNames = {
     option: 'patristic-quotes-filter-option',
     dropdown: 'patristic-quotes-filter-dropdown',
     pill: 'patristic-quotes-filter-pill'
 };
 
-const subtopicsSelectStyles = {
+const multiSelectStyles = {
     input: {
         ...filterInputStyles.input,
         display: 'flex',
@@ -147,8 +147,8 @@ export function QuoteFilterBar({
                     value={filters.subtopics}
                     onChange={(value) => update({ subtopics: value })}
                     hidePickedOptions
-                    classNames={subtopicsSelectClassNames}
-                    styles={subtopicsSelectStyles}
+                    classNames={multiSelectClassNames}
+                    styles={multiSelectStyles}
                     style={{ flex: '1 1 240px', minWidth: 240 }}
                 />
                 <Select
@@ -181,13 +181,16 @@ export function QuoteFilterBar({
                     onChange={(value) => update({ source: value })}
                     style={{ flex: '1 1 140px', minWidth: 140 }}
                 />
-                <Select
+                <MultiSelect
                     {...sharedFilterProps}
                     placeholder="Position"
                     data={toOptions(filterOptions.positions)}
-                    value={filters.position}
-                    onChange={(value) => update({ position: value })}
-                    style={{ flex: '1 1 110px', minWidth: 110 }}
+                    value={filters.positions}
+                    onChange={(value) => update({ positions: value })}
+                    hidePickedOptions
+                    classNames={multiSelectClassNames}
+                    styles={multiSelectStyles}
+                    style={{ flex: '1 1 160px', minWidth: 160 }}
                 />
                 {hasActiveFilters && (
                     <Button variant="subtle" leftSection={<IconFilterX size={16} />} onClick={onClear}>

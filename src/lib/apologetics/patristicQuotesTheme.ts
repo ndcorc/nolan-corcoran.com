@@ -1,3 +1,4 @@
+import type { QuotePosition } from '@/lib/apologetics/patristicQuotePositions';
 import type { BadgeStyle } from '@/types/apologetics/patristicQuote';
 
 export const ERA_ORDER: Record<string, number> = {
@@ -20,8 +21,9 @@ export const ERA_COLORS: Record<string, BadgeStyle> = {
     Reformation: { bg: 'var(--mantine-color-blue-light)', text: 'var(--mantine-color-blue-light-color)' }
 };
 
-export const POSITION_COLORS: Record<string, BadgeStyle> = {
+export const POSITION_COLORS: Record<QuotePosition, BadgeStyle> = {
     Reformed: { bg: 'var(--mantine-color-teal-light)', text: 'var(--mantine-color-teal-light-color)' },
     'Roman Catholic': { bg: 'var(--mantine-color-red-light)', text: 'var(--mantine-color-red-light-color)' },
+    'Eastern Orthodox': { bg: 'var(--mantine-color-grape-light)', text: 'var(--mantine-color-grape-light-color)' },
     Nuanced: { bg: 'var(--mantine-color-yellow-light)', text: 'var(--mantine-color-yellow-light-color)' }
 };

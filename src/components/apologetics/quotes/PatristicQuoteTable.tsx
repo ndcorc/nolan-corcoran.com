@@ -3,7 +3,8 @@ import { Box, Group, Text, Paper, Table, ScrollArea, Button, Anchor } from '@man
 import { IconExternalLink } from '@tabler/icons-react';
 import { QuoteBadge } from './QuoteBadge';
 import { PatristicQuoteText } from './PatristicQuoteText';
-import { ERA_COLORS, POSITION_COLORS } from '@/lib/apologetics/patristicQuotesTheme';
+import { QuotePositionBadges } from './QuotePositionBadges';
+import { ERA_COLORS } from '@/lib/apologetics/patristicQuotesTheme';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
 
 interface PatristicQuoteTableProps {
@@ -69,12 +70,9 @@ export function PatristicQuoteTable({ quotes, expandedId, onSelect }: PatristicQ
                                         <Table.Td>{quote.subtopics.join(', ')}</Table.Td>
                                         <Table.Td>{quote.section}</Table.Td>
                                         <Table.Td>
-                                            {quote.position ? (
-                                                <QuoteBadge
-                                                    label={quote.position}
-                                                    style={POSITION_COLORS[quote.position]}
-                                                />
-                                            ) : null}
+                                            <Group gap={4}>
+                                                <QuotePositionBadges positions={quote.positions} />
+                                            </Group>
                                         </Table.Td>
                                         <Table.Td>{quote.book}</Table.Td>
                                     </Table.Tr>

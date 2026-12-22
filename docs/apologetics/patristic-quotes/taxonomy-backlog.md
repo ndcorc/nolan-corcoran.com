@@ -1,5 +1,7 @@
 # Patristic Quotes Taxonomy Backlog
 
+> **Superseded.** This describes the old Topic and Subtopics labels. Quotes are now placed in the theological taxonomy by `data/patristic_quotes_taxonomy.csv`. The scripts named here have been removed; see git history.
+
 Items from the [subtopic analysis](../../../data/patristic_quotes_complete.csv) that were **not** addressed in the Part 1–3 taxonomy migration (March 2026). Use this as a queue for future cleanup.
 
 ## Data hygiene

@@ -7,7 +7,8 @@ import { useSelectableToggle } from '@/lib/hooks/useSelectableToggle';
 import { PatristicQuoteCopyButton } from './PatristicQuoteCopyButton';
 import { PatristicQuoteText } from './PatristicQuoteText';
 import { QuoteBadge } from './QuoteBadge';
-import { ERA_COLORS, POSITION_COLORS } from '@/lib/apologetics/patristicQuotesTheme';
+import { QuotePositionBadges } from './QuotePositionBadges';
+import { ERA_COLORS } from '@/lib/apologetics/patristicQuotesTheme';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
 
 interface PatristicQuoteCardProps {
@@ -18,7 +19,6 @@ interface PatristicQuoteCardProps {
 
 export function PatristicQuoteCard({ quote, expanded, onToggle }: PatristicQuoteCardProps) {
     const eraStyle = ERA_COLORS[quote.era];
-    const posStyle = POSITION_COLORS[quote.position];
     const quotePath = `/apologetics/quotes/${quote.slug}`;
     const { onMouseDown, onMouseUp, stopToggle } = useSelectableToggle(onToggle);
 
@@ -66,9 +66,7 @@ export function PatristicQuoteCard({ quote, expanded, onToggle }: PatristicQuote
                                     {subtopic}
                                 </Badge>
                             ))}
-                            {quote.position ? (
-                                <QuoteBadge label={quote.position} style={posStyle} />
-                            ) : null}
+                            <QuotePositionBadges positions={quote.positions} />
                         </Group>
 
                         <PatristicQuoteText

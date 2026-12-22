@@ -462,6 +462,7 @@ export const getQuoteFilterOptionsQuery = groq`{
 }
 `;
 
+// `position` is the old single field. It is read only for quotes that have no `positions` yet.
 const patristicQuoteProjection = `
   _id,
   legacyId,
@@ -474,8 +475,6 @@ const patristicQuoteProjection = `
   "sourceWork": coalesce(sourceWork->title, sourceWork),
   sourceRef,
   quoteText,
-  "topic": topic->title,
-  "subtopics": coalesce(subtopics[]->title, subtopics),
   "taxonomySubtopics": taxonomySubtopics[]->{
     title,
     "slug": slug.current,
@@ -485,7 +484,7 @@ const patristicQuoteProjection = `
     "topicOrder": topic->order,
     "parentSlug": parent->slug.current
   },
-  "position": coalesce(position->title, position),
+  "positions": coalesce(positions[]->title, [coalesce(position->title, position)]),
   "book": coalesce(book->title, book),
   section,
   notes
@@ -518,9 +517,7 @@ export const getRelatedPatristicQuotesQuery = groq`
 *[_type == "patristicQuote" && slug.current != $slug && (
     father->title == $father ||
     count((taxonomySubtopics[]->slug.current)[@ in $subtopicSlugs]) > 0 ||
-    count((taxonomySubtopics[]->topic->slug.current)[@ == $topicSlug]) > 0 ||
-    topic->title == $legacyTopic ||
-    count((subtopics[]->title)[@ in $legacySubtopics]) > 0
+    taxonomySubtopics[0]->topic->slug.current == $topicSlug
   )]
   | order(father->title asc, diedSort asc)[0...$limit] {
   ${patristicQuoteProjection}

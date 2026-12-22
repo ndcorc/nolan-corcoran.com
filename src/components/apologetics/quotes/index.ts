@@ -6,3 +6,4 @@ export { QuoteFilterBar } from './QuoteFilterBar';
 export { QuoteSortBar } from './QuoteSortBar';
 export { QuoteStats } from './QuoteStats';
 export { QuoteBadge } from './QuoteBadge';
+export { QuotePositionBadges } from './QuotePositionBadges';

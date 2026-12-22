@@ -136,3 +136,35 @@ export async function createSanityMigrationClient(): Promise<SanityClient> {
     await assertSanityMigrationAccess(client, projectId);
     return client;
 }
+
+/**
+ * Read client for dry runs. Works without a token, but then Sanity only shows
+ * published documents, so `seesDrafts` is false.
+ */
+export function createSanityReadClient(): { client: SanityClient; seesDrafts: boolean } {
+    loadSanityEnvFiles();
+
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+    const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2024-01-08';
+    const token =
+        process.env.SANITY_API_WRITE_TOKEN?.trim() || process.env.SANITY_API_TOKEN?.trim();
+
+    if (!projectId || !dataset) {
+        throw new Error(
+            'Missing NEXT_PUBLIC_SANITY_PROJECT_ID or NEXT_PUBLIC_SANITY_DATASET in .env.local'
+        );
+    }
+
+    return {
+        client: createClient({
+            projectId,
+            dataset,
+            apiVersion,
+            token: token || undefined,
+            perspective: 'raw',
+            useCdn: false
+        }),
+        seesDrafts: Boolean(token)
+    };
+}

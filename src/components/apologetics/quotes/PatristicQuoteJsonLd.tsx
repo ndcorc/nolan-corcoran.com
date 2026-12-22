@@ -29,7 +29,7 @@ export default function PatristicQuoteJsonLd({ quote }: PatristicQuoteJsonLdProp
               }
             : {}),
         about: quote.topic,
-        keywords: [quote.topic, ...quote.subtopics, quote.era, quote.position, quote.father]
+        keywords: [quote.topic, ...quote.subtopics, quote.era, ...quote.positions, quote.father]
             .filter(Boolean)
             .join(', ')
     };

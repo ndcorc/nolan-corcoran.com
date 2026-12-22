@@ -1,6 +1,5 @@
 import type { PortableTextBlock } from '@portabletext/types';
-
-export type QuotePosition = 'Reformed' | 'Roman Catholic' | 'Nuanced';
+import type { QuotePosition } from '@/lib/apologetics/patristicQuotePositions';
 
 export interface PatristicQuote {
     id: string;
@@ -16,17 +15,18 @@ export interface PatristicQuote {
     quote: string;
     /** Rich quote body with inline bold / italic marks from Sanity. */
     quoteBlocks: PortableTextBlock[];
-    /** Primary topic display title (from new taxonomy when assigned). */
+    /** Topic title of the primary (first) subtopic. */
     topic: string;
-    /** Primary topic slug for filtering (null when only legacy labels exist). */
+    /** Topic slug of the primary subtopic (null when no subtopic is assigned). */
     topicSlug: string | null;
     /** All topic slugs covered by assigned subtopics. */
     topicSlugs: string[];
-    /** Subtopic display titles. */
+    /** Subtopic display titles, primary first. */
     subtopics: string[];
-    /** Subtopic slugs for filtering. */
+    /** Subtopic slugs for filtering, primary first. */
     subtopicSlugs: string[];
-    position: QuotePosition | '';
+    /** Every tradition the quote supports, in display order. Empty when none is set. */
+    positions: QuotePosition[];
     book: string;
     section: string;
     notes: string;
@@ -43,12 +43,16 @@ export interface PatristicQuoteFilters {
     era: string | null;
     source: string | null;
     subtopics: string[];
-    position: string | null;
+    /** A quote must carry all of these. */
+    positions: string[];
 }
 
 export interface PatristicQuoteStats {
     byEra: Record<string, number>;
-    byPosition: Record<string, number>;
+    /** A quote counts once under each of its positions, so these can add up to more than the total. */
+    byPosition: Array<{ position: QuotePosition; count: number }>;
+    /** Whether any quote carries more than one position. */
+    hasSharedPositions: boolean;
 }
 
 export interface BadgeStyle {

@@ -6,8 +6,6 @@ import twoColumnBlock from './blocks/twoColumnBlock';
 import quote from './quote';
 import patristicQuote from './patristicQuote';
 import {
-    patristicTopic,
-    patristicSubtopic,
     patristicEra,
     patristicFather,
     patristicSource,
@@ -23,8 +21,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
         category,
         quote,
         patristicQuote,
-        patristicTopic,
-        patristicSubtopic,
         patristicEra,
         patristicFather,
         patristicSource,

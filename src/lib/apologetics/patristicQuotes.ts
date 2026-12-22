@@ -1,3 +1,4 @@
+import { QUOTE_POSITIONS } from '@/lib/apologetics/patristicQuotePositions';
 import { ERA_ORDER } from '@/lib/apologetics/patristicQuotesTheme';
 import {
     buildSubtopicChildrenMap,
@@ -17,21 +18,19 @@ import type {
 
 export function computePatristicQuoteStats(quotes: PatristicQuote[]): PatristicQuoteStats {
     const byEra: Record<string, number> = {};
-    const byPosition: Record<string, number> = {};
 
     quotes.forEach((quote) => {
         byEra[quote.era] = (byEra[quote.era] || 0) + 1;
-        if (quote.position) {
-            byPosition[quote.position] = (byPosition[quote.position] || 0) + 1;
-        }
     });
 
-    return { byEra, byPosition };
-}
+    const byPosition = QUOTE_POSITIONS.map((position) => ({
+        position,
+        count: quotes.filter((quote) => quote.positions.includes(position)).length
+    }))
+        .filter(({ count }) => count > 0)
+        .sort((a, b) => b.count - a.count);
 
-function quoteMatchesTopic(quote: PatristicQuote, topicSlug: string): boolean {
-    if (quote.topicSlug === topicSlug) return true;
-    return quote.topicSlugs.includes(topicSlug);
+    return { byEra, byPosition, hasSharedPositions: quotes.some((quote) => quote.positions.length > 1) };
 }
 
 function buildSubtopicSearchText(
@@ -87,9 +86,7 @@ export function filterAndSortPatristicQuotes(
             quote.section.toLowerCase().includes(search) ||
             quote.notes.toLowerCase().includes(search);
 
-        const matchesTopic =
-            !filters.topic ||
-            (quote.topicSlug ? quoteMatchesTopic(quote, filters.topic) : quote.topic === filters.topic);
+        const matchesTopic = !filters.topic || quote.topicSlugs.includes(filters.topic);
 
         const matchesSubtopics =
             !expandedSubtopicSlugs ||
@@ -102,7 +99,7 @@ export function filterAndSortPatristicQuotes(
             (!filters.father || quote.father === filters.father) &&
             (!filters.era || quote.era === filters.era) &&
             (!filters.source || quote.source === filters.source) &&
-            (!filters.position || quote.position === filters.position)
+            filters.positions.every((position) => quote.positions.some((own) => own === position))
         );
     });
 
@@ -135,7 +132,7 @@ export function hasActivePatristicFilters(filters: PatristicQuoteFilters): boole
             filters.era ||
             filters.source ||
             filters.subtopics.length > 0 ||
-            filters.position
+            filters.positions.length > 0
     );
 }
 
@@ -190,7 +187,7 @@ export function getPatristicFilterOptions(
         fathers: buildFatherFilterOptions(quotes),
         eras: unique(quotes.map((q) => q.era)),
         sources: unique(quotes.map((q) => q.source).filter(Boolean)),
-        positions: unique(quotes.map((q) => q.position).filter(Boolean))
+        positions: QUOTE_POSITIONS.filter((position) => quotes.some((q) => q.positions.includes(position)))
     };
 }
 

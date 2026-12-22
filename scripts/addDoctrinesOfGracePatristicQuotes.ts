@@ -6,8 +6,8 @@
  * (I) Irresistible Grace, (Per) Perseverance of the Saints.
  *
  * After running:
- *   yarn apply:patristic-taxonomy
- *   SANITY_API_WRITE_TOKEN=<token> yarn migrate:patristic-quotes
+ *   add each new quote to data/patristic_quotes_taxonomy.csv
+ *   yarn migrate:patristic-quotes (dry run), then again with --apply
  */
 import fs from 'fs';
 import path from 'path';

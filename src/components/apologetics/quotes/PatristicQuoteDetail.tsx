@@ -3,7 +3,8 @@ import { Badge, Box, Group, Paper, Stack, Text, Title } from '@mantine/core';
 import { IconArrowLeft } from '@tabler/icons-react';
 import { QuoteBadge } from './QuoteBadge';
 import { PatristicQuoteText } from './PatristicQuoteText';
-import { ERA_COLORS, POSITION_COLORS } from '@/lib/apologetics/patristicQuotesTheme';
+import { QuotePositionBadges } from './QuotePositionBadges';
+import { ERA_COLORS } from '@/lib/apologetics/patristicQuotesTheme';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
 
 interface PatristicQuoteDetailProps {
@@ -13,7 +14,6 @@ interface PatristicQuoteDetailProps {
 
 export function PatristicQuoteDetail({ quote, relatedQuotes }: PatristicQuoteDetailProps) {
     const eraStyle = ERA_COLORS[quote.era];
-    const posStyle = POSITION_COLORS[quote.position];
 
     return (
         <Stack gap="lg" className="patristic-quote-detail">
@@ -41,7 +41,7 @@ export function PatristicQuoteDetail({ quote, relatedQuotes }: PatristicQuoteDet
                         †{quote.died}
                     </Text>
                     <QuoteBadge label={quote.era} style={eraStyle} />
-                    {quote.position ? <QuoteBadge label={quote.position} style={posStyle} /> : null}
+                    <QuotePositionBadges positions={quote.positions} />
                 </Group>
 
                 <Text c="dimmed" mb="md" style={{ fontSize: '16px' }}>
