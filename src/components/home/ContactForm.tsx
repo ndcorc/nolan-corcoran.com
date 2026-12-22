@@ -12,12 +12,12 @@ import {
     Paper,
     Text,
     Stack,
-    BackgroundImage,
-    useMantineColorScheme
+    BackgroundImage
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { IconMail, IconPhone, IconMapPin, IconClock } from '@tabler/icons-react';
+import useIsDark from '@/lib/hooks/useIsDark';
 
 interface FormValues {
     name: string;
@@ -35,8 +35,7 @@ const INFO_ITEMS = [
 
 export default function ContactForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const { colorScheme } = useMantineColorScheme();
-    const isDark = colorScheme === 'dark';
+    const isDark = useIsDark();
 
     const form = useForm<FormValues>({
         initialValues: {

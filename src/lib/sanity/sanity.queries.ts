@@ -503,6 +503,10 @@ export const getPatristicQuoteBySlugQuery = groq`
 }
 `;
 
+export const getPatristicQuoteSlugByLegacyIdQuery = groq`
+*[_type == "patristicQuote" && legacyId == $legacyId && defined(slug.current)][0].slug.current
+`;
+
 export const getPatristicQuoteSlugsQuery = groq`
 *[_type == "patristicQuote" && defined(slug.current)] {
   slug,

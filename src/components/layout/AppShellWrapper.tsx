@@ -5,9 +5,8 @@ import { useNavbar } from '@/providers/navbar-state';
 import { AppShell } from '@mantine/core';
 import Header from './Header';
 import Footer from './Footer';
-import { Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import Loading from '../shared/Loading';
 
 export default function AppShellWrapper({ children }: { children: React.ReactNode }) {
     const { opened } = useNavbar();
@@ -28,20 +27,18 @@ export default function AppShellWrapper({ children }: { children: React.ReactNod
     }, [opened]);
 
     return (
-        <Suspense fallback={<Loading />}>
-            <AppShell
-                header={{ height: 60 }}
-                navbar={{
-                    width: 300,
-                    breakpoint: 'lg',
-                    collapsed: { desktop: true, mobile: !opened }
-                }}
-                padding="md"
-                className="relative">
-                <Header />
-                {children}
-                {!hideFooter && <Footer />}
-            </AppShell>
-        </Suspense>
+        <AppShell
+            header={{ height: 60 }}
+            navbar={{
+                width: 300,
+                breakpoint: 'lg',
+                collapsed: { desktop: true, mobile: !opened }
+            }}
+            padding="md"
+            className="relative">
+            <Header />
+            {children}
+            {!hideFooter && <Footer />}
+        </AppShell>
     );
 }

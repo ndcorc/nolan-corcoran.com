@@ -42,7 +42,7 @@ export default function JsonLd({ post }: JsonLdProps) {
         author: {
             '@type': 'Person',
             name: 'Nolan Corcoran',
-            url: 'https://nolan-corcoran.com/about'
+            url: 'https://nolan-corcoran.com/#about'
         },
         publisher: {
             '@type': 'Organization',

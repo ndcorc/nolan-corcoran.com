@@ -47,6 +47,7 @@ import {
     getQuoteFilterOptionsQuery,
     getAllPatristicQuotesQuery,
     getPatristicQuoteBySlugQuery,
+    getPatristicQuoteSlugByLegacyIdQuery,
     getPatristicQuoteSlugsQuery,
     getRelatedPatristicQuotesQuery,
     getTheologicalTaxonomyQuery
@@ -343,6 +344,15 @@ export class SanityService {
             this.fetcher({
                 query: getPatristicQuoteBySlugQuery,
                 params: { slug }
+            })
+        );
+    }
+
+    async getPatristicQuoteSlugByLegacyId(legacyId: string): Promise<string | null> {
+        return this.extractData(
+            this.fetcher({
+                query: getPatristicQuoteSlugByLegacyIdQuery,
+                params: { legacyId }
             })
         );
     }

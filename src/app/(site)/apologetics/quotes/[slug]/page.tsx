@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Box } from '@mantine/core';
 import { PatristicQuoteDetail } from '@/components/apologetics/quotes/PatristicQuoteDetail';
 import PatristicQuoteJsonLd from '@/components/apologetics/quotes/PatristicQuoteJsonLd';
 import { createPageMetadata, siteMetadata } from '@/lib/config/metadata';
 import {
+    getCachedCurrentPatristicQuoteSlug,
     getCachedPatristicQuoteBySlug,
     getCachedRelatedPatristicQuotes
 } from '@/lib/sanity/patristicQuotes.cache';
@@ -14,7 +15,7 @@ interface PatristicQuotePageProps {
     params: Promise<{ slug: string }>;
 }
 
-export const revalidate = 3600;
+export const revalidate = false;
 
 function buildQuoteTitle(quote: { father: string; subtopics: string[]; topic: string }) {
     const subject = quote.subtopics[0] || quote.topic;
@@ -65,7 +66,10 @@ export default async function PatristicQuotePage({ params }: PatristicQuotePageP
     const quote = await getCachedPatristicQuoteBySlug(slug);
 
     if (!quote) {
-        redirect('/not-found');
+        // Slugs are rebuilt when a father or subtopic is renamed, so send old ones to the current page.
+        const currentSlug = await getCachedCurrentPatristicQuoteSlug(slug);
+        if (currentSlug) permanentRedirect(`/apologetics/quotes/${currentSlug}`);
+        notFound();
     }
 
     const relatedQuotes = await getCachedRelatedPatristicQuotes(quote, 5);

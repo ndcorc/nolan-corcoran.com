@@ -1,15 +1,15 @@
 // src/components/home/AboutSection.tsx
 'use client';
 
-import { Container, Text, Stack, Group, Title, Card, useMantineColorScheme } from '@mantine/core';
+import { Container, Text, Stack, Group, Title, Card } from '@mantine/core';
 import { motion } from 'framer-motion';
 import { IconBrain, IconBible, IconCode, IconBuildingChurch } from '@tabler/icons-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import useIsDark from '@/lib/hooks/useIsDark';
 
 export default function AboutSection() {
-    const { colorScheme } = useMantineColorScheme();
-    const isDark = colorScheme === 'dark';
+    const isDark = useIsDark();
 
     const interests = [
         {

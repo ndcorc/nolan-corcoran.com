@@ -59,8 +59,6 @@ export default function RootLayout({
         <html lang="en" {...mantineHtmlProps} suppressHydrationWarning>
             <head>
                 <ColorSchemeScript nonce="8IBTHwOdqNKAWeKl7plt8g==" defaultColorScheme="light" />
-                <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-                <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
                 <link rel="manifest" href="/manifest.json" />
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             </head>

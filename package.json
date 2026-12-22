@@ -2,6 +2,9 @@
     "name": "nolan-corcoran.com",
     "version": "0.1.0",
     "private": true,
+    "engines": {
+        "node": "24.x"
+    },
     "scripts": {
         "migrate:patristic-quotes": "tsx scripts/migratePatristicQuotesToSanity.ts",
         "migrate:patristic-quote-text": "tsx scripts/upgradePatristicQuoteTextToPortableText.ts",

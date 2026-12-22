@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // src/app/blog/[slug]/page.tsx
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import BlogPost from '@/components/blog/BlogPost';
 import JsonLd from '@/components/shared/JsonLd';
 import { createPageMetadata, siteMetadata } from '@/lib/config/metadata';
@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     const post = await getCachedPostBySlug(slug);
 
     if (!post) {
-        redirect('/not-found');
+        notFound();
     }
 
     const adjacentPosts = await getCachedAdjacentPosts(post.publishedAt);

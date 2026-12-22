@@ -1,15 +1,14 @@
 // src/components/home/HeroSection.tsx
 'use client';
 
-import { Container, Title, Text, Stack, useMantineColorScheme, BackgroundImage, Group, Overlay } from '@mantine/core';
+import { Container, Title, Text, Stack, BackgroundImage, Group, Overlay } from '@mantine/core';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { GradientButton } from '../shared/GradientButton';
+import useIsDark from '@/lib/hooks/useIsDark';
 
 export default function HeroSection() {
-    const { colorScheme } = useMantineColorScheme();
-
-    const isDark = colorScheme === 'dark';
+    const isDark = useIsDark();
 
     return (
         <section className="relative">

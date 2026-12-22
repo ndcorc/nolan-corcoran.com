@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { mapSanityPatristicQuote, mapSanityPatristicQuotes } from '@/lib/apologetics/mapPatristicQuote';
+import { getLegacyIdFromSlug } from '@/lib/apologetics/patristicQuoteSlug';
 import { mapTheologicalTaxonomy } from '@/lib/apologetics/theologicalTaxonomy';
 import type { PatristicQuote } from '@/types/apologetics/patristicQuote';
 import { createServerSanity } from './sanity.service.server';
@@ -20,6 +21,16 @@ export const getCachedPatristicQuoteBySlug = cache(async (slug: string) => {
     const serverSanity = await createServerSanity();
     const doc = await serverSanity.getPatristicQuoteBySlug(slug);
     return doc ? mapSanityPatristicQuote(doc) : null;
+});
+
+/** Finds the current slug for an outdated one, using the legacy ID that every quote slug ends with. */
+export const getCachedCurrentPatristicQuoteSlug = cache(async (slug: string) => {
+    const legacyId = getLegacyIdFromSlug(slug);
+    if (!legacyId) return null;
+
+    const serverSanity = await createServerSanity();
+    const currentSlug = await serverSanity.getPatristicQuoteSlugByLegacyId(legacyId);
+    return currentSlug && currentSlug !== slug ? currentSlug : null;
 });
 
 export const getCachedRelatedPatristicQuotes = cache(

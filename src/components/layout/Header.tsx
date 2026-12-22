@@ -14,12 +14,11 @@ import {
 } from '@mantine/core';
 import { useWindowScroll } from '@mantine/hooks';
 import Link from 'next/link';
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { Suspense, useEffect, useState, useCallback, useMemo } from 'react';
 import { animateScroll, scroller, Link as ScrollLink, Events, scrollSpy } from 'react-scroll';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { DarkModeSwitch } from 'react-toggle-dark-mode';
 import { useNavbar } from '@/providers/navbar-state';
-import Loading from '../shared/Loading';
 import { NavigationProgress, nprogress } from '@mantine/nprogress';
 import useDevice from '@/lib/hooks/useDevice';
 import { IconChevronDown } from '@tabler/icons-react';
@@ -65,12 +64,23 @@ const SCROLL_SETTINGS = {
     offset: 0
 };
 
+/** Reads search params in its own Suspense boundary, so the rest of the page can still render on the server. */
+function NavigationProgressEnd() {
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+
+    useEffect(() => {
+        nprogress.complete();
+    }, [pathname, searchParams]);
+
+    return null;
+}
+
 export default function Header() {
     const { colorScheme, setColorScheme } = useMantineColorScheme();
     const [scroll] = useWindowScroll();
     const router = useRouter();
     const pathname = usePathname();
-    const searchParams = useSearchParams();
     const [hoveredLink, setHoveredLink] = useState<string | null>(null);
     const [activeLink, setActiveLink] = useState<string | null>(pathname);
     const [isScrolling, setIsScrolling] = useState(false);
@@ -177,10 +187,6 @@ export default function Header() {
             Events.scrollEvent.remove('end');
         };
     }, []);
-
-    useEffect(() => {
-        nprogress.complete();
-    }, [pathname, searchParams]);
 
     const handleLinkClick = (e: React.MouseEvent, href: string, isHash: boolean = false) => {
         setActiveLink(href);
@@ -330,7 +336,7 @@ export default function Header() {
     );
 
     if (!mounted) {
-        return <Loading />;
+        return <AppShell.Header withBorder={false} className="bg-transparent" />;
     }
 
     return (
@@ -339,6 +345,9 @@ export default function Header() {
                 withBorder={false}
                 className={`p-4 transition-colors duration-200 ${scroll.y > 100 ? 'bg-white dark:bg-dark-700' : 'bg-transparent'}`}>
                 <NavigationProgress color={isDark ? 'navy' : 'brand'} />
+                <Suspense>
+                    <NavigationProgressEnd />
+                </Suspense>
                 <Group className="h-full w-full flex gap-0 lg:pl-0 pl-2" align="center" wrap="nowrap">
                     {isMobile && <Burger opened={opened} onClick={toggle} size="sm" />}
                     {!isMobile ? (

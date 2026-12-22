@@ -1,5 +1,5 @@
 // src/app/portfolio/[slug]/page.tsx
-import { redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import CaseStudyContent from '@/components/portfolio/CaseStudyContent';
 import { createPageMetadata, siteMetadata } from '@/lib/config/metadata';
 import { urlForImage } from '@/lib/sanity/image';
@@ -42,7 +42,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     const project = await serverSanity.getProjectBySlug(slug);
 
     if (!project) {
-        redirect('/not-found');
+        notFound();
     }
 
     return (

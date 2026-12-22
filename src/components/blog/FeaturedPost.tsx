@@ -2,18 +2,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Button, Container, Text, Title, useMantineColorScheme } from '@mantine/core';
+import { Button, Container, Text, Title } from '@mantine/core';
 import { Post } from '@/types/sanity';
 import Image from 'next/image';
 import { nprogress } from '@mantine/nprogress';
+import useIsDark from '@/lib/hooks/useIsDark';
 
 interface FeaturedPostProps {
     post: Post;
 }
 
 export function FeaturedPost({ post }: FeaturedPostProps) {
-    const { colorScheme } = useMantineColorScheme();
-    const isDark = colorScheme === 'dark';
+    const isDark = useIsDark();
     return (
         <Container
             fluid

@@ -2,13 +2,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Box, Title, Text, Paper, useMantineColorScheme } from '@mantine/core';
+import { Box, Title, Text, Paper } from '@mantine/core';
 import { useApologetics } from '@/lib/apologetics/ApologeticsContext';
 import { GlossaryList, GlossarySearch } from '@/components/apologetics/glossary';
+import useIsDark from '@/lib/hooks/useIsDark';
 
 export default function GlossaryPage() {
-    const { colorScheme } = useMantineColorScheme();
-    const isDark = colorScheme === 'dark';
+    const isDark = useIsDark();
     const { glossaryList } = useApologetics();
     const [searchFilter, setSearchFilter] = useState('');
     const [highlightedId, setHighlightedId] = useState<string | undefined>();
