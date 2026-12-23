@@ -1,0 +1,158 @@
+{
+  "id": "arbitrary-logoi-argument",
+  "title": "The Arbitrary Logoi Argument",
+  "description": "An argument that the Eastern Orthodox doctrine of the logoi, in the sense that sets it apart, may name a ground for the uniformity of nature but cannot give induction non-arbitrary warrant.",
+  "category": "Eastern Orthodoxy",
+  "relatedDiagramId": "arbitrary-logoi-argument",
+  "premises": [
+    {
+      "id": "p1",
+      "content": "An account of why nature is uniform justifies induction if and only if it meets two conditions: (a) the ground it names would be sufficient for that uniformity, and (b) we have non-arbitrary warrant for believing that this ground is real. Warrant is arbitrary when an account is held only because it would explain uniformity if it were true, since rival accounts can say the same of themselves.",
+      "glossaryTermIds": [
+        "induction",
+        "uniformity-of-nature",
+        "epistemic-warrant"
+      ],
+      "supportingReferences": [
+        "Proverbs 1:7",
+        "Colossians 2:3"
+      ]
+    },
+    {
+      "id": "p2",
+      "content": "The ultimate ground of uniformity lies in what God freely wills, as Orthodox and Reformed both confess. A free act of God cannot be deduced from His essence, and it cannot be proved from past experience without assuming the very uniformity in question. So we have non-arbitrary warrant for an account of that ground if and only if God has disclosed it.",
+      "glossaryTermIds": [
+        "gods-will",
+        "warrant"
+      ],
+      "supportingReferences": [
+        "Deuteronomy 29:29",
+        "Romans 11:34",
+        "1 Corinthians 2:11",
+        "V. Lossky, The Mystical Theology of the Eastern Church, 93",
+        "D. Hume, An Enquiry Concerning Human Understanding, section 4"
+      ]
+    },
+    {
+      "id": "p3",
+      "content": "God has disclosed an account of that ground to us if and only if Scripture teaches it, either expressly or by good and necessary consequence. Creation reveals God's power and divine nature, but it does not state what lies behind its order, and no other source we have carries the authority of God's own speech.",
+      "glossaryTermIds": [
+        "sola-scriptura",
+        "autopistia"
+      ],
+      "supportingReferences": [
+        "Isaiah 8:20",
+        "Romans 1:20",
+        "2 Timothy 3:16-17",
+        "Westminster Confession of Faith 1.6"
+      ]
+    },
+    {
+      "id": "p4",
+      "content": "The doctrine of the logoi makes either a shared claim or a distinctive one. In the shared sense, the logoi are God's wills and predeterminations for His creatures, held together in the one Logos. In the distinctive sense, they are also uncreated energies, truly distinct from God's essence though never separate from it, in which creatures participate.",
+      "glossaryTermIds": [
+        "logoi",
+        "essence-energies-distinction"
+      ],
+      "supportingReferences": [
+        "Maximus the Confessor, Ambiguum 7 (PG 91:1077C-1085B)",
+        "Gregory Palamas, The One Hundred and Fifty Chapters 87",
+        "V. Lossky, The Mystical Theology of the Eastern Church, 94-97"
+      ]
+    },
+    {
+      "id": "p5",
+      "content": "In the shared sense, the ground is sufficient and Scripture teaches it. The triune God \"works all things according to the counsel of His will\" (Ephesians 1:11), and the Son \"upholds all things by the word of His power\" (Hebrews 1:3). God has also pledged the regular order of the earth for as long as it remains (Genesis 8:22). This is the Reformed ground: God's decree and His providence in Christ.",
+      "glossaryTermIds": [
+        "decree",
+        "ontological-trinity"
+      ],
+      "supportingReferences": [
+        "Genesis 8:22",
+        "Jeremiah 33:20, 25",
+        "Ephesians 1:11",
+        "Colossians 1:16-17",
+        "Hebrews 1:3"
+      ]
+    },
+    {
+      "id": "p6",
+      "content": "In the distinctive sense, Scripture does not teach the doctrine of the logoi, either expressly or by good and necessary consequence. Its defenders do cite Scripture, but what carries the step beyond the shared sense is a reading of the Fathers, the councils held at Constantinople in the fourteenth century, and the Church's reception of them.",
+      "glossaryTermIds": [
+        "essence-energies-distinction",
+        "epistemic-warrant"
+      ],
+      "supportingReferences": [
+        "Synodal Tome of Constantinople (1351)",
+        "C. Schneider, \"Divine Energies,\" St Andrews Encyclopaedia of Theology (2024)"
+      ]
+    }
+  ],
+  "conclusion": {
+    "id": "c1",
+    "content": "Therefore, the doctrine of the logoi gives induction no justification of its own. In its distinctive sense it may name a sufficient ground, but it lacks non-arbitrary warrant. In its shared sense it has warrant only because it restates what Scripture says of God's decree and providence. The Reformed account has both the ground and the warrant. This does not by itself show that the distinctive doctrine is false, only that it cannot do this work.",
+    "glossaryTermIds": [
+      "logoi",
+      "induction",
+      "decree"
+    ],
+    "supportingReferences": [
+      "Colossians 1:17",
+      "Hebrews 1:3"
+    ]
+  },
+  "objections": [
+    {
+      "id": "obj1",
+      "title": "The Logoi Are Taught in Scripture",
+      "content": "Orthodox theology does not set metaphysics against revelation. Maximus, following Dionysius, says that Scripture itself calls the logoi \"predeterminations\" and \"divine wills\" (Ambiguum 7). All things were created in the Son and hold together in Him (Colossians 1:16-17), and Paul speaks often of God's energeia, His working (Ephesians 1:19; Colossians 1:29). The doctrine of the logoi only names what these texts teach.",
+      "response": "This is the strongest reply, and the shared sense grants most of it. Scripture does teach that God willed all things before He made them and that they hold together in His Son. What the texts do not teach is the further step: that these wills are uncreated realities, truly distinct from God's essence, in which creatures participate. Paul's word energeia says that God is at work, not that His working is distinct from His essence. Christoph Schneider's survey finds \"no full-fledged doctrine of the divine energies in the New Testament,\" at least not as later Greek patristic and Byzantine thought states it. Nor is the step a necessary consequence, since the Reformed affirm every one of these texts without it."
+    },
+    {
+      "id": "obj2",
+      "title": "The Church's Reception Is the Warrant",
+      "content": "Scripture is not the only place where God's speech is known. The Spirit guides the Church, which is \"the pillar and support of the truth\" (1 Timothy 3:15). The Tome of 1351 presents its teaching as an unfolding of the Sixth Ecumenical Council, which confessed two wills and two energies in Christ. What the Church has received in this way is not arbitrary.",
+      "response": "Here the two sides truly part, because this reply denies the third premise. The present argument assumes that premise and does not prove it. The case for it is made in the External Infallibility Dilemma, and whoever rejects that case will not be moved by this one. Still, the appeal has a cost. The Sixth Council confessed that Christ has a divine and a human working. It made no dogmatic decision on how God's working differs from His essence, or on whether the logoi ground the order of nature. The link must be supplied by later judgments, so the warrant for induction would rest on first knowing which judgments of the Church are God's own speech."
+    },
+    {
+      "id": "obj3",
+      "title": "The Logoi Are a Precondition of Knowledge",
+      "content": "Orthodox apologists also argue transcendentally. Without uncreated logoi in which creatures really participate, there would be no stable natures, no intelligible order and no knowledge at all. The doctrine is therefore not one hypothesis among many. It is what everyone must presuppose, and that is its warrant.",
+      "response": "This would meet the second condition if it could be shown. But it must show that uniformity needs uncreated energies distinct from God's essence, and not only the faithful will of the God who upholds all things. The fifth premise names a ground that is already sufficient without that addition, and what is not needed cannot be a precondition. Van Til's transcendental argument is under the same discipline. It argues that we must presuppose the triune God of Scripture, and we know who that God is because He has spoken, not because the argument succeeds."
+    },
+    {
+      "id": "obj4",
+      "title": "The Saints Perceive the Logoi in Creation",
+      "content": "The logoi are not a theory added to the world to explain it. Through prayer, virtue and the reading of Scripture, the purified mind perceives them in created things. Paul says that God's invisible attributes are understood \"through what has been made\" (Romans 1:20). Knowledge by participation is not a guess.",
+      "response": "Creation does reveal God, and holiness does sharpen our sight of Him there. But Romans 1:20 names what is seen: God's eternal power and divine nature. It does not say that creation shows an uncreated energy distinct from His essence. To see that the world is wisely ordered is one thing, and to know what kind of divine reality that order is belongs to the interpretation of what was seen. Christians of other traditions behold the same order and interpret it differently. An experience cannot settle which interpretation is right, so it needs a word from God by which to be tested."
+    },
+    {
+      "id": "obj5",
+      "title": "The Decree Is What Is Arbitrary",
+      "content": "If nature is uniform only because God decreed it, then order is imposed on creatures from outside by a bare act of will. The logoi avoid this voluntarism, because they give each creature an inner meaning and purpose rooted in the Logos Himself.",
+      "response": "This uses \"arbitrary\" in a different sense. The argument concerns how an account is known, not whether God acts without reason. The charge also misses the Reformed doctrine, which holds that God ordains all things by His \"most wise and holy counsel\" (Westminster Confession 3.1). The decree is the wisdom of the triune God, who gives creatures real natures and real ends. Nor do the logoi remove the will from the picture. Maximus calls them divine wills, and Lossky says that creation is a free act that God was under no necessity to perform. On both accounts the world depends on a free and wise God."
+    },
+    {
+      "id": "obj6",
+      "title": "Van Til's Trinity Is Metaphysics Too",
+      "content": "The Reformed account has its own theory. Van Til makes the ontological Trinity the solution to the problem of the one and the many, and Reformed scholastics add divine simplicity. Hebrews 1:3 teaches neither. If the logoi fail the test of Scripture, so do these.",
+      "response": "The same test does bind both sides. The doctrine of the Trinity passes it, since the Church confesses it as the necessary consequence of what Scripture says of Father, Son and Spirit. From it Van Til infers that unity and plurality are equally ultimate in God, so that the Trinity is the final ground of the many as well as of the one, and created plurality needs no second set of principles beside the triune God. That is a theological inference and should be weighed as one. But the argument does not depend on it, or on divine simplicity. The fifth premise claims only what the cited texts say: God wills all things, the Son upholds them, and God has pledged their order."
+    },
+    {
+      "id": "obj7",
+      "title": "The Reformed Appeal Is Circular",
+      "content": "You must already trust memory, language and the stability of the printed page to read Hebrews 1:3. Induction is therefore assumed before Scripture can justify it.",
+      "response": "This confuses the order in which we come to know with the order of justification. Everyone relies on induction before giving an account of it, just as a child speaks before learning grammar. The question is which account explains why that reliance was right all along. Any appeal to an ultimate authority is circular in the sense that nothing higher can certify it, and this is as true of the Church or of reason as it is of Scripture. The argument therefore does not claim to answer the skeptic from neutral ground. It is addressed to Christians who already confess that Scripture is the word of God."
+    },
+    {
+      "id": "obj8",
+      "title": "Scripture Does Not Promise Uniform Laws of Nature",
+      "content": "Genesis 8:22 promises seasons and harvests, not the laws of physics. It lasts only \"while all the days of the earth remain,\" and God works miracles. This is too little to support scientific induction.",
+      "response": "The promise is indeed limited, and the argument should not claim more than it says. It does not make nature independent of God or rule out miracles. What it gives, together with Hebrews 1:3 and Colossians 1:17, is a faithful God who upholds all things and has bound Himself to an ordered world until its end. Jeremiah 33:25 speaks more broadly of \"the statutes for heaven and earth\" that God has established. That warrants us in expecting regularity as the rule, which is all that induction needs. It does not warrant the claim that nature could never be otherwise."
+    }
+  ],
+  "relatedArguments": [
+    "external-infallibility-dilemma",
+    "synergism-dilemma"
+  ]
+}

@@ -11,10 +11,12 @@ import type { DiagramDefinition } from '@/types/apologetics';
 
 // Import diagram data files
 import preconditionsData from '@/data/apologetics/diagrams/preconditions-of-intelligibility.json';
+import arbitraryLogoiData from '@/data/apologetics/diagrams/arbitrary-logoi-argument.json';
 
 // Map of diagram IDs to their data
 const diagramDataMap: Record<string, DiagramDefinition> = {
-    'preconditions-of-intelligibility': preconditionsData as DiagramDefinition
+    'preconditions-of-intelligibility': preconditionsData as DiagramDefinition,
+    'arbitrary-logoi-argument': arbitraryLogoiData as DiagramDefinition
 };
 
 // Placeholder diagram data for diagrams not yet built

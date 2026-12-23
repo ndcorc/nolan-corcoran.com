@@ -12,11 +12,13 @@ import type { ArgumentDefinition } from '@/types/apologetics';
 // Import actual argument data
 import synergismDilemmaData from '@/data/apologetics/arguments/synergism-dilemma.json';
 import externalInfallibilityData from '@/data/apologetics/arguments/external-infallibility-dilemma.json';
+import arbitraryLogoiData from '@/data/apologetics/arguments/arbitrary-logoi-argument.json';
 
 // Map argument IDs to their full data
 const argumentDataMap: Record<string, ArgumentDefinition> = {
     'synergism-dilemma': synergismDilemmaData as ArgumentDefinition,
-    'external-infallibility-dilemma': externalInfallibilityData as ArgumentDefinition
+    'external-infallibility-dilemma': externalInfallibilityData as ArgumentDefinition,
+    'arbitrary-logoi-argument': arbitraryLogoiData as ArgumentDefinition
 };
 
 interface ArgumentPageProps {

@@ -1,0 +1,501 @@
+{
+  "id": "arbitrary-logoi-argument",
+  "title": "The Arbitrary Logoi Argument",
+  "description": "Two senses of the Orthodox doctrine of the logoi, tested by whether each gives induction both a ground and a warrant. Click any step to read it in full.",
+  "category": "Eastern Orthodoxy",
+  "nodes": [
+    {
+      "id": "distinctive-sense",
+      "type": "default",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P4: Distinctive sense",
+        "description": "Uncreated energies, distinct from God's essence",
+        "nodeType": "concept",
+        "nodeCategory": "metaphysical",
+        "detailPanelId": "distinctive-sense-detail"
+      }
+    },
+    {
+      "id": "ground-and-warrant",
+      "type": "default",
+      "position": {
+        "x": 230,
+        "y": 0
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P1: Ground and warrant",
+        "description": "An account needs both to justify induction",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "ground-and-warrant-detail"
+      }
+    },
+    {
+      "id": "shared-sense",
+      "type": "default",
+      "position": {
+        "x": 460,
+        "y": 0
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P4: Shared sense",
+        "description": "God's wills for creatures, held in the one Logos",
+        "nodeType": "concept",
+        "nodeCategory": "metaphysical",
+        "detailPanelId": "shared-sense-detail"
+      }
+    },
+    {
+      "id": "ground-granted",
+      "type": "default",
+      "position": {
+        "x": 0,
+        "y": 118
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Sufficient ground?",
+        "description": "Granted for the sake of the argument",
+        "glossaryTermId": "ontological-warrant",
+        "nodeType": "concept",
+        "nodeCategory": "metaphysical",
+        "detailPanelId": "ground-granted-detail"
+      }
+    },
+    {
+      "id": "god-discloses",
+      "type": "default",
+      "position": {
+        "x": 230,
+        "y": 118
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P2: God must disclose it",
+        "description": "Reason and experience cannot prove a free act",
+        "glossaryTermId": "warrant",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "god-discloses-detail"
+      }
+    },
+    {
+      "id": "triune-god",
+      "type": "default",
+      "position": {
+        "x": 460,
+        "y": 118
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "The triune God",
+        "description": "The one and the many are equally ultimate in Him",
+        "glossaryTermId": "ontological-trinity",
+        "nodeType": "concept",
+        "nodeCategory": "central",
+        "detailPanelId": "triune-god-detail"
+      }
+    },
+    {
+      "id": "how-held",
+      "type": "default",
+      "position": {
+        "x": 0,
+        "y": 236
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "How it is held",
+        "description": "Fathers, councils and the Church's reception",
+        "glossaryTermId": "essence-energies-distinction",
+        "nodeType": "concept",
+        "nodeCategory": "historical",
+        "detailPanelId": "how-held-detail"
+      }
+    },
+    {
+      "id": "scripture-tests",
+      "type": "default",
+      "position": {
+        "x": 230,
+        "y": 236
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P3: Scripture is the test",
+        "description": "What it states or necessarily implies",
+        "glossaryTermId": "sola-scriptura",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "scripture-tests-detail"
+      }
+    },
+    {
+      "id": "decree-providence",
+      "type": "default",
+      "position": {
+        "x": 460,
+        "y": 236
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Decree and providence",
+        "description": "He wills all things and upholds them in His Son",
+        "glossaryTermId": "decree",
+        "nodeType": "concept",
+        "nodeCategory": "metaphysical",
+        "detailPanelId": "decree-providence-detail"
+      }
+    },
+    {
+      "id": "not-taught",
+      "type": "default",
+      "position": {
+        "x": 0,
+        "y": 354
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P6: Not taught in Scripture",
+        "description": "Neither stated nor necessarily implied",
+        "glossaryTermId": "epistemic-warrant",
+        "nodeType": "concept",
+        "nodeCategory": "logical",
+        "detailPanelId": "not-taught-detail"
+      }
+    },
+    {
+      "id": "taught",
+      "type": "default",
+      "position": {
+        "x": 460,
+        "y": 354
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "P5: Taught in Scripture",
+        "description": "Ephesians 1:11, Hebrews 1:3, Genesis 8:22",
+        "glossaryTermId": "epistemic-warrant",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "taught-detail"
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "default",
+      "position": {
+        "x": 230,
+        "y": 472
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Conclusion",
+        "description": "The logoi give induction no justification of their own",
+        "glossaryTermId": "induction",
+        "nodeType": "concept",
+        "nodeCategory": "default",
+        "detailPanelId": "conclusion-detail"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ground-and-warrant-god-discloses",
+      "source": "ground-and-warrant",
+      "target": "god-discloses",
+      "type": "dependency",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "e-god-discloses-scripture-tests",
+      "source": "god-discloses",
+      "target": "scripture-tests",
+      "type": "dependency",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "e-distinctive-sense-ground-granted",
+      "source": "distinctive-sense",
+      "target": "ground-granted",
+      "type": "default",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "e-ground-granted-how-held",
+      "source": "ground-granted",
+      "target": "how-held",
+      "type": "default",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "e-how-held-not-taught",
+      "source": "how-held",
+      "target": "not-taught",
+      "type": "default",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "e-shared-sense-triune-god",
+      "source": "shared-sense",
+      "target": "triune-god",
+      "type": "default",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "e-triune-god-decree-providence",
+      "source": "triune-god",
+      "target": "decree-providence",
+      "type": "default",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "e-decree-providence-taught",
+      "source": "decree-providence",
+      "target": "taught",
+      "type": "default",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "e-scripture-tests-not-taught",
+      "source": "scripture-tests",
+      "target": "not-taught",
+      "type": "contrast",
+      "label": "fails",
+      "data": {
+        "edgeType": "contrast"
+      }
+    },
+    {
+      "id": "e-scripture-tests-taught",
+      "source": "scripture-tests",
+      "target": "taught",
+      "type": "derivation",
+      "label": "passes",
+      "data": {
+        "edgeType": "derivation"
+      }
+    },
+    {
+      "id": "e-not-taught-conclusion",
+      "source": "not-taught",
+      "target": "conclusion",
+      "type": "contrast",
+      "label": "no warrant",
+      "data": {
+        "edgeType": "contrast"
+      }
+    },
+    {
+      "id": "e-taught-conclusion",
+      "source": "taught",
+      "target": "conclusion",
+      "type": "derivation",
+      "label": "ground and warrant",
+      "data": {
+        "edgeType": "derivation"
+      }
+    }
+  ],
+  "detailPanels": {
+    "ground-and-warrant-detail": {
+      "id": "ground-and-warrant-detail",
+      "title": "P1: Ground and warrant",
+      "content": "An account of why nature is uniform justifies induction if and only if the ground it names would be sufficient and we have non-arbitrary warrant for believing that this ground is real. An account held only because it would explain uniformity if it were true is arbitrary, since rival accounts can say the same.",
+      "glossaryTermIds": [
+        "induction",
+        "uniformity-of-nature",
+        "epistemic-warrant"
+      ],
+      "scriptureReferences": [
+        "Proverbs 1:7",
+        "Colossians 2:3"
+      ]
+    },
+    "god-discloses-detail": {
+      "id": "god-discloses-detail",
+      "title": "P2: God must disclose it",
+      "content": "The ultimate ground of uniformity lies in what God freely wills. His free act cannot be deduced from His essence, and it cannot be proved from past experience without assuming uniformity. We have non-arbitrary warrant for an account of it if and only if God has disclosed it.",
+      "glossaryTermIds": [
+        "gods-will",
+        "warrant"
+      ],
+      "scriptureReferences": [
+        "Deuteronomy 29:29",
+        "Romans 11:34",
+        "1 Corinthians 2:11"
+      ]
+    },
+    "scripture-tests-detail": {
+      "id": "scripture-tests-detail",
+      "title": "P3: Scripture is the test",
+      "content": "God has disclosed an account of that ground to us if and only if Scripture teaches it, either expressly or by good and necessary consequence. This is the premise that Orthodox readers will dispute, and the External Infallibility Dilemma argues for it.",
+      "glossaryTermIds": [
+        "sola-scriptura",
+        "autopistia"
+      ],
+      "scriptureReferences": [
+        "Isaiah 8:20",
+        "Romans 1:20",
+        "2 Timothy 3:16-17"
+      ]
+    },
+    "shared-sense-detail": {
+      "id": "shared-sense-detail",
+      "title": "P4: The logoi in the shared sense",
+      "content": "The logoi are God's wills and predeterminations for His creatures, held together in the one Logos. Maximus the Confessor, following Dionysius, says that Scripture itself calls them this (Ambiguum 7). In this sense Orthodox and Reformed can agree.",
+      "glossaryTermIds": [
+        "logoi",
+        "gods-will"
+      ],
+      "scriptureReferences": [
+        "Ephesians 1:11",
+        "Colossians 1:16-17"
+      ]
+    },
+    "distinctive-sense-detail": {
+      "id": "distinctive-sense-detail",
+      "title": "P4: The logoi in the distinctive sense",
+      "content": "The logoi are also uncreated energies, truly distinct from God's essence though never separate from it, in which creatures participate. Gregory Palamas (The One Hundred and Fifty Chapters 87) and Vladimir Lossky (The Mystical Theology of the Eastern Church, 94-97) place them among the energies.",
+      "glossaryTermIds": [
+        "logoi",
+        "essence-energies-distinction"
+      ]
+    },
+    "ground-granted-detail": {
+      "id": "ground-granted-detail",
+      "title": "Is the ground sufficient?",
+      "content": "The argument grants, without conceding, that uncreated logoi would explain why nature is uniform if they were real. The first condition may be met. The question is whether we have warrant to believe it.",
+      "glossaryTermIds": [
+        "uniformity-of-nature",
+        "ontological-warrant"
+      ]
+    },
+    "how-held-detail": {
+      "id": "how-held-detail",
+      "title": "How the distinctive sense is held",
+      "content": "Its defenders cite Scripture, but what carries the step beyond the shared sense is a reading of the Fathers, the councils held at Constantinople in the fourteenth century, and the Church's reception of them. The Tome of 1351 presents this as an unfolding of the Sixth Ecumenical Council.",
+      "glossaryTermIds": [
+        "essence-energies-distinction",
+        "authority"
+      ]
+    },
+    "not-taught-detail": {
+      "id": "not-taught-detail",
+      "title": "P6: Not taught in Scripture",
+      "content": "Scripture says that God works in all things. It does not say, expressly or by necessary consequence, that His working is an uncreated reality distinct from His essence. The Reformed affirm every text that is cited for the doctrine without taking that step.",
+      "glossaryTermIds": [
+        "essence-energies-distinction",
+        "epistemic-warrant"
+      ],
+      "scriptureReferences": [
+        "Ephesians 1:19",
+        "Colossians 1:29"
+      ]
+    },
+    "triune-god-detail": {
+      "id": "triune-god-detail",
+      "title": "The triune God",
+      "content": "Van Til argues that unity and plurality are equally ultimate in the ontological Trinity. The triune God is therefore the final ground of the many as well as of the one, and created plurality needs no second set of principles beside Him. This is a theological inference, and the argument does not depend on it.",
+      "glossaryTermIds": [
+        "ontological-trinity",
+        "one-and-many",
+        "van-til"
+      ],
+      "scriptureReferences": [
+        "John 1:1-3",
+        "Colossians 1:16-17"
+      ]
+    },
+    "decree-providence-detail": {
+      "id": "decree-providence-detail",
+      "title": "Decree and providence",
+      "content": "God \"works all things according to the counsel of His will\" (Ephesians 1:11), and the Son \"upholds all things by the word of His power\" (Hebrews 1:3). This is the ground that the Reformed account names, and the shared sense of the logoi names the same one.",
+      "glossaryTermIds": [
+        "decree",
+        "uniformity-of-nature"
+      ],
+      "scriptureReferences": [
+        "Ephesians 1:11",
+        "Colossians 1:17",
+        "Hebrews 1:3"
+      ]
+    },
+    "taught-detail": {
+      "id": "taught-detail",
+      "title": "P5: Taught in Scripture",
+      "content": "Scripture states this ground directly, and God adds His pledge: \"While all the days of the earth remain, / Seedtime and harvest, / And cold and heat, / And summer and winter, / And day and night / Shall not cease\" (Genesis 8:22). The pledge is limited, but it is enough to expect regularity as the rule.",
+      "glossaryTermIds": [
+        "epistemic-warrant",
+        "decree"
+      ],
+      "scriptureReferences": [
+        "Genesis 8:22",
+        "Jeremiah 33:20, 25",
+        "Ephesians 1:11",
+        "Hebrews 1:3"
+      ]
+    },
+    "conclusion-detail": {
+      "id": "conclusion-detail",
+      "title": "Conclusion",
+      "content": "The doctrine of the logoi gives induction no justification of its own. In the distinctive sense it may name a sufficient ground, but it lacks non-arbitrary warrant. In the shared sense it has warrant only because it restates what Scripture says of God's decree and providence. This does not show that the distinctive doctrine is false, only that it cannot do this work.",
+      "glossaryTermIds": [
+        "logoi",
+        "induction",
+        "decree"
+      ],
+      "scriptureReferences": [
+        "Colossians 1:17",
+        "Hebrews 1:3"
+      ]
+    }
+  }
+}
