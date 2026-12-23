@@ -86,7 +86,7 @@ Fallback order when CCEL lacks a work: named modern translator (note in `Source_
 - Quote markup in CSV: `**bold**`, `*italic*`, `***bold+italic***`.
 - After changing subtopics only: `yarn assign:quote-taxonomy` (dry run), then with `--apply`.
 - After changing text or citations: `yarn migrate:patristic-quotes` (dry run), then with `--apply`. It replaces whole documents, so Studio edits are lost.
-- Follow existing `scripts/add*PatristicQuotes.ts` patterns for bulk imports.
+- To add quotes, or to send several kinds of change at once: `yarn update:quotes`. It backs up, previews the new quotes, the corrections and the subtopics, and writes only after you type `yes`. Quotes already in Sanity are changed only where a row in `data/patristic_quotes_corrections.csv` or `data/patristic_quotes_taxonomy.csv` says so. `yarn add:quotes` (dry run), then with `--apply`, adds the new quotes alone.
 - To correct or remove quotes in Sanity without a full import, add rows to `data/patristic_quotes_corrections.csv`, make the same change in the CSVs, then run `yarn correct:quotes` (dry run), then with `--apply`. Removals need `--remove`, and the ID goes in `src/lib/apologetics/removedPatristicQuotes.ts` so that its page redirects.
 
 ## Key paths

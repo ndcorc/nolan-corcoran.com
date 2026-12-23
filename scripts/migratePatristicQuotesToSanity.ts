@@ -12,27 +12,13 @@
  * Back up the dataset first: yarn backup:sanity
  */
 import type { SanityClient } from '@sanity/client';
-import { plainTextToPatristicQuoteBlocks } from '../src/lib/apologetics/patristicQuoteText';
-import { QUOTE_POSITIONS, type QuotePosition } from '../src/lib/apologetics/patristicQuotePositions';
+import { QUOTE_POSITIONS } from '../src/lib/apologetics/patristicQuotePositions';
 import { resolvePatristicEra } from '../src/lib/apologetics/patristicQuotesEras';
 import { normalizePatristicFatherTitle } from '../src/lib/apologetics/patristicFatherAliases';
-import { parseDiedSort, readPatristicQuotesCsv, type PatristicQuoteCsvRow } from './lib/patristicQuotesCsv';
-import {
-    patristicVocabularyDocument,
-    patristicVocabularyReference,
-    type PatristicVocabularyType
-} from './lib/patristicVocabulary';
-import {
-    loadPatristicQuoteTaxonomy,
-    taxonomySubtopicReferences,
-    type PatristicQuoteTaxonomyEntry
-} from './lib/patristicQuoteTaxonomyCsv';
-import {
-    loadQuotePositionReviews,
-    parseQuotePositions,
-    positionReferences,
-    quotePositionId
-} from './lib/patristicQuotePositionsCsv';
+import { readPatristicQuotesCsv, type PatristicQuoteCsvRow } from './lib/patristicQuotesCsv';
+import { patristicVocabularyDocument, type PatristicVocabularyType } from './lib/patristicVocabulary';
+import { loadPatristicQuoteTaxonomy } from './lib/patristicQuoteTaxonomyCsv';
+import { resolvePositions, toSanityDocument } from './lib/patristicQuoteDocument';
 import { createSanityMigrationClient } from './lib/sanityMigrationClient';
 
 const APPLY = process.argv.includes('--apply');
@@ -54,49 +40,6 @@ function collectVocabulary(rows: PatristicQuoteCsvRow[]) {
         patristicWork: works,
         patristicPosition: [...QUOTE_POSITIONS]
     } satisfies Record<PatristicVocabularyType, string[]>;
-}
-
-/** The approved positions of a reviewed quote, and the CSV's Position column for the rest. */
-function resolvePositions(rows: PatristicQuoteCsvRow[]): Map<string, QuotePosition[]> {
-    const reviews = loadQuotePositionReviews(rows);
-    const errors: string[] = [];
-    const positions = new Map(
-        rows.map((row) => {
-            const id = row.ID.trim();
-            return [id, reviews.get(id)?.approved ?? parseQuotePositions(row.Position, id, errors)] as const;
-        })
-    );
-    if (errors.length > 0) throw new Error(errors.join('\n'));
-    return positions;
-}
-
-function toSanityDocument(
-    row: PatristicQuoteCsvRow,
-    placement: PatristicQuoteTaxonomyEntry,
-    positions: QuotePosition[]
-) {
-    const legacyId = row.ID.trim();
-    const father = normalizePatristicFatherTitle(row.Father);
-    const era = resolvePatristicEra(father, row.Era);
-
-    return {
-        _id: `patristicQuote-${legacyId.toLowerCase()}`,
-        _type: 'patristicQuote' as const,
-        legacyId,
-        slug: { _type: 'slug' as const, current: placement.slug },
-        father: patristicVocabularyReference('patristicFather', father),
-        died: row.Died_AD.trim(),
-        diedSort: parseDiedSort(row.Died_AD),
-        era: patristicVocabularyReference('patristicEra', era),
-        sourceWork: patristicVocabularyReference('patristicWork', row.Source_Work),
-        sourceRef: row.Source_Ref.trim(),
-        quoteText: plainTextToPatristicQuoteBlocks(row.Quote_Text.trim()),
-        taxonomySubtopics: taxonomySubtopicReferences(placement.subtopics),
-        positions: positionReferences(positions.map(quotePositionId)),
-        book: patristicVocabularyReference('patristicSource', row.Book),
-        section: row.Section.trim(),
-        notes: row.Notes.trim()
-    };
 }
 
 async function commitInBatches(

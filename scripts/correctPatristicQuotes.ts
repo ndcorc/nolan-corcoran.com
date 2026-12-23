@@ -29,7 +29,11 @@ import {
     type PatristicQuoteRemoval
 } from './lib/patristicQuoteCorrectionsCsv';
 import { parseDiedSort, readPatristicQuotesCsv } from './lib/patristicQuotesCsv';
-import { patristicVocabularyDocument, type PatristicVocabularyType } from './lib/patristicVocabulary';
+import {
+    patristicVocabularyDocument,
+    resolvePatristicVocabulary,
+    type PatristicVocabularyType
+} from './lib/patristicVocabulary';
 import { createSanityMigrationClient, createSanityReadClient } from './lib/sanityMigrationClient';
 
 const APPLY = process.argv.includes('--apply');
@@ -142,31 +146,10 @@ async function resolveVocabulary(client: SanityClient, corrections: PatristicQuo
     const wanted = new Map<string, ReturnType<typeof patristicVocabularyDocument>>();
     for (const { field, next } of corrections) {
         const vocabulary = VOCABULARY_FIELDS[field];
-        if (!vocabulary || !next) continue;
-        wanted.set(`${field}|${next}`, patristicVocabularyDocument(vocabulary.type, next));
+        if (vocabulary && next) wanted.set(`${field}|${next}`, patristicVocabularyDocument(vocabulary.type, next));
     }
-
-    const existing = await client.fetch<Array<{ _id: string; _type: string; title: string }>>(
-        `*[_type in ["patristicFather", "patristicEra", "patristicWork"] && !(_id in path("drafts.**"))] {
-            _id, _type, title
-        }`
-    );
-    const refs = new Map<string, string>();
-    const toCreate = new Map<string, ReturnType<typeof patristicVocabularyDocument>>();
-    const problems: string[] = [];
-
-    for (const [key, doc] of wanted) {
-        const sameTitle = existing.filter((e) => e._type === doc._type && e.title === doc.title);
-        const match = sameTitle.find((e) => e._id === doc._id) ?? sameTitle[0];
-        const sameId = existing.find((e) => e._id === doc._id);
-        if (match) refs.set(key, match._id);
-        else if (sameId) problems.push(`${doc._id} exists as "${sameId.title}", not "${doc.title}"`);
-        else {
-            refs.set(key, doc._id);
-            toCreate.set(doc._id, doc);
-        }
-    }
-    return { refs, toCreate: [...toCreate.values()], problems };
+    const { refs, toCreate, problems } = await resolvePatristicVocabulary(client, [...wanted.values()]);
+    return { refs: new Map([...wanted].map(([key, doc]) => [key, refs.get(doc._id)])), toCreate, problems };
 }
 
 async function correct(client: SanityClient, corrections: PatristicQuoteCorrection[]) {

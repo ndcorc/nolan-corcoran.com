@@ -5,6 +5,7 @@
  * Used only once a quote is gone from Sanity, so an ID can be added beforehand.
  */
 const REMOVED_PATRISTIC_QUOTES: Record<string, string | null> = {
+    FC610: null,
     FC831: null,
     FC832: null,
     FC835: null,

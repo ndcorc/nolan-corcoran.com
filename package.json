@@ -19,6 +19,8 @@
         "sanity:check-migration-token": "tsx scripts/checkSanityMigrationToken.ts",
         "cleanup:patristic-fathers": "tsx scripts/cleanupPatristicFathersInSanity.ts",
         "correct:quotes": "tsx scripts/correctPatristicQuotes.ts",
+        "add:quotes": "tsx scripts/addPatristicQuotes.ts",
+        "update:quotes": "tsx scripts/updatePatristicQuotes.ts",
         "dev": "NODE_OPTIONS='--inspect' next dev",
         "build": "next build",
         "start": "next start",

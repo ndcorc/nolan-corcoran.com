@@ -1,6 +1,6 @@
 /**
- * data/patristic_quotes_corrections.csv records the corrections and removals of
- * Dec 22, 2026, one row per field, for scripts/correctPatristicQuotes.ts.
+ * data/patristic_quotes_corrections.csv records corrections and removals of
+ * quotes that are already in Sanity, one row per field, for scripts/correctPatristicQuotes.ts.
  *
  *   ID          legacy quote ID (FC001)
  *   Action      correct: set Field to New
