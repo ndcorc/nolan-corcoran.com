@@ -4,7 +4,11 @@ import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { Box, Paper, Stack, Text, Title } from '@mantine/core';
 import { IconCross } from '@tabler/icons-react';
 import {
-    computePatristicQuoteStats,
+    getAvailableQuickFilters,
+    toggleQuickFilter,
+    type PatristicQuoteQuickFilter
+} from '@/lib/apologetics/patristicQuoteQuickFilters';
+import {
     filterAndSortPatristicQuotes,
     getPatristicFilterOptions,
     getVisibleSubtopicFilterOptions,
@@ -14,7 +18,7 @@ import {
 import type { TheologicalTaxonomy } from '@/lib/apologetics/theologicalTaxonomy';
 import { QuoteFilterBar } from './QuoteFilterBar';
 import { QuoteSortBar } from './QuoteSortBar';
-import { QuoteStats } from './QuoteStats';
+import { QuoteQuickFilters } from './QuoteQuickFilters';
 import { PatristicQuoteCard } from './PatristicQuoteCard';
 import { PatristicQuoteTable } from './PatristicQuoteTable';
 import type {
@@ -55,7 +59,7 @@ export function PatristicQuotesApp({ quotes, taxonomy }: PatristicQuotesAppProps
         () => getVisibleSubtopicFilterOptions(filterOptions, filters.topic),
         [filterOptions, filters.topic]
     );
-    const stats = useMemo(() => computePatristicQuoteStats(quotes), [quotes]);
+    const quickFilters = useMemo(() => getAvailableQuickFilters(filterOptions), [filterOptions]);
 
     const handleFilterChange = (next: PatristicQuoteFilters) => {
         setFilters(sanitizeSubtopicFilters(next, filterOptions));
@@ -81,11 +85,19 @@ export function PatristicQuotesApp({ quotes, taxonomy }: PatristicQuotesAppProps
         handleFilterChange({ ...filters, topic, subtopics: [] });
     };
 
+    const handleQuickFilterToggle = (quickFilter: PatristicQuoteQuickFilter) => {
+        setFilters((current) => toggleQuickFilter(quickFilter, current, filterOptions));
+    };
+
     return (
         <Stack gap="lg" className="patristic-quotes-page">
             <Paper withBorder radius="md" p="md">
                 <GroupHeader quotes={quotes} />
-                <QuoteStats stats={stats} />
+                <QuoteQuickFilters
+                    quickFilters={quickFilters}
+                    filters={filters}
+                    onToggle={handleQuickFilterToggle}
+                />
             </Paper>
 
             <Paper withBorder radius="md" p="md" className="patristic-quotes-controls">

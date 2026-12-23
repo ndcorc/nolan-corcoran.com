@@ -12,26 +12,8 @@ import type {
     PatristicQuote,
     PatristicQuoteFilters,
     PatristicQuoteSortField,
-    PatristicQuoteStats,
     SortDirection
 } from '@/types/apologetics/patristicQuote';
-
-export function computePatristicQuoteStats(quotes: PatristicQuote[]): PatristicQuoteStats {
-    const byEra: Record<string, number> = {};
-
-    quotes.forEach((quote) => {
-        byEra[quote.era] = (byEra[quote.era] || 0) + 1;
-    });
-
-    const byPosition = QUOTE_POSITIONS.map((position) => ({
-        position,
-        count: quotes.filter((quote) => quote.positions.includes(position)).length
-    }))
-        .filter(({ count }) => count > 0)
-        .sort((a, b) => b.count - a.count);
-
-    return { byEra, byPosition, hasSharedPositions: quotes.some((quote) => quote.positions.length > 1) };
-}
 
 function buildSubtopicSearchText(
     taxonomy: TheologicalTaxonomy,

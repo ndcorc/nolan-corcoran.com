@@ -232,8 +232,7 @@ body {
 /* Topic / subtopic badges — stepped brightness above active state */
 .patristic-quote-card__topic-badge,
 .patristic-quote-card__subtopic-badge,
-.patristic-quote-card__meta-badge,
-.patristic-quote-stat {
+.patristic-quote-card__meta-badge {
     border-radius: var(--mantine-radius-sm);
 }
 
@@ -304,12 +303,22 @@ body {
     --input-bd: var(--mantine-color-default-border);
 }
 
-.patristic-quotes-sort-btn[data-active='true'] {
+.patristic-quotes-quick-filter {
+    border-color: var(--mantine-color-default-border);
+}
+
+.patristic-quotes-quick-filter[data-active='true'] {
+    border-color: var(--apologetics-primary);
+}
+
+.patristic-quotes-sort-btn[data-active='true'],
+.patristic-quotes-quick-filter[data-active='true'] {
     background-color: var(--apologetics-navlink-active-bg) !important;
     color: var(--apologetics-primary) !important;
 }
 
-.patristic-quotes-sort-btn[data-active='true']:hover {
+.patristic-quotes-sort-btn[data-active='true']:hover,
+.patristic-quotes-quick-filter[data-active='true']:hover {
     background-color: var(--apologetics-navlink-hover-bg) !important;
 }
 

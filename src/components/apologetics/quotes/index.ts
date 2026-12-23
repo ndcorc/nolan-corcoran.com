@@ -4,6 +4,6 @@ export { PatristicQuoteCard } from './PatristicQuoteCard';
 export { PatristicQuoteTable } from './PatristicQuoteTable';
 export { QuoteFilterBar } from './QuoteFilterBar';
 export { QuoteSortBar } from './QuoteSortBar';
-export { QuoteStats } from './QuoteStats';
+export { QuoteQuickFilters } from './QuoteQuickFilters';
 export { QuoteBadge } from './QuoteBadge';
 export { QuotePositionBadges } from './QuotePositionBadges';

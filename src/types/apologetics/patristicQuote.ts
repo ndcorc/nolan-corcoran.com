@@ -47,14 +47,6 @@ export interface PatristicQuoteFilters {
     positions: string[];
 }
 
-export interface PatristicQuoteStats {
-    byEra: Record<string, number>;
-    /** A quote counts once under each of its positions, so these can add up to more than the total. */
-    byPosition: Array<{ position: QuotePosition; count: number }>;
-    /** Whether any quote carries more than one position. */
-    hasSharedPositions: boolean;
-}
-
 export interface BadgeStyle {
     bg: string;
     text: string;
