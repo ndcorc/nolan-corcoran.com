@@ -1,7 +1,7 @@
 import type { Node, Edge } from '@xyflow/react';
 
 export type DiagramNodeType = 'concept' | 'scripture' | 'connector' | 'group';
-export type DiagramEdgeType = 'default' | 'dependency' | 'contrast' | 'derivation';
+export type DiagramEdgeType = 'default' | 'dependency' | 'contrast' | 'derivation' | 'ring';
 export type DiagramNodeCategory =
   | 'metaphysical'
   | 'logical'
@@ -40,6 +40,12 @@ export interface DiagramDefinition {
   nodes: DiagramNode[];
   edges: Edge[];
   detailPanels?: Record<string, DetailPanel>;
+  /** Treat node positions as centers instead of top left corners. Defaults to false. */
+  centerNodes?: boolean;
+  /** Height of the viewer in pixels on wide screens. Defaults to 600. */
+  height?: number;
+  /** Smallest zoom level. Defaults to 0.5. */
+  minZoom?: number;
 }
 
 export interface DiagramMeta {

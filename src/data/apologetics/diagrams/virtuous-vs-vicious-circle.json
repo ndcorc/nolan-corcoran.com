@@ -1,0 +1,935 @@
+{
+  "id": "virtuous-vs-vicious-circle",
+  "title": "Virtuous Circle vs Vicious Circle",
+  "description": "Every worldview reasons in a circle about its final standard. Three tests, the same for both sides, show whether that circle is virtuous or vicious. Solid lines from the center mark what the standard supplies, and dashed lines mark what it cannot. Click any box to read it in full.",
+  "category": "Epistemology",
+  "centerNodes": true,
+  "height": 780,
+  "minZoom": 0.25,
+  "nodes": [
+    {
+      "id": "shared-circle",
+      "type": "concept",
+      "position": {
+        "x": 295,
+        "y": 0
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Every final appeal is circular",
+        "description": "This is granted to both sides",
+        "nodeType": "concept",
+        "nodeCategory": "semantic",
+        "detailPanelId": "shared-circle-detail"
+      }
+    },
+    {
+      "id": "test-admitted",
+      "type": "concept",
+      "position": {
+        "x": 80,
+        "y": 94
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "1. Is the circle admitted?",
+        "description": "Not passed off as outside proof",
+        "nodeType": "concept",
+        "nodeCategory": "moral",
+        "detailPanelId": "test-admitted-detail"
+      }
+    },
+    {
+      "id": "test-itself",
+      "type": "concept",
+      "position": {
+        "x": 295,
+        "y": 94
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "2. Does it meet its own rule?",
+        "description": "The standard must survive itself",
+        "nodeType": "concept",
+        "nodeCategory": "moral",
+        "detailPanelId": "test-itself-detail"
+      }
+    },
+    {
+      "id": "test-supplies",
+      "type": "concept",
+      "position": {
+        "x": 510,
+        "y": 94
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "3. Does it supply its tools?",
+        "description": "Order, logic, trustworthy senses",
+        "nodeType": "concept",
+        "nodeCategory": "moral",
+        "detailPanelId": "test-supplies-detail"
+      }
+    },
+    {
+      "id": "same-tests",
+      "type": "concept",
+      "position": {
+        "x": 295,
+        "y": 188
+      },
+      "style": {
+        "width": 176
+      },
+      "data": {
+        "label": "The same tests for both",
+        "nodeType": "connector",
+        "nodeCategory": "default"
+      }
+    },
+    {
+      "id": "presuppositionalism",
+      "type": "concept",
+      "position": {
+        "x": 0,
+        "y": 188
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Presuppositionalism",
+        "description": "Passes all three: a virtuous circle",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "presuppositionalism-detail"
+      }
+    },
+    {
+      "id": "triune-god",
+      "type": "concept",
+      "position": {
+        "x": 0,
+        "y": 482
+      },
+      "style": {
+        "width": 136
+      },
+      "data": {
+        "label": "The triune God",
+        "description": "He upholds it all",
+        "nodeType": "concept",
+        "nodeCategory": "central",
+        "detailPanelId": "triune-god-detail"
+      }
+    },
+    {
+      "id": "scripture-speaks",
+      "type": "concept",
+      "position": {
+        "x": 0,
+        "y": 292
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "God speaks in Scripture",
+        "description": "His Word carries His own authority",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "scripture-speaks-detail"
+      }
+    },
+    {
+      "id": "world-upheld",
+      "type": "concept",
+      "position": {
+        "x": 190,
+        "y": 482
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "The world is upheld",
+        "description": "Order by God's power and promise",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "world-upheld-detail"
+      }
+    },
+    {
+      "id": "minds-made",
+      "type": "concept",
+      "position": {
+        "x": 0,
+        "y": 672
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "Minds made to know",
+        "description": "Senses and reason are His gifts",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "minds-made-detail"
+      }
+    },
+    {
+      "id": "read-and-reason",
+      "type": "concept",
+      "position": {
+        "x": -190,
+        "y": 482
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "We read and reason",
+        "description": "We use His gifts to hear His Word",
+        "nodeType": "concept",
+        "nodeCategory": "epistemological",
+        "detailPanelId": "read-and-reason-detail"
+      }
+    },
+    {
+      "id": "strict-empiricism",
+      "type": "concept",
+      "position": {
+        "x": 590,
+        "y": 188
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Strict empiricism",
+        "description": "Fails 2 and 3: a vicious circle",
+        "nodeType": "concept",
+        "nodeCategory": "logical",
+        "detailPanelId": "strict-empiricism-detail"
+      }
+    },
+    {
+      "id": "experience-alone",
+      "type": "concept",
+      "position": {
+        "x": 590,
+        "y": 482
+      },
+      "style": {
+        "width": 136
+      },
+      "data": {
+        "label": "Sense experience alone",
+        "description": "Holds up one part",
+        "nodeType": "concept",
+        "nodeCategory": "default",
+        "detailPanelId": "experience-alone-detail"
+      }
+    },
+    {
+      "id": "only-source",
+      "type": "concept",
+      "position": {
+        "x": 590,
+        "y": 292
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "Experience is the only source",
+        "description": "A claim about all knowledge",
+        "nodeType": "concept",
+        "nodeCategory": "logical",
+        "detailPanelId": "only-source-detail"
+      }
+    },
+    {
+      "id": "nature-so-far",
+      "type": "concept",
+      "position": {
+        "x": 780,
+        "y": 482
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "Nature so far",
+        "description": "What we have observed up to now",
+        "nodeType": "concept",
+        "nodeCategory": "logical",
+        "detailPanelId": "nature-so-far-detail"
+      }
+    },
+    {
+      "id": "nature-uniform",
+      "type": "concept",
+      "position": {
+        "x": 590,
+        "y": 672
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "Nature is uniform",
+        "description": "The unobserved is like the observed",
+        "nodeType": "concept",
+        "nodeCategory": "logical",
+        "detailPanelId": "nature-uniform-detail"
+      }
+    },
+    {
+      "id": "induction-sound",
+      "type": "concept",
+      "position": {
+        "x": 400,
+        "y": 482
+      },
+      "style": {
+        "width": 150
+      },
+      "data": {
+        "label": "Induction is sound",
+        "description": "We may reason beyond what we saw",
+        "nodeType": "concept",
+        "nodeCategory": "logical",
+        "detailPanelId": "induction-sound-detail"
+      }
+    },
+    {
+      "id": "rival-circle",
+      "type": "concept",
+      "position": {
+        "x": -105,
+        "y": 784
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Objection: a rival can copy it",
+        "description": "Others claim a God who speaks",
+        "nodeType": "concept",
+        "nodeCategory": "default",
+        "detailPanelId": "rival-circle-detail"
+      }
+    },
+    {
+      "id": "only-coherent",
+      "type": "concept",
+      "position": {
+        "x": 105,
+        "y": 784
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Objection: is it only coherent?",
+        "description": "A sound circle is not yet a proof",
+        "nodeType": "concept",
+        "nodeCategory": "default",
+        "detailPanelId": "only-coherent-detail"
+      }
+    },
+    {
+      "id": "modest-empiricism",
+      "type": "concept",
+      "position": {
+        "x": 485,
+        "y": 784
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Reply: modest empiricism",
+        "description": "Hume and others claim less",
+        "nodeType": "concept",
+        "nodeCategory": "default",
+        "detailPanelId": "modest-empiricism-detail"
+      }
+    },
+    {
+      "id": "externalism",
+      "type": "concept",
+      "position": {
+        "x": 695,
+        "y": 784
+      },
+      "style": {
+        "width": 186
+      },
+      "data": {
+        "label": "Reply: externalism",
+        "description": "The senses need only be reliable",
+        "nodeType": "concept",
+        "nodeCategory": "default",
+        "detailPanelId": "externalism-detail"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "shared-circle--test-admitted",
+      "source": "shared-circle",
+      "target": "test-admitted",
+      "type": "ring",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "shared-circle--test-itself",
+      "source": "shared-circle",
+      "target": "test-itself",
+      "type": "ring",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "shared-circle--test-supplies",
+      "source": "shared-circle",
+      "target": "test-supplies",
+      "type": "ring",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "test-admitted--same-tests",
+      "source": "test-admitted",
+      "target": "same-tests",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    },
+    {
+      "id": "test-itself--same-tests",
+      "source": "test-itself",
+      "target": "same-tests",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    },
+    {
+      "id": "test-supplies--same-tests",
+      "source": "test-supplies",
+      "target": "same-tests",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    },
+    {
+      "id": "same-tests--presuppositionalism",
+      "source": "same-tests",
+      "target": "presuppositionalism",
+      "type": "ring",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "same-tests--strict-empiricism",
+      "source": "same-tests",
+      "target": "strict-empiricism",
+      "type": "ring",
+      "data": {
+        "edgeType": "default"
+      }
+    },
+    {
+      "id": "presuppositionalism--scripture-speaks",
+      "source": "presuppositionalism",
+      "target": "scripture-speaks",
+      "type": "ring",
+      "data": {
+        "edgeType": "derivation",
+        "arrow": false
+      }
+    },
+    {
+      "id": "strict-empiricism--only-source",
+      "source": "strict-empiricism",
+      "target": "only-source",
+      "type": "ring",
+      "data": {
+        "edgeType": "contrast",
+        "arrow": false
+      }
+    },
+    {
+      "id": "scripture-speaks--world-upheld",
+      "source": "scripture-speaks",
+      "target": "world-upheld",
+      "type": "ring",
+      "label": "accounts for",
+      "data": {
+        "edgeType": "derivation",
+        "ringCenter": {
+          "x": 0,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "world-upheld--minds-made",
+      "source": "world-upheld",
+      "target": "minds-made",
+      "type": "ring",
+      "label": "suits",
+      "data": {
+        "edgeType": "derivation",
+        "ringCenter": {
+          "x": 0,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "minds-made--read-and-reason",
+      "source": "minds-made",
+      "target": "read-and-reason",
+      "type": "ring",
+      "label": "lets us",
+      "data": {
+        "edgeType": "derivation",
+        "ringCenter": {
+          "x": 0,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "read-and-reason--scripture-speaks",
+      "source": "read-and-reason",
+      "target": "scripture-speaks",
+      "type": "ring",
+      "label": "receives",
+      "data": {
+        "edgeType": "derivation",
+        "ringCenter": {
+          "x": 0,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "only-source--nature-so-far",
+      "source": "only-source",
+      "target": "nature-so-far",
+      "type": "ring",
+      "label": "allows only",
+      "data": {
+        "edgeType": "contrast",
+        "ringCenter": {
+          "x": 590,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "nature-so-far--nature-uniform",
+      "source": "nature-so-far",
+      "target": "nature-uniform",
+      "type": "ring",
+      "label": "must prove",
+      "data": {
+        "edgeType": "contrast",
+        "ringCenter": {
+          "x": 590,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "nature-uniform--induction-sound",
+      "source": "nature-uniform",
+      "target": "induction-sound",
+      "type": "ring",
+      "label": "supports",
+      "data": {
+        "edgeType": "contrast",
+        "ringCenter": {
+          "x": 590,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "induction-sound--only-source",
+      "source": "induction-sound",
+      "target": "only-source",
+      "type": "ring",
+      "label": "must prove",
+      "data": {
+        "edgeType": "contrast",
+        "ringCenter": {
+          "x": 590,
+          "y": 482
+        }
+      }
+    },
+    {
+      "id": "triune-god--scripture-speaks",
+      "source": "triune-god",
+      "target": "scripture-speaks",
+      "type": "ring",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "triune-god--world-upheld",
+      "source": "triune-god",
+      "target": "world-upheld",
+      "type": "ring",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "triune-god--minds-made",
+      "source": "triune-god",
+      "target": "minds-made",
+      "type": "ring",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "triune-god--read-and-reason",
+      "source": "triune-god",
+      "target": "read-and-reason",
+      "type": "ring",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "experience-alone--nature-so-far",
+      "source": "experience-alone",
+      "target": "nature-so-far",
+      "type": "ring",
+      "data": {
+        "edgeType": "dependency"
+      }
+    },
+    {
+      "id": "experience-alone--only-source",
+      "source": "experience-alone",
+      "target": "only-source",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "dashed": true,
+        "arrow": false
+      }
+    },
+    {
+      "id": "experience-alone--nature-uniform",
+      "source": "experience-alone",
+      "target": "nature-uniform",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "dashed": true,
+        "arrow": false
+      }
+    },
+    {
+      "id": "experience-alone--induction-sound",
+      "source": "experience-alone",
+      "target": "induction-sound",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "dashed": true,
+        "arrow": false
+      }
+    },
+    {
+      "id": "minds-made--rival-circle",
+      "source": "minds-made",
+      "target": "rival-circle",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    },
+    {
+      "id": "minds-made--only-coherent",
+      "source": "minds-made",
+      "target": "only-coherent",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    },
+    {
+      "id": "nature-uniform--modest-empiricism",
+      "source": "nature-uniform",
+      "target": "modest-empiricism",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    },
+    {
+      "id": "nature-uniform--externalism",
+      "source": "nature-uniform",
+      "target": "externalism",
+      "type": "ring",
+      "data": {
+        "edgeType": "default",
+        "arrow": false
+      }
+    }
+  ],
+  "detailPanels": {
+    "shared-circle-detail": {
+      "id": "shared-circle-detail",
+      "title": "Every Final Appeal Is Circular",
+      "content": "A final standard cannot be certified by something higher, or it would not be final. So whoever defends one, whether sense experience, reason, the Church or Scripture, has to rely on it in the defense. William Alston makes this point about perception: we cannot show that the senses are reliable without relying on them. Van Til makes it about all finite reasoning. Circularity at this level therefore counts against neither side. The question is what kind of circle it is.",
+      "glossaryTermIds": [
+        "warrant",
+        "authority"
+      ]
+    },
+    "test-admitted-detail": {
+      "id": "test-admitted-detail",
+      "title": "Test 1: Is the Circle Admitted?",
+      "content": "An argument is viciously circular when its conclusion is already one of its premises and it is still offered as independent proof. This test binds Christians too. \"The Bible is God's Word because it says so\" fails it, if it is offered as a proof to someone who doubts the Bible. A circle passes when it is open about its starting point, and claims only to show what follows from it and what is lost without it.",
+      "glossaryTermIds": [
+        "vicious-circle",
+        "justification"
+      ]
+    },
+    "test-itself-detail": {
+      "id": "test-itself-detail",
+      "title": "Test 2: Does It Meet Its Own Rule?",
+      "content": "A standard undercuts itself when its own rule leaves no room for believing it. This does not ask for a proof from something higher, which no final standard could give. It asks only that the standard can be held without breaking the rule that it lays down for everything else.",
+      "glossaryTermIds": [
+        "epistemic-warrant",
+        "coherence"
+      ]
+    },
+    "test-supplies-detail": {
+      "id": "test-supplies-detail",
+      "title": "Test 3: Does It Supply Its Tools?",
+      "content": "Going around any circle takes tools: laws of logic, a uniform world, and senses and memory that can be trusted. A circle is vicious when it must borrow these from outside itself while saying that nothing outside is needed. The presuppositional argument rests most of its weight on this test. A circle that passes all three is not vicious. That alone does not prove that it is true.",
+      "glossaryTermIds": [
+        "preconditions-of-intelligibility",
+        "laws-of-logic",
+        "reliable-faculties"
+      ]
+    },
+    "presuppositionalism-detail": {
+      "id": "presuppositionalism-detail",
+      "title": "Presuppositionalism: A Virtuous Circle",
+      "content": "Van Til argues that all finite reasoning presupposes the triune God who speaks in Scripture. He admits this circle openly (test 1). He claims that God's Word is the final standard, not that it is the only source of knowledge, so his standard does not forbid what it depends on (test 2). And the God he confesses made both the world and the minds that study it (test 3). Greg Bahnsen distinguishes this from the ordinary fallacy. In the fallacy, a conclusion restates a premise. Here the parts of a whole outlook presuppose one another, which he holds to be unavoidable when we ask what makes reasoning possible at all.",
+      "glossaryTermIds": [
+        "virtuous-circle",
+        "van-til",
+        "sola-scriptura"
+      ],
+      "scriptureReferences": [
+        "2 Timothy 3:16"
+      ]
+    },
+    "triune-god-detail": {
+      "id": "triune-god-detail",
+      "title": "The Triune God",
+      "content": "God depends on nothing outside Himself, so nothing higher could certify Him. \"Since He could swear by no one greater, He swore by Himself\" (Hebrews 6:13). He \"cannot lie\" (Titus 1:2). He speaks in Scripture, upholds the world, made our faculties, and opens blind hearts by His Spirit. That is why each part of this circle rests on Him, and not only on the part beside it.",
+      "glossaryTermIds": [
+        "ontological-trinity",
+        "aseity"
+      ],
+      "scriptureReferences": [
+        "Hebrews 6:13",
+        "Titus 1:2",
+        "Romans 11:36"
+      ]
+    },
+    "scripture-speaks-detail": {
+      "id": "scripture-speaks-detail",
+      "title": "God Speaks in Scripture",
+      "content": "Scripture's authority rests on God, its author, and not on the testimony of any man or church (Westminster Confession 1.4). Our full assurance of it comes from the Holy Spirit, who bears witness by and with the Word in our hearts (1.5). This is what the Reformed mean when they call Scripture self-authenticating. The Spirit's witness is not a new revelation added to the Word. By it we come to see what is already there.",
+      "glossaryTermIds": [
+        "autopistia",
+        "sola-scriptura",
+        "covenantal-revelation"
+      ],
+      "scriptureReferences": [
+        "2 Timothy 3:16",
+        "1 Corinthians 2:12-14",
+        "1 Thessalonians 1:5"
+      ]
+    },
+    "world-upheld-detail": {
+      "id": "world-upheld-detail",
+      "title": "The World Is Upheld",
+      "content": "The Son \"upholds all things by the word of His power\" (Hebrews 1:3), and God has promised that seedtime and harvest shall not cease while the earth remains (Genesis 8:22). This gives a reason to expect the future to be like the past. The promise is limited. It does not rule out miracles, or make nature independent of God.",
+      "glossaryTermIds": [
+        "uniformity-of-nature",
+        "induction"
+      ],
+      "scriptureReferences": [
+        "Genesis 8:22",
+        "Colossians 1:17",
+        "Hebrews 1:3"
+      ]
+    },
+    "minds-made-detail": {
+      "id": "minds-made-detail",
+      "title": "Minds Made to Know",
+      "content": "\"The hearing ear and the seeing eye, / Yahweh has made both of them\" (Proverbs 20:12). The God who made the world also made the faculties by which we perceive it. Sin turns their use against Him, so that men \"suppress the truth in unrighteousness\" (Romans 1:18), but it does not unmake them. Presuppositionalism is therefore not opposed to sense experience. It says why the senses deserve our trust.",
+      "glossaryTermIds": [
+        "sense-perception",
+        "reliable-faculties",
+        "memory"
+      ],
+      "scriptureReferences": [
+        "Proverbs 20:12",
+        "Romans 1:18-21",
+        "Colossians 3:10"
+      ]
+    },
+    "read-and-reason-detail": {
+      "id": "read-and-reason-detail",
+      "title": "We Read and Reason",
+      "content": "We need eyes, memory and logic to read the Bible at all. So in the order of coming to know, they may come first. In the order of justification they do not, because God's Word explains why they were worth trusting all along. \"In Your light we see light\" (Psalm 36:9). Van Til also calls this kind of reasoning a spiral. We come back to the Word, and are corrected by it.",
+      "glossaryTermIds": [
+        "knowledge-of-god",
+        "justification"
+      ],
+      "scriptureReferences": [
+        "Psalm 36:9",
+        "Proverbs 1:7"
+      ]
+    },
+    "strict-empiricism-detail": {
+      "id": "strict-empiricism-detail",
+      "title": "Strict Empiricism: A Vicious Circle",
+      "content": "Strict empiricism here means the claim that sense experience is the only source of knowledge. It is one example. Rationalism, or any other final standard, can be put to the same tests. Strict empiricism can pass the first by being open about its circle. It fails the second, because no one has observed that all knowledge comes from observation. It fails the third, because it relies on a uniform nature that experience cannot establish. Many empiricists hold something more modest, and the two replies below the circle speak for them.",
+      "glossaryTermIds": [
+        "vicious-circle",
+        "sense-perception"
+      ]
+    },
+    "experience-alone-detail": {
+      "id": "experience-alone-detail",
+      "title": "Sense Experience Alone",
+      "content": "The senses give us real knowledge, and this diagram does not deny it. The solid line marks what experience supplies: a record of what has been observed. The dashed lines mark what it cannot supply alone. No one observes that the future will be like the past, that reasoning beyond what we have seen is sound, or that nothing can be known in any other way.",
+      "glossaryTermIds": [
+        "sense-perception",
+        "knowability"
+      ]
+    },
+    "only-source-detail": {
+      "id": "only-source-detail",
+      "title": "Experience Is the Only Source",
+      "content": "This is a universal claim. If it is known by experience, it has to be drawn from observed cases by induction, so it depends on the last box in this circle. If it is known in some other way, it is false. And if it is only a definition or a policy, then it does not tell us how all knowledge in fact comes, and others are free to decline it.",
+      "glossaryTermIds": [
+        "induction",
+        "epistemic-warrant"
+      ]
+    },
+    "nature-so-far-detail": {
+      "id": "nature-so-far-detail",
+      "title": "Nature So Far",
+      "content": "Observation and memory report that nature has been regular. This is the only kind of evidence that strict empiricism allows. But all of it concerns cases already observed. By itself it says nothing about tomorrow, or about places where no one has looked.",
+      "glossaryTermIds": [
+        "sense-perception",
+        "memory"
+      ]
+    },
+    "nature-uniform-detail": {
+      "id": "nature-uniform-detail",
+      "title": "Nature Is Uniform",
+      "content": "David Hume saw that experience cannot prove this, because every argument from experience already assumes it. To try is to be \"evidently going in a circle, and taking that for granted, which is the very point in question\" (An Enquiry Concerning Human Understanding, section 4, part 2). Nor can logic alone prove it, since there is no contradiction in supposing that the course of nature will change.",
+      "glossaryTermIds": [
+        "uniformity-of-nature",
+        "induction"
+      ]
+    },
+    "induction-sound-detail": {
+      "id": "induction-sound-detail",
+      "title": "Induction Is Sound",
+      "content": "Induction moves from cases we have observed to cases we have not, so it depends on the uniformity of nature. Someone may say that it has earned our trust by working so far. But \"it has worked so far, so it will go on working\" is itself an induction. The circle closes without anything in it having been supported from outside or explained from within. The first box is a general claim too, so it waits on this one.",
+      "glossaryTermIds": [
+        "induction",
+        "uniformity-of-nature"
+      ]
+    },
+    "rival-circle-detail": {
+      "id": "rival-circle-detail",
+      "title": "Objection: A Rival Can Copy This Circle",
+      "content": "This is the strongest objection. Someone else can also claim a God who speaks with final authority and upholds the world. The three tests do not settle that in advance. They have to be applied to each rival. The Eastern Orthodox confess the same triune God, so with them the dispute is over where God's Word is found and who vouches for it. The External Infallibility Dilemma takes that up. With Islam, followers of Van Til argue that only the triune God accounts for both unity and diversity. That case has to be made on its own, and this diagram does not make it.",
+      "glossaryTermIds": [
+        "one-and-many",
+        "infallibility",
+        "trinity"
+      ]
+    },
+    "only-coherent-detail": {
+      "id": "only-coherent-detail",
+      "title": "Objection: Is It Only Coherent?",
+      "content": "A well-made story is coherent too. Barry Stroud presses a related point against transcendental arguments: they may show only what we must believe, not what is so. The presuppositional reply is that God is not a guess at the end of an argument. He has made Himself known in what He made, so that men are \"without excuse\" (Romans 1:20). That reply rests on revelation, so argument alone will not move someone who rejects it. Argument can show what is lost without God. Faith is the gift of His Spirit.",
+      "glossaryTermIds": [
+        "coherence",
+        "knowledge-of-god",
+        "regeneration"
+      ],
+      "scriptureReferences": [
+        "Romans 1:18-21",
+        "1 Corinthians 2:14",
+        "Ephesians 2:8"
+      ]
+    },
+    "modest-empiricism-detail": {
+      "id": "modest-empiricism-detail",
+      "title": "Reply: A More Modest Empiricism",
+      "content": "Hume does not claim to escape the circle. He says that custom, not argument, leads us to expect the future to be like the past. Bas van Fraassen treats empiricism as a stance to take up and not as a thesis to prove. The second test does not refute either of them. But each gives something up. Custom explains why we do expect uniformity, not why we are right to. And a stance, taken alone, does not show that every other source of knowledge is closed.",
+      "glossaryTermIds": [
+        "induction",
+        "normativity"
+      ]
+    },
+    "externalism-detail": {
+      "id": "externalism-detail",
+      "title": "Reply: Externalism",
+      "content": "This is the empiricist's strongest reply. William Alston argues that this kind of circularity does not by itself disqualify an argument. If the senses are in fact reliable, we can be justified in trusting them before anyone proves it. A Christian can accept much of this. But Alston sees that the reasoning is conditional: the same could be said of crystal ball gazing, if that were reliable. So it tells us how a person might know without first having an argument. It does not tell us whether the senses are reliable, or why, and a worldview has to answer that.",
+      "glossaryTermIds": [
+        "reliable-faculties",
+        "warrant",
+        "sense-perception"
+      ]
+    }
+  }
+}

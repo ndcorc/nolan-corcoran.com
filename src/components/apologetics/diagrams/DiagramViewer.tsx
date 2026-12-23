@@ -8,6 +8,7 @@ import { Box } from '@mantine/core';
 
 import { DiagramNode } from './DiagramNode';
 import { DiagramEdge } from './DiagramEdge';
+import { DiagramRingEdge } from './DiagramRingEdge';
 import { DiagramControls } from './DiagramControls';
 import { DiagramDetailPanel } from './DiagramDetailPanel';
 import type { DiagramDefinition, DiagramNodeData, DetailPanel } from '@/types/apologetics';
@@ -15,6 +16,8 @@ import type { DiagramDefinition, DiagramNodeData, DetailPanel } from '@/types/ap
 interface DiagramViewerProps {
     diagram: DiagramDefinition;
 }
+
+const CENTER_ORIGIN: [number, number] = [0.5, 0.5];
 
 const nodeTypes = {
     concept: DiagramNode,
@@ -28,7 +31,8 @@ const edgeTypes = {
     default: DiagramEdge,
     dependency: DiagramEdge,
     contrast: DiagramEdge,
-    derivation: DiagramEdge
+    derivation: DiagramEdge,
+    ring: DiagramRingEdge
 };
 
 export function DiagramViewer({ diagram }: DiagramViewerProps) {
@@ -88,7 +92,7 @@ export function DiagramViewer({ diagram }: DiagramViewerProps) {
                 backgroundColor: 'var(--mantine-color-body)',
                 border: '1px solid var(--mantine-color-default-border)',
                 borderRadius: isFullscreen ? 0 : 'var(--mantine-radius-md)',
-                height: isFullscreen ? '100vh' : isMobile ? '400px' : '600px',
+                height: isFullscreen ? '100vh' : isMobile ? '400px' : `${diagram.height ?? 600}px`,
                 ...(isFullscreen
                     ? {
                           position: 'fixed',
@@ -107,9 +111,10 @@ export function DiagramViewer({ diagram }: DiagramViewerProps) {
                 onNodeMouseLeave={onNodeMouseLeave}
                 nodeTypes={nodeTypes as never}
                 edgeTypes={edgeTypes as never}
+                nodeOrigin={diagram.centerNodes ? CENTER_ORIGIN : undefined}
                 fitView
                 fitViewOptions={{ padding: 0.2 }}
-                minZoom={0.5}
+                minZoom={diagram.minZoom ?? 0.5}
                 maxZoom={2}
                 attributionPosition="bottom-left"
                 proOptions={{ hideAttribution: true }}>
